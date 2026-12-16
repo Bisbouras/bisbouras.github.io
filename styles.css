@@ -398,3 +398,109 @@ a:focus-visible {
   .compare-2,
   .compare-3 { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------------
+   Feltro write-up: lists, links, clips, the team diagram
+   --------------------------------------------------------------- */
+
+.article ul {
+  margin: 0 0 1.5rem;
+  padding-left: 1.3rem;
+}
+
+.article ul li {
+  margin-bottom: 1.1rem;
+  padding-left: 0.3rem;
+}
+
+.article ul li::marker { color: var(--dust-dim); }
+
+.article em { color: var(--dust); }
+
+.article-meta a,
+.article p a {
+  color: var(--dust);
+  text-decoration: none;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 1px;
+}
+
+.article-meta a:hover,
+.article p a:hover { border-bottom-color: var(--beam); }
+
+.article-meta a:focus-visible,
+.article p a:focus-visible {
+  outline: 2px solid var(--beam);
+  outline-offset: 3px;
+}
+
+/* A phone screenshot sits narrower than the column */
+
+.article figure.phone {
+  max-width: 17rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Clips: muted loops. The video keeps its box before it loads, so nothing jumps. */
+
+.article figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--night-lift);
+}
+
+/* The team diagram: scrolls sideways on a narrow screen instead of shrinking its words */
+
+.diagram {
+  margin: 2rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--night-lift);
+}
+
+.article .diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 36rem;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.diagram text {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 13px;
+  fill: var(--dust);
+}
+
+.diagram .small { font-size: 11.5px; fill: var(--dust-dim); }
+.diagram .strong { font-weight: 600; fill: #eef2f8; }
+
+.diagram rect.box {
+  fill: var(--night);
+  stroke: #2c3c60;
+  stroke-width: 1;
+}
+
+.diagram rect.human {
+  stroke: var(--beam);
+  stroke-width: 1.5;
+}
+
+.diagram .line {
+  fill: none;
+  stroke: #4a5a7e;
+  stroke-width: 1.2;
+}
+
+.diagram .line.thin { stroke-dasharray: 3 3; }
+.diagram .head { fill: #4a5a7e; }
+.diagram .legend-human { fill: none; stroke: var(--beam); stroke-width: 1.5; }
+.diagram .legend-agent { fill: none; stroke: #2c3c60; stroke-width: 1; }
