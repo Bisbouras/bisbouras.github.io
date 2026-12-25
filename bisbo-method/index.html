@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="moved">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bisbo-method — Christos Enotiadis</title>
+<meta name="description" content="A way to build software with several Claude Code chats: one plans, others build, others test, and a person decides. Open source (MIT).">
+<link rel="canonical" href="https://bisbouras.github.io/bisbo-method/">
+<meta property="og:title" content="bisbo-method — Christos Enotiadis">
+<meta property="og:description" content="A way to build software with several Claude Code chats: one plans, others build, others test, and a person decides. Open source (MIT).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bisbouras.github.io/bisbo-method/">
+<meta property="og:image" content="https://bisbouras.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christos Enotiadis, software developer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/b612-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/b612-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/b612-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/project.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+
+<header class="bar">
+  <a class="home" href="/"><img src="/small.svg" width="32" height="32" alt=""><span>Bisbo</span></a>
+  <nav aria-label="Main menu">
+    <a class="to" href="/desert-moba/">Desert Moba</a><a class="to" href="/feltro/">Feltro</a><a class="to" href="/VPT/vpt.html">Path Tracing</a><a class="to" href="/killstreak/killstreak.html">Killstreak</a>
+    <a class="all" href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="page" id="text">
+  <header class="row top on-left">
+    <h1 class="long">bisbo-method</h1>
+    <ul class="facts"><li>Text files</li><li>2026</li><li>Open source (MIT)</li><li class="nocap"><a class="go" href="https://github.com/Bisbouras/bisbo-method">GitHub</a></li></ul>
+    <div class="lead"><p>A way to build software with several Claude Code chats, one per role, while one person makes the decisions. Getting an AI to write code is the easy part. Knowing when to believe it is the hard part.</p></div>
+  </header>
+
+  <section class="row text to-right">
+    <h2>One chat marks its own homework</h2>
+    <div class="prose">
+      <p>Claude Code is Anthropic's coding agent: it reads your project, edits the files and runs commands. Let one chat do everything and it will plan the work, build it, check it and tell you it went great. So I split the job up.</p>
+    </div>
+  </section>
+  <section class="row text on-right">
+    <h2>How one task gets from me to a commit</h2>
+    <div class="prose">
+      <ol>
+        <li><b>I say what I want.</b> The planning chat, called the thinker, asks about everything that is still open.</li>
+        <li><b>The thinker writes a brief:</b> the goal, the limits, and a "Done when" list of things somebody can check. <a href="https://github.com/Bisbouras/bisbo-method/blob/main/examples/brief.md">Here is a real one, shortened.</a></li>
+        <li><b>When I say go, a new coder chat builds it.</b> It reports what it saw. "Should pass" means nobody looked.</li>
+        <li><b>The thinker checks the work.</b> It runs the checks itself and reads the changes against the brief.</li>
+        <li><b>I get a commit message and a list of files.</b> Then I commit, or I don't.</li>
+      </ol>
+      <p>Now and then a tester goes looking for bugs. It never fixes them, so it never judges its own work.</p>
+    </div>
+  </section>
+  <section class="row text to-left">
+    <h2>What stops the chats from doing damage, and what doesn't</h2>
+    <div class="prose">
+      <p>A rule in a text file is a request, and requests get forgotten. So the ones that matter most are blocked in Claude Code's settings: committing and pushing, the usual ways to throw away uncommitted work, the GitHub commands that are hardest to take back, and reading common secrets files.</p>
+      <p>That stops accidents. It is not security. The blocks match the text of a command, so a script, or a command put together in an unusual way, can get past them. If you need more, use a sandbox or a separate machine.</p>
+      <p>The rest is still only rules, like "stop what you started". A stuck test run once kept a processor core busy for a day. Then it happened again.</p>
+    </div>
+  </section>
+  <section class="row text on-left">
+    <h2>Where I use it</h2>
+    <div class="prose">
+      <p>It grew out of <a href="/feltro/">Feltro</a>, my poker site. The roles were written down on 18 November 2026, and all 48 versions up to 24 December came after that. <a href="/desert-moba/">Desert Moba</a>, my arena game, has used it since its first day, 23 December. On both, the chats write the code. The decisions are mine, and so is what gets committed.</p>
+      <p>So far that is one person, on Windows, in the Claude desktop app. And the method can show that a button works, not that anybody wants the button.</p>
+    </div>
+  </section>
+  <section class="row text on-left">
+    <h2>Try it</h2>
+    <div class="prose">
+      <p>There is no code in it: only text files, and one settings file that does nothing but block things. Read the <a href="https://github.com/Bisbouras/bisbo-method/blob/main/SETUP.md">setup guide</a> first, as you should with any stranger's repo, mine included. Claude follows it, shows you what it wants to add and waits for your yes.</p>
+      <p>Some of the ideas were other people's first, and the README says whose. Not made or endorsed by Anthropic.</p>
+      <p><a href="https://github.com/Bisbouras/bisbo-method">bisbo-method on GitHub</a></p>
+    </div>
+  </section>
+
+  <nav aria-label="Projects">
+    <div class="row next on-left"><a href="/desert-moba/"><span><small>Next project</small><b>Desert Moba</b><span>A 3D arena game set in a desert of sand, ruins and magicians.</span></span><img src="/desert-moba/next.webp" width="950" height="366" loading="lazy" alt=""></a></div>
+    <div class="row names"><ul>
+      <li><a href="/desert-moba/">Desert Moba <small>Work in progress, Godot</small></a></li>
+      <li><a href="/feltro/">Feltro <small>Play-money poker for friends</small></a></li>
+      <li><a href="/VPT/vpt.html">Path Tracing <small>C++, OpenMP, CUDA</small></a></li>
+      <li><a href="/killstreak/killstreak.html">Killstreak <small>Top-down shooter, on hold</small></a></li>
+    </ul></div>
+  </nav>
+</main>
+
+<footer class="row foot"><b>Christos Enotiadis</b><a class="go" href="/cv.pdf">CV</a><a class="link" href="https://github.com/Bisbouras">GitHub</a><a class="link" href="https://linkedin.com/in/christos-enotiadis">LinkedIn</a><a class="link" href="mailto:bisbouras@gmail.com">Email</a></footer>
+</body>
+</html>

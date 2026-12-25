@@ -1,348 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="moved">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feltro — Christos Enotiadis</title>
-<meta name="description" content="A play-money poker site for friendly games, built from scratch: a pure game engine, provably fair shuffles, games defined as data, and the server it runs on.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Expanded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<meta name="description" content="A multiplayer web app: play-money poker for friends. How it keeps secrets, survives a restart, and lets players check every shuffle.">
+<link rel="canonical" href="https://bisbouras.github.io/feltro/">
+<meta property="og:title" content="Feltro — Christos Enotiadis">
+<meta property="og:description" content="A multiplayer web app: play-money poker for friends. How it keeps secrets, survives a restart, and lets players check every shuffle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bisbouras.github.io/feltro/">
+<meta property="og:image" content="https://bisbouras.github.io/feltro/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Feltro. A live multiplayer web app.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/b612-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/b612-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/b612-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/project.css">
+<script src="/project.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#text">Skip to the text</a>
 
-<div class="gutter gutter-left" aria-hidden="true"></div>
-<div class="gutter gutter-right" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="home" href="/"><img src="/small.svg" width="32" height="32" alt=""><span>Bisbo</span></a>
+  <nav aria-label="Main menu">
+    <a class="to" href="/desert-moba/">Desert Moba</a><a class="to" href="/feltro/" aria-current="page">Feltro</a><a class="to" href="/VPT/vpt.html">Path Tracing</a><a class="to" href="/killstreak/killstreak.html">Killstreak</a>
+    <a class="all" href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a>
+  </nav>
+</header>
 
-<main class="article">
-
-  <a class="backlink" href="/">Christos Enotiadis</a>
-
-  <header class="article-header">
+<main class="page" id="text">
+  <header class="row top on-left">
     <h1>Feltro</h1>
-    <p class="article-meta">TypeScript, React, Node, SQLite · 2026 · Solo project, live at <a href="https://feltro.club" rel="noopener">feltro.club</a></p>
-    <p class="standfirst">A poker site for friendly home games that I designed and built on my own. A host makes a table, sends a link, and everyone plays in the browser. This page covers what it does, how the engine and the server are put together, and how I built it with a team of AI agents.</p>
+    <ul class="facts"><li>TypeScript, React, Node, SQLite, Docker</li><li>October 2026 to now</li><li>Solo project</li><li class="nocap"><a class="go" href="https://feltro.club">feltro.club</a></li></ul>
+    <div class="lead"><p>Feltro is a multiplayer web app: play-money poker for friends. The hard part is trust: the server has to keep everybody's cards secret, lose nothing when it restarts, and let the players check afterwards that it never changed the deck in the middle of a game.</p>
+      <p>I decide what it does, how it looks and how it plays. Claude Code chats write the code. <a href="#how-it-was-built">More on that below.</a></p></div>
   </header>
 
-  <p>Chips on Feltro are a ledger for settling up between friends. Nothing is bought, sold or paid on the site.</p>
-
   <figure>
-    <img src="media/table-desktop.webp" width="1440" height="900" alt="A poker table seen from above on a green felt: seven players all in on the flop, with each hand's win chance shown beside it">
-    <figcaption>A seven player table on the flop, everyone all in, with win chances showing.</figcaption>
+    <div class="row wide to-right"><img class="column" src="/feltro/media/check-shuffles.webp" srcset="/feltro/media/check-shuffles-720.webp 720w, /feltro/media/check-shuffles.webp 1440w" sizes="(max-width: 62.49875em) 160vw, 100vw" width="1440" height="900" fetchpriority="high" alt="A page called Check the shuffles. It says that all 48 hands match their fingerprints, above a list of the hands, each with its fingerprint and the word Matches"></div>
+    <figcaption class="row caption on-right"><p>The page where players check the shuffles: 48 hands, and all 48 match.</p></figcaption>
   </figure>
 
-  <h2>The size of it</h2>
-
-  <p>The first commit is from 11 October 2026. As of 16 December 2026 the repository has 248 commits and 47 tagged releases, from 0.9.0 to 0.19.3. It is about 188,000 lines of TypeScript including tests, roughly half of them tests, in 895 files, 480 of which are test files. The code is private, and I can show it on request.</p>
-
-  <h2>What it is</h2>
-
-  <p>A host creates a table and gets a link. Players open the link and sit down. There is no download and no sign-up: signing in with Google or Discord is optional. The host approves who sits where, approves buy-ins and top-ups, can pause the game, changes the table's settings (during a hand a change waits until the hand is over) and closes the table when the night is done. When it closes there is a ledger of who owes whom, and the chips in the pot are counted in it, so the nets always add up to zero.</p>
-
-  <p>It plays more than Hold'em. There are 32 preset games and an editor for games you design yourself (more on that below). Two players who are all in can agree to run the board two or three times. A table can turn on antes, straddles, bomb pots and the 7-2 game, and a Dealer's Choice table lets every seated player pick the game for their own deal. Check/Fold is a private pre-action. After a hand, anyone at the table can open a step-by-step replay of it.</p>
-
-  <figure class="phone">
-    <img src="media/table-phone.webp" width="786" height="1326" alt="The same seven player table on a phone screen">
-    <figcaption>The same table on a phone, 393 by 663.</figcaption>
-  </figure>
-
-  <figure class="clip">
-    <video muted loop playsinline preload="none" width="960" height="600" poster="media/hand-poster.webp" data-src="media/hand.webm" aria-label="A recorded hand of poker at a five player table, from the deal to the showdown and the win"></video>
-    <figcaption>One hand, from the deal to the win.</figcaption>
-  </figure>
-
-  <figure class="clip">
-    <video muted loop playsinline preload="none" width="960" height="600" poster="media/runout-poster.webp" data-src="media/runout.webm" aria-label="Two players all in agree to run the board twice; the two runs play out with win chances, then the result"></video>
-    <figcaption>Two players all in agree to run the board twice: the offer, the two runs with win chances after each street, and the result.</figcaption>
-  </figure>
-
-  <h2>How it looks</h2>
-
-  <p>Each player chooses their own look: seven card styles (most in two or four colour), six card backs and five felt colours. The choice is saved with the account, or in the browser for a guest, and it applies at once.</p>
-
-  <figure class="clip">
-    <video muted loop playsinline preload="none" width="960" height="600" poster="media/looks-poster.webp" data-src="media/looks.webm" aria-label="The settings panel stepping through card styles, card backs and felt colours while the table changes behind it"></video>
-    <figcaption>Stepping through card styles, card backs and felt colours.</figcaption>
-  </figure>
-
-  <div class="compare compare-3">
-    <figure>
-      <img src="media/look-a.webp" width="840" height="560" alt="A table with Standard cards, green felt and the Classic Blue back" loading="lazy">
-      <figcaption>Standard cards, green felt, Classic Blue back.</figcaption>
-    </figure>
-    <figure>
-      <img src="media/look-b.webp" width="840" height="560" alt="A table with Midnight Gold cards, purple felt and the Black and Gold back" loading="lazy">
-      <figcaption>Midnight Gold cards, purple felt, Black and Gold back.</figcaption>
-    </figure>
-    <figure>
-      <img src="media/look-c.webp" width="840" height="560" alt="A table with Suit Tint cards in four colours, blue felt and the Prism back" loading="lazy">
-      <figcaption>Suit Tint in four colours, blue felt, Prism back.</figcaption>
-    </figure>
+  <div class="row numbers on-right">
+    <p class="note">On 24 December 2026:</p>
+    <ul>
+      <li><b>191,000</b> <span>lines of TypeScript, about half of them tests</span></li>
+      <li><b>256</b> <span>commits since 11 October</span></li>
+      <li><b>48</b> <span>versions since 29 November</span></li>
+      <li><b>32</b> <span>kinds of poker, all run by one engine</span></li>
+    </ul>
   </div>
 
-  <h2>The engine</h2>
-
-  <p>The game lives in one package that does no I/O. Its functions take a JSON table state and an action and return a new state: <code>createTable</code>, <code>applyAction</code>, <code>tick</code> and <code>viewFor</code>. None of them change their input. Nothing in <code>packages/engine</code> touches the network, files, a database, <code>console</code>, <code>Date</code> or a timer. The two inputs a game would normally pick up from the machine are passed in instead.</p>
-
-  <p><strong>Time.</strong> Every action carries a <code>now</code> timestamp taken by the server. The engine works out turn deadlines and auto-fold from that value only. The server owns the real timers, and when one fires it calls <code>tick</code> with the current time.</p>
-
-  <p><strong>Randomness.</strong> The engine never calls <code>Math.random</code>. Shuffling takes a random source as a parameter. Production passes one backed by <code>crypto.randomInt</code>; tests pass a seeded one.</p>
-
-  <p>With both injected, a hand is a function of its inputs: the same actions, timestamps, game settings and random source give the same hand every time. Everything else leans on that. The server saves every table as a snapshot after each change, plus a log of every input with its timestamp and the random numbers it used. After a restart a table comes back from its snapshot with its timers restarted, and the log can rebuild it exactly. A check replays the log and compares the result to the snapshot. Hand replays are built the same way: the server replays the log with a trace on and shows each step through the same per-player filter as the live table.</p>
-
-  <p>Chips are integer hundredths, so 12.34 is stored as <code>1234</code> and never as a fractional number. When a pot does not split evenly, the odd chip goes to the first winner left of the button.</p>
-
-  <p>Because the engine is pure, it can be tested hard. Beyond the unit tests there are property-based tests (fast-check) that play random games and check, after every step, that chips are conserved, that side pots add up to the total pot, that turn order stays valid, and that no view contains a card its viewer should not see. When a rule has to change, the hand is marked with a rules version, the old code stays for hands dealt under the old rules, and a test replays a log recorded before the change, byte for byte. A table that is open across an update still replays.</p>
-
-  <h2>Fairness and privacy</h2>
-
-  <p>The server is authoritative. It holds the deck and every hole card, and a client only ever receives a view built for it by <code>viewFor</code>: its own cards, the board, and the cards that have been turned face up. Folded hands and the deck are never in a view, and the host sees no extra cards. Hand histories and logs go through the same filter. Every message a client sends is checked against a schema before the server acts on it, and the engine still refuses illegal actions. The leak checks are tests: the property tests and a scan on the server walk every view for any card the viewer should not have, and for the secret seeds described next.</p>
-
-  <p>Shuffles are provably fair. Every hand is dealt from its own secret 32-byte seed, and the SHA-256 of that seed, the fingerprint, is public from the deal on. The seed itself is never sent while the table is open, because it would reveal every card of the hand, folded ones included. When the table closes, the seeds of its hands are released to the people who played, and a check page in the browser rebuilds every hand: it hashes the seed, compares the result with the fingerprint shown during play, then shuffles and deals again and compares the cards.</p>
-
-  <p>The shuffle is written down exactly, so it can be rebuilt in any language. The numbers come from a stream of SHA-256 blocks of the seed and a counter. An index below n is taken by rejection, with no modulo bias, and the deck is shuffled with Fisher-Yates. SHA-256 is plain TypeScript in the engine, so the server and the check page run the same files. What the check shows is that the deck was fixed at the deal and not changed afterwards. The seeds are kept for seven days after a table closes.</p>
-
-  <figure>
-    <img src="media/check-shuffles.webp" width="1440" height="900" alt="The Check the shuffles page of a closed table: a list of hands, each with its fingerprint and a Matches mark" loading="lazy">
-    <figcaption>The check page for a closed table: every hand rebuilt from its seed and compared with the fingerprint shown during play.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="media/hand-replay.webp" width="1440" height="900" alt="The Hands window open on a replay of one hand, with the shuffle fingerprint above the table and a step-by-step player below it" loading="lazy">
-    <figcaption>A hand replay. Cards appear only from the step where they were turned face up.</figcaption>
-  </figure>
-
-  <h2>Games as data</h2>
-
-  <p>A game is a settings object, never code: how many hole cards, how many of them must be used, the betting structure, the deck, the hand ranking, the number of boards, discards and draws, wild cards and jokers, and a handful of optional rules. A validator checks any combination. One function, <code>scoreHand</code>, ranks hands for the showdown, the pots and the best-hand text, and a hand walks a list of steps built from the settings.</p>
-
-  <p>The 32 presets are entries in a list of data: Hold'em, Omaha with four to six cards, Short Deck, the Pineapple family, draw games, Seven Card Stud and Razz, Hi-Lo and lowball, two and three boards, Courchevel and games with wild cards and jokers. Two are my own: Graveyard, where a second row of cards burns hole and board cards, and Blackjack Hold'em, where players can hit for another hole card and going over 21 is a bust. Each of those was added as new settings, not a new code path for one game, and every older game, snapshot and log is unchanged by them. New presets go at the end of the list so old seeds and logs keep playing what they did.</p>
-
-  <p>The editor in the web client builds the same settings object. A game a player designs is played by exactly the code that plays a preset, and players can save games, publish them under their handle and star each other's. Win chances show during an all-in run-out for every game: exact when two or fewer board cards are to come, otherwise sampled from a seeded generator, with the number of samples taken from a fixed work budget and never from the clock, so the same table always shows the same numbers.</p>
-
-  <figure>
-    <img src="media/presets.webp" width="1440" height="900" alt="The Presets page: a grid of game tiles such as Double Board Hold'em, Courchevel and Omaha Hi-Lo, each with Create table and Edit a copy" loading="lazy">
-    <figcaption>The Presets page: the 32 presets, plus games saved or published by players.</figcaption>
-  </figure>
-
-  <figure class="clip">
-    <video muted loop playsinline preload="none" width="960" height="600" poster="media/editor-poster.webp" data-src="media/editor.webm" aria-label="Designing a game in the editor: naming it, setting four hole cards, two boards, pot-limit betting and Hi-Lo, then saving it"></video>
-    <figcaption>Designing a game in the editor.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="media/editor.webp" width="1440" height="900" alt="The game editor on a copy of Omaha Hi-Lo, with an example deal shown beside the settings" loading="lazy">
-    <figcaption>The editor, here on a copy of Omaha Hi-Lo.</figcaption>
-  </figure>
-
-  <p><strong>Tournaments</strong> are built the same way. The tournament is one pure state in the engine, with its own functions, and each of its tables is an ordinary table carrying a small mark. The server joins them with commands, such as seating a player or raising the blinds. A tournament takes 2 to 90 players, the blinds rise on a clock with breaks, tables are balanced and broken as players go out, and the last players meet at a final table. A payout chart shares out a pretend pool. Absent players are dealt in and blinded out, so a tournament always ends. An ordinary table's snapshots, logs and replays are exactly what they were before tournaments existed.</p>
-
-  <figure>
-    <img src="media/tournament-lobby.webp" width="1440" height="900" alt="A tournament lobby: the player's own table and stack, two tables with their players, who is out, and a card with the level, the clock and the payouts so far" loading="lazy">
-    <figcaption>The lobby of a running tournament: the level and clock, players left, every table, who is out.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="media/tournament-results.webp" width="1440" height="900" alt="The results of a finished tournament: places with payouts and the final ledger" loading="lazy">
-    <figcaption>The results of a tournament: places, payouts and the final ledger.</figcaption>
-  </figure>
-
-  <h2>Running it</h2>
-
-  <p>The server is Node with the <code>ws</code> library and SQLite, and it serves the built web app itself, so everything is one origin. Tables live in memory and are saved after every change. If a save fails, the table pauses itself ("Nothing is lost up to here"), and it stays paused until saving works again. After a restart every table is restored and its timers restart, so nobody times out because of the downtime. The event log is kept bounded with snapshots, and the audit that replays it only replays what changed.</p>
-
-  <p>Backups are online SQLite backups, gzipped, every hour into a local folder, with the first of each day copied to a synced folder, both capped in size. Before an update, a rehearsal script copies the live database read only and runs the new code against the copy.</p>
-
-  <p>It runs in Docker Compose, Feltro and a Cloudflare tunnel side by side, on a rented server that I moved it to on 16 December 2026 from my own PC. A small Cloudflare Worker shows a "Feltro is down" page if the origin fails. A bot load test, which plays real tables over real connections, is how the limits were set. The server was read message by message in a security review, and the findings were fixed with tests that fail without the fix. Per-address limits, an Origin check on everything that changes state, and a rule that no request, message or timer can take the process down are part of the project rules rather than afterthoughts. The same checks that I run locally (lint, format, types and the whole test suite) run on every push in CI.</p>
-
-  <h2>How it was built</h2>
-
-  <p>I am Feltro's product owner, lead and sole developer. I built it from scratch on my own, with practically no other human helping. What I worked with was a team of AI coding agents. Each one is an AI agent, each runs in its own session, and each has one role:</p>
-
-  <ul>
-    <li><strong>Tech lead.</strong> Plans the work with me, writes the task for each of the others, then checks every report: it runs the full check and reads the change against the task. It also keeps the changelog and the log of what testing found.</li>
-    <li><strong>Engine and backend engineer.</strong> The engine, the protocol and the server. It follows the project rules to the letter and keeps the written rules for each area in step with the code.</li>
-    <li><strong>Front-end engineer.</strong> The web client. It has no game logic: it draws what the server sends, working from a written description of the view.</li>
-    <li><strong>QA testers.</strong> They write tests that fail on purpose to show each bug, and test in the browser. They work in numbered rounds, and they report instead of fixing.</li>
-    <li><strong>Designer.</strong> Proposes and draws visual options, and writes the handoff once I have chosen.</li>
-    <li><strong>Marketing.</strong> Drafts posts and plans. It never posts anything itself.</li>
-  </ul>
-
-  <figure class="diagram-figure">
-    <div class="diagram">
-      <svg viewBox="0 0 760 520" role="img" aria-labelledby="team-title team-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="team-title">How Feltro is built</title>
-        <desc id="team-desc">I sit at the top as the product owner. Below me is the tech lead, an AI agent, which hands tasks to an engine and backend engineer, a front-end engineer and QA testers, all AI agents, and checks their reports. A designer and marketing, also AI agents, send me options and drafts. The work lands in the repository, which holds the project rules, the docs and the tests. The full check and CI run on it, and I commit and ship each release to feltro.club.</desc>
-        <defs>
-          <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-            <path class="head" d="M0,0 L8,4 L0,8 z"/>
-          </marker>
-        </defs>
-
-        <!-- Top row: designer, me, marketing -->
-        <rect class="box" x="30" y="20" width="160" height="64" rx="3"/>
-        <text class="strong" x="110" y="47" text-anchor="middle">Designer</text>
-        <text class="small" x="110" y="66" text-anchor="middle">AI agent</text>
-
-        <rect class="box human" x="290" y="20" width="180" height="64" rx="3"/>
-        <text class="strong" x="380" y="43" text-anchor="middle">Me</text>
-        <text class="small" x="380" y="60" text-anchor="middle">Product owner, lead,</text>
-        <text class="small" x="380" y="75" text-anchor="middle">sole developer</text>
-
-        <rect class="box" x="570" y="20" width="160" height="64" rx="3"/>
-        <text class="strong" x="650" y="47" text-anchor="middle">Marketing</text>
-        <text class="small" x="650" y="66" text-anchor="middle">AI agent</text>
-
-        <path class="line" d="M192 56 H288" marker-start="url(#ah)" marker-end="url(#ah)"/>
-        <text class="small" x="240" y="48" text-anchor="middle">options, I pick</text>
-        <path class="line" d="M472 56 H568" marker-start="url(#ah)" marker-end="url(#ah)"/>
-        <text class="small" x="520" y="48" text-anchor="middle">drafts, I post</text>
-
-        <!-- Me and tech lead -->
-        <rect class="box" x="290" y="140" width="180" height="60" rx="3"/>
-        <text class="strong" x="380" y="166" text-anchor="middle">Tech lead</text>
-        <text class="small" x="380" y="184" text-anchor="middle">AI agent</text>
-        <path class="line" d="M380 86 V138" marker-start="url(#ah)" marker-end="url(#ah)"/>
-        <text class="small" x="392" y="108">decisions, rules</text>
-        <text class="small" x="392" y="124">reports to check</text>
-
-        <!-- Tech lead to the three engineers -->
-        <path class="line" d="M380 202 V235" marker-start="url(#ah)"/>
-        <path class="line" d="M150 235 H610"/>
-        <path class="line" d="M150 235 V268" marker-end="url(#ah)"/>
-        <path class="line" d="M380 235 V268" marker-end="url(#ah)"/>
-        <path class="line" d="M610 235 V268" marker-end="url(#ah)"/>
-        <text class="small" x="392" y="224">tasks down, reports up</text>
-
-        <rect class="box" x="50" y="270" width="200" height="64" rx="3"/>
-        <text class="strong" x="150" y="291" text-anchor="middle">Engine and backend</text>
-        <text class="strong" x="150" y="307" text-anchor="middle">engineer</text>
-        <text class="small" x="150" y="325" text-anchor="middle">AI agent</text>
-
-        <rect class="box" x="280" y="270" width="200" height="64" rx="3"/>
-        <text class="strong" x="380" y="298" text-anchor="middle">Front-end engineer</text>
-        <text class="small" x="380" y="317" text-anchor="middle">AI agent</text>
-
-        <rect class="box" x="510" y="270" width="200" height="64" rx="3"/>
-        <text class="strong" x="610" y="298" text-anchor="middle">QA testers</text>
-        <text class="small" x="610" y="317" text-anchor="middle">AI agents</text>
-
-        <!-- Into the repository -->
-        <path class="line" d="M150 336 V368" marker-end="url(#ah)"/>
-        <path class="line" d="M380 336 V368" marker-end="url(#ah)"/>
-        <path class="line" d="M610 336 V368" marker-end="url(#ah)"/>
-        <path class="line thin" d="M40 86 V392 H58" marker-end="url(#ah)"/>
-        <text class="small" transform="translate(28 240) rotate(-90)" text-anchor="middle">design handoff</text>
-
-        <rect class="box" x="60" y="370" width="660" height="44" rx="3"/>
-        <text class="strong" x="390" y="397" text-anchor="middle">Repository: project rules, docs, tests</text>
-
-        <!-- Checks, ship, live -->
-        <path class="line" d="M195 416 V438" marker-end="url(#ah)"/>
-        <rect class="box" x="60" y="440" width="270" height="36" rx="3"/>
-        <text x="195" y="463" text-anchor="middle">Full check and CI: lint, format, types, tests</text>
-        <path class="line" d="M332 458 H358" marker-end="url(#ah)"/>
-        <rect class="box human" x="360" y="440" width="210" height="36" rx="3"/>
-        <text x="465" y="463" text-anchor="middle">I commit and ship each release</text>
-        <path class="line" d="M572 458 H598" marker-end="url(#ah)"/>
-        <rect class="box" x="600" y="440" width="120" height="36" rx="3"/>
-        <text class="strong" x="660" y="463" text-anchor="middle">feltro.club</text>
-
-        <!-- Legend -->
-        <rect class="legend-human" x="60" y="494" width="22" height="12" rx="2"/>
-        <text class="small" x="90" y="504">human</text>
-        <rect class="legend-agent" x="160" y="494" width="22" height="12" rx="2"/>
-        <text class="small" x="190" y="504">AI agent</text>
-      </svg>
+  <section class="row text on-right">
+    <h2>Every shuffle can be checked</h2>
+    <div class="prose">
+      <p>When you play cards online, you cannot watch anybody shuffle. So Feltro lets its players check the shuffle afterwards.</p>
+      <p>Each round, called a hand, is dealt from its own secret 32-byte seed. The SHA-256 hash of that seed, its fingerprint, is public from the deal on. When the table closes, its players get the seeds for seven days. A page in their browser hashes every seed and compares it with the fingerprint, and it can deal any hand again. The seeds give away every card, also the ones nobody showed, which is why nobody gets them earlier.</p>
+      <p>The recipe: numbers from SHA-256 blocks of the seed and a counter, rejection sampling so that no card is favoured, then a Fisher-Yates shuffle. The server and the check page run the same code.</p>
+      <p>This shows that the deck was fixed at the deal and not changed afterwards. It does not show that the server picked the seed fairly, because the server picks it alone. For that part you still have to trust me. Where later cards depend on what players do, it checks only the deal.</p>
     </div>
-    <figcaption>How Feltro is built. The two outlined in gold are the human steps; everything else is an AI agent or a check.</figcaption>
-  </figure>
+  </section>
 
-  <p>The agents ask and I decide. Specifically:</p>
+  <section class="row beside on-right">
+    <figure class="pic">
+      <img src="/feltro/media/hand-replay.webp" srcset="/feltro/media/hand-replay-720.webp 720w, /feltro/media/hand-replay.webp 1440w" sizes="(max-width: 62.49875em) 100vw, 45vw" width="1440" height="900" loading="lazy" alt="A window with a list of finished hands. One is open as a step-by-step replay, with a play button and the fingerprint of its shuffle">
+      <figcaption>A finished hand as a replay. Other players' cards stay face down until the moment they were shown.</figcaption>
+    </figure>
+    <div class="words prose">
+      <h2>One engine: same inputs, same result</h2>
+      <p>All the rules are in one package that touches nothing outside itself: no network, no files, no clock, no random numbers of its own. It takes the state of a table and one action, and returns the new state. The time and the random numbers are handed to it.</p>
+      <p>So the same inputs always give the same result, and much of the site leans on that:</p>
+      <ul>
+        <li><b>Restarts.</b> The server saves a table after every change, in the middle of a hand too. After a restart the turn timers start again, so nobody runs out of time because I updated something.</li>
+        <li><b>Replays.</b> No replay is stored. The server keeps a log of every input, plays it again, and shows each step the way that player was allowed to see it.</li>
+        <li><b>Tests.</b> Some tests play random games. After every step they check that no chips appeared or vanished, that the turn order holds, and that nobody can see a card they should not.</li>
+        <li><b>New rules.</b> When a rule changes, old hands must still replay the way they were played. So hands dealt before the change keep the old code, and a test replays a log recorded before it, byte for byte. The rules are at version 6.</li>
+      </ul>
+    </div>
+  </section>
 
-  <ul>
-    <li><strong>Every product and game decision.</strong> The agents bring questions and options; I pick. Graveyard and Blackjack Hold'em are my own games. Tournaments were built from a spec I wrote.</li>
-    <li><strong>Every look and layout choice.</strong> The designer offers options and I choose. The agents do not decide for me.</li>
-    <li><strong>The architecture and the project rules.</strong> The rules at the top of this page (a pure engine, injected time and randomness, hidden cards that never leave the server, validated input) are written down in the project's rules file, which every agent reads before it starts work.</li>
-    <li><strong>The accounts and the operations.</strong> The rented server, Cloudflare, the sign-in apps, the domain and each deploy.</li>
-  </ul>
+  <section class="row text to-left">
+    <h2>Secrets stay on the server</h2>
+    <div class="prose">
+      <p>The server holds all the cards. A browser only gets a view made for its own player: their cards, the shared cards, and whatever has been turned face up for everybody. Whoever runs the table sees nothing extra. The page in the browser has no game logic: it draws what the server sends.</p>
+      <p>Tests search the views for any card that should not be there. Every message from a browser is checked before the server acts on it, and the engine still refuses an illegal move.</p>
+    </div>
+  </section>
 
-  <p>The work is checked at every step. Everything has tests, and a task is done only when the full check passes: lint, format, types and the whole test suite, which CI repeats on every push. The tech lead verifies every report against its task. The QA testers work in rounds, and larger or riskier changes get a separate review. No agent commits or pushes. I commit each change myself, and I ship and tag each release.</p>
+  <section class="row beside on-left">
+    <figure class="pic clip">
+      <div class="screen">
+        <img src="/feltro/media/editor-poster.webp" width="960" height="600" loading="lazy" data-clip="/feltro/media/editor.webm" alt="A form for designing a card game. Somebody types a name and changes the rules, and an example deal and a short description beside the form change with them">
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+      <figcaption>Designing a game. The example and the rules in plain words follow every change.</figcaption>
+    </figure>
+    <div class="words">
+      <h2>A game is data, not code</h2>
+      <p>A game here is a settings object: how many cards each player gets, what is in the deck, which hand beats which, how the betting works. When a new game needs something the others do not have, that becomes one more setting, and the older games stay as they were.</p>
+      <p>There are 32 kinds of poker made this way, starting with Texas Hold'em, the one from the films. Two are my own ideas. In one of them, Graveyard, a second row of cards burns every card of the same rank, in your hand and on the table.</p>
+      <p>An editor builds the same kind of object, so a game that a player designs runs on the same engine as the built-in ones. Players can save their games, publish them, and star the ones they like.</p>
+    </div>
+  </section>
 
-  <p>I want to be exact about that last point because it is the one that matters on a page like this. The agents write the code. The decisions, the rules they work under, the accounts, and the call on whether something ships are mine.</p>
+  <section class="row text to-right">
+    <h2>Tournaments on top of ordinary tables</h2>
+    <div class="prose">
+      <p>Tournaments came in December, for 2 to 90 players. The tournament is a state of its own in the engine, and it sends commands to its tables, such as seating a player or starting the next level. Players move between tables as others drop out, until one is left. Tables outside a tournament work exactly as they did before.</p>
+      <p>If a player disappears, the engine makes their moves. So a tournament always ends, even if everybody has gone to bed.</p>
+    </div>
+  </section>
 
-  <p><em>The code is private. I can show it on request.</em></p>
+  <section class="row beside on-right">
+    <figure class="pic clip">
+      <div class="screen">
+        <img src="/feltro/media/hand-poster.webp" width="960" height="600" loading="lazy" data-clip="/feltro/media/hand.webm" alt="A recording of one hand at a table with five players: the shared cards are turned over, the players take turns, and at the end the winner is shown">
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+      <figcaption>One hand, played by test players.</figcaption>
+    </figure>
+    <div class="words">
+      <h2>For the players it is just a link</h2>
+      <p>Somebody makes a table and sends the link. The others open it and sit down, on a computer or a phone. It is free, with no download and no sign-up. Signing in with Google or Discord is only needed for a few things, such as tournaments.</p>
+      <p>The chips are play money. They cannot be bought, sold or exchanged for anything. The table keeps a ledger of its chips, and the results always add up to zero, in the middle of a hand too.</p>
+    </div>
+  </section>
 
-  <p>Play it at <a href="https://feltro.club" rel="noopener">feltro.club</a>.</p>
+  <section class="row text to-left">
+    <h2>Running it for real</h2>
+    <div class="prose">
+      <p>Feltro used to run on my own PC. Since 16 December 2026 it runs in Docker on a rented server, behind a Cloudflare tunnel.</p>
+      <ul>
+        <li><b>If saving fails, the table stops.</b> It pauses itself, says that nothing is lost up to there, and cannot go on until saving works again.</li>
+        <li><b>Backups run every hour,</b> and one a day is copied off the server.</li>
+        <li><b>Updates get a rehearsal.</b> When one touches saved data, the new code first runs on a copy of the real data.</li>
+        <li><b>Bots went first.</b> Before the move, bots played hundreds of tables at once on the new server, to find out where it gives up.</li>
+        <li><b>Every push runs all the checks again:</b> lint, formatting, types and every test.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="row text on-left">
+    <h2 id="how-it-was-built">How it was built</h2>
+    <div class="prose">
+      <p>Feltro is one person and a handful of Claude Code chats, each with one job. One plans with me, writes the tasks and checks the results. Others build. Others try to break what was built, and report it instead of fixing it.</p>
+      <p>What Feltro does, how it looks, how the games play and what goes live are my decisions, and nothing is committed without me. This way of working is now a small open source project: <a href="/bisbo-method/">bisbo-method</a>.</p>
+      <p>The code is private, and I can show it on request. The site is not: <a href="https://feltro.club">feltro.club</a>.</p>
+    </div>
+  </section>
 
+  <nav aria-label="Projects">
+    <div class="row next on-left"><a href="/VPT/vpt.html"><span><small>Next project</small><b>Path Tracing</b><span>A renderer that works out how light travels through fog, written from scratch, then moved to the graphics card.</span></span><img src="/VPT/next.webp" width="950" height="366" loading="lazy" alt="Light shafts through a window into a foggy room"></a></div>
+    <div class="row names"><ul>
+      <li><a href="/desert-moba/">Desert Moba <small>Work in progress, Godot</small></a></li>
+      <li class="here"><span aria-current="page">Feltro <small>Play-money poker for friends</small></span></li>
+      <li><a href="/VPT/vpt.html">Path Tracing <small>C++, OpenMP, CUDA</small></a></li>
+      <li><a href="/killstreak/killstreak.html">Killstreak <small>Top-down shooter, on hold</small></a></li>
+    </ul></div>
+  </nav>
 </main>
 
-<script>
-(function () {
-  var videos = Array.prototype.slice.call(document.querySelectorAll('figure video[data-src]'));
-  if (!videos.length) return;
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var loaded = new WeakSet();
-
-  // Nothing is fetched until a clip is near the screen, and under reduced motion nothing is fetched at all:
-  // the poster stays as the still frame.
-  function load(video) {
-    if (loaded.has(video) || reduce.matches) return;
-    loaded.add(video);
-    video.src = video.getAttribute('data-src');
-    video.preload = 'auto';
-  }
-
-  function play(video) {
-    if (reduce.matches || document.hidden || !loaded.has(video)) return;
-    var p = video.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-
-  if (!('IntersectionObserver' in window)) return; // no observer: posters only
-
-  var near = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } });
-  }, { rootMargin: '300px 0px' });
-
-  var visible = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) play(e.target); else e.target.pause();
-    });
-  }, { threshold: 0.4 });
-
-  videos.forEach(function (v) { near.observe(v); visible.observe(v); });
-
-  document.addEventListener('visibilitychange', function () {
-    videos.forEach(function (v) {
-      if (document.hidden) { v.pause(); return; }
-      var r = v.getBoundingClientRect();
-      var onScreen = r.bottom > 0 && r.top < window.innerHeight && (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) >= r.height * 0.4;
-      if (onScreen) play(v);
-    });
-  });
-
-  function onMotionChange() {
-    if (reduce.matches) {
-      videos.forEach(function (v) { v.pause(); });
-    }
-  }
-  if (reduce.addEventListener) reduce.addEventListener('change', onMotionChange);
-  else if (reduce.addListener) reduce.addListener(onMotionChange);
-
-  // A clip that was loaded in the first frame it was visible starts as soon as it can play.
-  videos.forEach(function (v) {
-    v.addEventListener('canplay', function () {
-      var r = v.getBoundingClientRect();
-      var onScreen = r.bottom > 0 && r.top < window.innerHeight && (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) >= r.height * 0.4;
-      if (onScreen) play(v);
-    });
-  });
-})();
-</script>
-
+<footer class="row foot"><b>Christos Enotiadis</b><a class="go" href="/cv.pdf">CV</a><a class="link" href="https://github.com/Bisbouras">GitHub</a><a class="link" href="https://linkedin.com/in/christos-enotiadis">LinkedIn</a><a class="link" href="mailto:bisbouras@gmail.com">Email</a></footer>
 </body>
 </html>

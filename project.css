@@ -1,0 +1,245 @@
+/* The page of one project. Comes after site.css, which has the colours, fonts, menu bar, links and focus mark.
+
+   A page is a stack of ROWS. Every row draws its own piece of the gold line, so rows can stand in any order as long as the sides meet:
+     on-left    the line runs down the left side
+     on-right   ... down the right side
+     to-right   comes in on the left, crosses under the row, leaves on the right
+     to-left    the other way round
+   So after to-right comes on-right or to-left, after to-left comes on-left or to-right. On a phone the line stays on the left.
+
+   --px is one pixel of the drawing on a 1440 wide window (on a phone: of a 393 wide one). It sizes the line, pictures and the big
+   headline, never running text, which is in rem so that it grows when somebody zooms in. */
+
+:root {
+  --u: calc(min(100cqw, 2560px) / 14.4);   /* the unit of site.css, here measured without the scrollbar and without a script */
+  --px: calc(var(--u) / 100);
+  --rail: calc(36 * var(--px));            /* how far the line stands from the side of the window */
+  --edge: calc(72 * var(--px));            /* how far the words stand from it */
+  --w: 3px;                                /* the line: how thick */
+  --r: 14px;                               /* ... and how round its corners are */
+  --body: 1.1875rem;                       /* running text */
+  --gap: calc(2.2rem + 44 * var(--px));
+}
+body { container-type: inline-size; }
+.bar { margin-bottom: 0; }
+ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { text-wrap: balance; }
+video { display: block; }
+.lead a, .words a, .prose a { border-bottom: 1px solid var(--dim); padding-bottom: .08em; }
+.lead a:hover, .words a:hover, .prose a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ------------------------------------------------ rows and the line */
+.page { max-width: 2560px; margin: 0 auto; font-size: var(--body); line-height: 1.55; overflow-x: clip; }
+.row { position: relative; padding: 0 var(--edge); }
+.row::before, .row::after { position: absolute; pointer-events: none; z-index: 1; border: 0 solid var(--gold); }
+.on-left::before, .on-right::before { content: ""; top: 0; bottom: 0; width: var(--w); background: var(--gold); }
+.on-left::before { left: calc(var(--rail) - var(--w) / 2); }
+.on-right::before { right: calc(var(--rail) - var(--w) / 2); }
+.to-right, .to-left { padding-bottom: var(--r); }
+.to-right::before, .to-left::before { content: ""; top: 0; bottom: calc(var(--r) - var(--w) / 2); }
+.to-right::after, .to-left::after { content: ""; bottom: 0; height: calc(var(--r) + var(--w) / 2); }
+.to-right::before { left: calc(var(--rail) - var(--w) / 2); right: 50%; border-width: 0 0 var(--w) var(--w); border-bottom-left-radius: var(--r); }
+.to-right::after { left: 50%; right: calc(var(--rail) - var(--w) / 2); border-width: var(--w) var(--w) 0 0; border-top-right-radius: var(--r); }
+.to-left::before { right: calc(var(--rail) - var(--w) / 2); left: 50%; border-width: 0 var(--w) var(--w) 0; border-bottom-right-radius: var(--r); }
+.to-left::after { right: 50%; left: calc(var(--rail) - var(--w) / 2); border-width: var(--w) 0 0 var(--w); border-top-left-radius: var(--r); }
+
+/* ------------------------------------------------ the blocks */
+.row h2 { font-size: calc(1.4rem + 29 * var(--px)); line-height: 1.04; letter-spacing: -.04em; }
+.prose > * + *, .words > * + * { margin-top: 1.1em; }
+.prose, .words p { max-width: 38em; }                /* about 75 characters */
+code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: its round brackets look square */ color: var(--gold); overflow-wrap: anywhere; }
+
+/* the top: name, short facts, the first lines */
+.top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: calc(72 * var(--px)); align-items: end; padding-top: calc(26 * var(--px)); padding-bottom: calc(30 * var(--px)); }
+.top h1 { grid-column: 1 / -1; margin-left: -.045em; font-size: calc(150 * var(--px)); line-height: .98; letter-spacing: -.058em; }
+.top .lead { grid-row: 2; margin-top: calc(24 * var(--px)); font-size: 1.5rem; line-height: 1.42; letter-spacing: -.01em; }
+.top .lead p { max-width: 38em; }
+.top .lead p + p { margin-top: .7em; }
+.facts { grid-row: 2; grid-column: 2; list-style: none; padding: 0; font-family: var(--mono); font-size: 1rem; line-height: 1.5; color: var(--dim); }
+.facts li::first-letter { text-transform: uppercase; }
+.facts li + li { margin-top: .3rem; }
+.facts .go { font-family: var(--sans); margin-top: .6rem; }
+.facts .nocap::first-letter { text-transform: none; }
+
+/* words: the heading on the left, the text on the right, so the page is used and the lines stay short */
+.text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(56 * var(--px)); padding-top: var(--gap); padding-bottom: var(--gap); }
+.text .prose { grid-column: 2; padding-top: .35rem; }
+.text.after { padding-top: 1rem; }
+.note { font-size: 1rem; line-height: 1.5; color: var(--dim); }
+.note b { color: var(--gold); font-weight: 400; }
+.text .note { max-width: 26em; }
+
+/* two short parts beside each other */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(72 * var(--px)); padding-top: var(--gap); padding-bottom: var(--gap); }
+.pair h2 { margin-bottom: 1.4rem; }
+
+/* a wide picture. It stands on the line and runs out of the window on the side where the line is not */
+.wide img { width: 100%; height: auto; }
+.wide.on-left, .wide.to-right { padding-right: 0; }
+.wide.on-right, .wide.to-left { padding-left: 0; }
+.caption { padding-top: 1rem; padding-bottom: calc(var(--gap) * .5); font-size: 1rem; line-height: 1.5; color: var(--dim); }
+.caption p, .row figcaption { max-width: 45em; }
+.caption b, figcaption b { color: var(--gold); font-weight: 400; }
+.row figcaption { margin-top: .9rem; font-size: 1rem; line-height: 1.5; color: var(--dim); }
+
+/* one thing that matters: the picture fills the window and the line goes round what is in it. Once per page at most.
+   The line is an SVG on the picture, in the pixels of the picture. It comes in on the left and leaves on the right */
+.scene { position: relative; overflow: hidden; }
+.scene .in { position: relative; }
+.scene img { width: 100%; height: auto; }
+.scene svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.scene path { fill: none; stroke: var(--gold); stroke-width: 3.3; stroke-linejoin: round; stroke-linecap: round; }
+.scene .case { stroke: var(--sheet); stroke-width: 11; }
+
+/* a picture with words beside it. The picture runs out of the window on the side where the line is not */
+.beside { display: grid; column-gap: calc(64 * var(--px)); }
+.beside.on-right, .beside.to-left { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); padding-left: 0; }
+.beside.on-left, .beside.to-right { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); padding-right: 0; }
+.beside.on-left > .pic, .beside.to-right > .pic { order: 2; }
+.beside .pic { align-self: center; padding: calc(var(--gap) * .5) 0; }
+.beside .pic img, .beside .pic video { width: 100%; height: auto; }
+.beside .words { align-self: center; padding: calc(var(--gap) * .5) 0; }
+.beside.drawing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.beside.from-top > * { align-self: start; }          /* the words start at the top of the picture, so no hole opens under the introduction */
+.beside h2:not(:first-child) { margin-top: calc(var(--gap) * .75); }
+.beside .fill { align-self: stretch; position: relative; min-height: calc(560 * var(--px)); padding: 0; }   /* fill: the picture is cut to the height of the words. Never for a screenshot */
+.beside .fill img { position: absolute; height: 100%; object-fit: cover; object-position: 50% 82%; }
+.beside figcaption { padding-left: var(--edge); }
+.beside.on-left > .pic figcaption, .beside.to-right > .pic figcaption { padding-left: 0; padding-right: var(--edge); }
+
+/* a row of pictures of the same shape. --most keeps a small picture from being blown up */
+.pictures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, var(--most, 1fr)); justify-content: start; column-gap: calc(12 * var(--px)); padding-top: calc(var(--gap) * .3); padding-bottom: calc(var(--gap) * .6); }
+.pictures img { width: 100%; height: auto; }
+
+/* numbers, and steps */
+.numbers { padding-top: calc(var(--gap) * .6); padding-bottom: calc(var(--gap) * .6); }
+.numbers ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem calc(40 * var(--px)); margin-top: .5rem; list-style: none; }
+.numbers li { display: flex; flex-direction: column; }
+.numbers b { font-size: calc(1.2rem + 48 * var(--px)); line-height: 1.15; letter-spacing: -.05em; }
+.numbers span { max-width: 15em; font-size: 1rem; line-height: 1.45; color: var(--dim); }
+.prose ul, .prose ol { list-style: none; padding: 0; }
+.prose li { position: relative; padding-left: 1.7em; }
+.prose li + li { margin-top: .75em; }
+.prose li b { color: var(--ink); }
+.prose ul li::before { content: ""; position: absolute; left: .1em; top: .52em; width: .55em; height: .55em; border: 2px solid var(--gold); }
+.prose ol { counter-reset: n; }
+.prose ol li { counter-increment: n; }
+.prose ol li::before { content: counter(n); position: absolute; left: 0; font-weight: 700; color: var(--gold); }
+
+/* clips: a still picture that project.js turns into a silent loop, with a button to pause it */
+.clip .screen { position: relative; }
+.clip button { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--sheet); color: var(--gold); border: 2px solid var(--gold); }
+.clip button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.clip button .go-on, .clip button.off .stop { display: none; }
+.clip button.off .go-on { display: block; }
+
+/* the way on: the next project large, then all of them on the line */
+.next { padding-top: calc(var(--gap) * .6); }
+.next a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(56 * var(--px)); align-items: center; border-top: 1px solid var(--faint); padding: calc(var(--gap) * .5) 0; }
+.next small { display: block; font-family: var(--mono); font-size: 1rem; color: var(--gold); }
+.next b { display: block; margin: .1em 0 .12em -.04em; font-size: calc(104 * var(--px)); line-height: 1; letter-spacing: -.055em; }
+.next a:hover b { color: var(--gold); }
+.next span span { display: block; max-width: 22em; font-size: 1.25rem; line-height: 1.4; }
+.next img { width: 100%; height: auto; }
+.names { --n: 4; padding-bottom: 1.6rem; }
+.names::before { content: ""; top: 0; left: calc(var(--rail) - var(--w) / 2); right: calc(var(--edge) + (100% - 2 * var(--edge)) / var(--n) - 6px); height: var(--r); border-width: 0 0 var(--w) var(--w); border-bottom-left-radius: var(--r); }
+.names ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); list-style: none; padding-top: calc(var(--r) - var(--w) / 2); }
+.names li { position: relative; }
+.names li::before { content: ""; position: absolute; z-index: 2; left: 0; top: -6.5px; width: 13px; height: 13px; background: var(--sheet); border: 2.5px solid var(--gold); }
+.names .here::before { background: var(--gold); }
+.names li > * { display: block; padding: 1rem 1rem .5rem 0; font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.25; }
+.names li small { display: block; font-weight: 400; font-size: .95rem; letter-spacing: 0; line-height: 1.4; color: var(--dim); }
+.names a:hover, .names .here > * { color: var(--gold); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; max-width: 2560px; margin: 0 auto; padding-top: 1.2rem; padding-bottom: 2.4rem; font-size: 1rem; }
+.foot b { margin-right: auto; font-size: 1.25rem; letter-spacing: -.02em; }
+.foot .go { padding: .5rem 1.1rem .55rem; }
+
+/* the line draws itself round the beast while the picture comes up. Browsers that cannot do this, and people who want less movement,
+   see it finished */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .scene { view-timeline: --scene block; }
+  .scene .round { stroke-dasharray: 1 2; animation: round linear both; animation-timeline: --scene; animation-range: entry 45% cover 48%; }
+  @keyframes round { from { stroke-dashoffset: 1.001; } to { stroke-dashoffset: 0; } }
+} }
+
+/* ------------------------------------------------ a big PC screen */
+@media (min-width: 106.25em) {
+  :root { --body: 1.3125rem; --w: 4px; --r: 18px; }
+  .top .lead { font-size: 1.75rem; }
+  .caption, .row figcaption, .note, .facts { font-size: 1.0625rem; }
+}
+@media (min-width: 143.75em) {
+  :root { --body: 1.4375rem; }
+  .top .lead { font-size: 2.1rem; }
+  .facts, .caption, .row figcaption, .note { font-size: 1.2rem; }
+}
+
+/* ------------------------------------------------ below 1000 wide with normal text: the phone. Everything under each other, the line on the left */
+@media (max-width: 62.49875em) {
+  :root { --u: calc(min(100cqw, 560px) / 3.93); --rail: 16px; --edge: 38px; --w: 2.6px; --r: 12px; --body: 1.0625rem; --gap: 2.9rem; }
+  .row { padding-left: var(--edge) !important; padding-right: 22px; }
+  .on-right::before, .to-left::before, .to-right::before { left: calc(var(--rail) - var(--w) / 2); right: auto; top: 0; bottom: 0; width: var(--w); background: var(--gold); border: 0; border-radius: 0; }
+  .to-right::after, .to-left::after { content: none; }
+  .to-right, .to-left { padding-bottom: 0; }
+  .row.wide { padding-right: 0; }
+  .wide .closer { aspect-ratio: 4 / 3; object-fit: cover; object-position: 82% 50%; }   /* a very wide picture loses its sides, so what matters gets bigger */
+  .wide .column { aspect-ratio: 1; object-fit: cover; object-position: 12% 50%; }        /* a page screenshot: only its column of text */
+  .top, .text, .pair, .beside { display: block; }
+  .top { padding-top: 1.2rem; padding-bottom: 1.5rem; }
+  .top h1 { font-size: min(calc(60 * var(--px)), 6.4rem); line-height: 1; letter-spacing: -.05em; }
+  .top h1.long { font-size: min(calc(48 * var(--px)), 5rem); }
+  .top .lead { max-width: 36em; margin-top: 1rem; font-size: 1.2rem; line-height: 1.45; }
+  .facts { margin-top: .9rem; font-size: .94rem; line-height: 1.45; }
+  .row h2 { font-size: 1.95rem; line-height: 1.08; }
+  .text .prose { padding-top: 1.1rem; }
+  .text .note { padding: 0; }
+  .text.after { padding-top: .7rem; }
+  .pair h2 { margin-bottom: 1.1rem; }
+  .pair > * + * { margin-top: var(--gap); }
+  .caption { padding-top: .7rem; padding-bottom: 0; }
+  .row figcaption { margin-top: .6rem; }
+  .caption, .row figcaption, .note { font-size: .94rem; }
+  .scene .in { width: 172%; margin-left: -34%; }
+  .scene .pc { display: none; }
+  .scene::before { content: ""; position: absolute; z-index: 1; left: calc(var(--rail) - var(--w) / 2); top: 0; bottom: 0; width: var(--w); background: var(--gold); box-shadow: 0 0 0 2.5px var(--sheet); }
+  .scene::after { content: ""; position: absolute; z-index: 1; left: var(--rail); width: calc(42% - var(--rail)); top: calc(90.8% - var(--w) / 2); height: var(--w); background: var(--gold); }
+  .scene path { stroke-width: 6.1; }
+  .scene .case { stroke-width: 18; }
+  .beside { padding-top: calc(var(--gap) * .5); }
+  .row.beside { padding-right: 0; }
+  .beside .words { padding: 2.2rem 22px 0 0; }
+  .beside .pic { padding: 1.4rem 0 0; }
+  .beside .fill img { position: static; height: auto; }
+  .beside figcaption, .beside.on-left > .pic figcaption, .beside.to-right > .pic figcaption { padding: 0 22px 0 0; }
+  .pictures { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); row-gap: 1.4rem; }
+  .pictures.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .numbers { padding-top: var(--gap); padding-bottom: 0; }
+  .numbers ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numbers b { font-size: 2.3rem; }
+  .page > .text:last-of-type { padding-bottom: var(--gap); }   /* room above "Next project", whichever side the line leaves on */
+  .next { padding-top: 0; }
+  .next a { display: flex; flex-direction: column; align-items: stretch; gap: 1.1rem; padding: 1.5rem 0 1.8rem; }
+  .next b { font-size: 3.4rem; }
+  .next span span { font-size: 1.1rem; }
+  /* these two have empty room left and right of what they show: pull them out to the edge of the text */
+  .next img[src="/VPT/next.webp"] { margin-left: -17.3%; }
+  .next img[src="/killstreak/arena.svg"] { margin-left: -30.4%; }
+  .names::before { content: none; }
+  .names li::after { content: ""; position: absolute; left: calc(var(--rail) - var(--edge) - var(--w) / 2); top: 0; bottom: 0; width: var(--w); background: var(--gold); }
+  .names li:last-child::after { bottom: auto; height: 1rem; }
+  .names ul { display: block; padding: 0; }
+  .names li::before { left: calc(var(--rail) - var(--edge) - 6.5px); top: .85rem; }
+  .names li > * { padding: .55rem 0; font-size: 1.15rem; }
+  .names li small { display: inline; margin-left: .5rem; font-size: .9rem; }
+  .foot b { width: 100%; }
+}
+
+/* the drawings below 1300 are the narrow ones: not blown up past a size that reads well */
+@media (max-width: 81.24875em) { .beside.drawing .pic img { max-width: 32rem; margin: 0 auto; } }
+@media (max-width: 19.99em) { .numbers ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 19.99em) { .row h2 { hyphens: auto; } }
+/* very large text gives a PC window the phone layout: the pictures are not blown up to the whole of it */
+@media (max-width: 62.49875em) { .beside .pic, .pictures figure { max-width: 960px; } }
+/* where the keyboard stands when a clip could not load: a ring inside the picture, so all four sides show */
+.clip:focus-visible { outline: none; }
+.clip:focus-visible img { outline: 2px solid var(--gold); outline-offset: -2px; }

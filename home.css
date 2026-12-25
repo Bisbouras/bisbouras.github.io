@@ -1,0 +1,475 @@
+/* The home page. The colours, fonts, menu bar, links and the two units (u and rem) are in site.css.
+
+   The page is a drawing: the gold line sits in SVGs on top of each part, in the units of the drawing, so it always meets the words and the
+   pictures. That is why almost everything has a fixed place. On a phone the drawing is another one, 393 wide, see the second half.
+   On the first screen the headline, the words and the names stand still. The stage is a window: behind it the drawings stand side by side on
+   one ground line, and home.js slides them along. */
+
+/* the pictures that are not on the screen at first wait until the first one is there (the small script in the page's head) */
+.waiting img[loading="lazy"] { display: none; }
+
+/* ------------------------------------------------ the line and what belongs to it */
+.draw { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; overflow: visible; }
+.l { fill: none; stroke: var(--gold); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.case { fill: none; stroke: var(--sheet); stroke-width: 11; stroke-linejoin: round; } /* a dark edge, so the line reads on a picture */
+.nib { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; background: var(--ink); opacity: 0; pointer-events: none; z-index: 5; } /* the bright head of the line */
+.nib.on { opacity: 1; }
+/* what the line has not reached yet waits in the dark; only when the page may move (the class "draws") */
+svg [data-on], .screen > .crop, .box, .flowing [data-on] { transition: opacity .5s; }
+.draws svg [data-on]:not(.lit), .draws .screen[data-on]:not(.lit) > .crop, .draws .box[data-on]:not(.lit), .draws .flowing [data-on]:not(.lit) { opacity: .2; }
+.draws svg [data-on^="k-"]:not(.lit) { opacity: 0; }
+/* Killstreak: what the player sees opens from the player, once the line gets there */
+clipPath circle[data-on] { transition: r .8s cubic-bezier(.3, .1, .3, 1); }
+.draws clipPath circle[data-on]:not(.lit) { r: 0; }
+.draws:not(.ready) .flow path { visibility: hidden; } /* until home.js has cut the line to length */
+.arena path, .arena circle { fill: none; stroke: var(--faint); stroke-width: 18; }
+.arena circle { fill: var(--faint); stroke: none; }
+.arena .cone, .art .cone { fill: var(--gold); fill-opacity: .3; stroke: none; pointer-events: none; }
+.view { fill: var(--gold); fill-opacity: .3; stroke: none; }
+.me, .node { fill: var(--gold); }
+.foe { pointer-events: none; fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
+.foe.off { fill: none; stroke: var(--dim); stroke-dasharray: 3 3; } /* out of sight */
+
+/* ------------------------------------------------ first screen: 8.1u high. What stands still */
+main { width: calc(14.4 * var(--u)); margin: 0 auto; overflow-x: clip; }
+section { position: relative; }
+.hero { height: calc(8.1 * var(--u)); }
+.hero > * { position: absolute; }
+.hero h1 { left: calc(2.14 * var(--u)); top: calc(.36 * var(--u)); font-size: calc(.43 * var(--u)); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+.role { left: calc(.74 * var(--u)); top: calc(1.58 * var(--u)); font-size: calc(.13 * var(--u) + .8125rem); line-height: 1.2; letter-spacing: -.02em; }
+.want { left: calc(.64 * var(--u)); top: calc(2.07 * var(--u)); font-size: calc(1.63 * var(--u)); font-weight: 700; line-height: .9; letter-spacing: -.058em; white-space: nowrap; }
+.hero .link { position: relative; }
+.hero .link::after { content: ""; position: absolute; inset: calc(-.1 * var(--u)) calc(-.08 * var(--u)); } /* a bit more room for a finger than you see */
+.hero .keys { left: calc(2.16 * var(--u)); top: calc(.94 * var(--u)); flex-wrap: nowrap; }
+.say { left: 0; top: calc(5.99 * var(--u)); font-size: calc(.265 * var(--u)); line-height: 1.3; letter-spacing: -.015em; white-space: nowrap; }
+.say span { position: absolute; top: 0; }
+.p1 { left: calc(.72 * var(--u)); }
+.p2 { left: calc(3.46 * var(--u)); }
+.p3 { left: calc(7.44 * var(--u)); }
+.say [data-for] { transition: color .3s .2s; }
+.say [data-on] { color: var(--gold); }
+.say a, .say button { display: block; position: relative; letter-spacing: inherit; white-space: inherit; }
+.say a:hover, .say button:hover { color: var(--gold); }
+.say a::after, .say button::after { content: ""; position: absolute; inset: calc(-.05 * var(--u)) calc(-.1 * var(--u)); } /* a larger place to press */
+.show { position: static !important; }
+.show > * { position: absolute; }
+
+/* ------------------------------------------------ the stage: 5.04 high above the ground, and a little below it so the line has room */
+.stage { --step: calc(8.12 * var(--u)); left: calc(5.7 * var(--u)); top: calc(.44 * var(--u)); width: calc(8.7 * var(--u)); height: calc(5.12 * var(--u)); overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.dragging .stage { cursor: grabbing; }
+.panel { position: absolute; left: 0; top: 0; width: var(--step); height: 100%; transform: translateX(calc(var(--i) * var(--step))); }
+.panel img { pointer-events: none; -webkit-user-drag: none; }
+.pane { position: absolute; left: 0; top: 0; width: calc(6.9 * var(--u)); height: calc(5.04 * var(--u)); overflow: hidden; }
+.pane img { position: absolute; max-width: none; height: auto; }
+.ink { position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; } /* the line of one drawing */
+.ink text { fill: var(--ink); font-weight: 700; letter-spacing: -.02em; }
+.ink .dim { fill: var(--dim); font-weight: 400; letter-spacing: 0; }
+.ink .node, .you { fill: var(--gold); }
+.ink .tab { font-size: 17px; text-anchor: middle; }
+.friend text { font-size: 16px; text-anchor: middle; }
+.ink .foe { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
+.beast { aspect-ratio: 1472 / 1008; overflow: hidden; position: absolute; left: 0; top: 0; height: calc(5.04 * var(--u)); width: auto; max-width: none; }
+.beast.gone { width: calc(1.9 * var(--u)); padding-top: calc(.5 * var(--u)); color: var(--dim); font-size: calc(.075 * var(--u) + .46875rem); }
+.s-feltro .crop { --k: .84; --x: 140; --y: 178; position: absolute; left: calc(.5 * var(--u)); top: calc(.74 * var(--u)); width: calc(5.9 * var(--u)); height: calc(4.2 * var(--u)); }
+.s-vpt .pane { left: calc(.14 * var(--u)); width: calc(6.76 * var(--u)); }
+.s-vpt .pane img { left: calc(-.14 * var(--u)); top: calc(-.72 * var(--u)); width: calc(6.9 * var(--u)); }
+/* the small words on each drawing, with a way further down */
+.note { position: absolute; left: 0; top: calc(4.72 * var(--u)); background: var(--sheet); font-size: calc(.075 * var(--u) + .46875rem); line-height: 2.13; padding: 0 calc(.12 * var(--u)); white-space: nowrap; color: var(--dim); }
+.note i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* for screen readers only */
+.note a { position: relative; color: var(--ink); border-bottom: 1px solid var(--dim); }
+.note span + a { margin-left: calc(.1 * var(--u)); }
+.note a::after { content: ""; position: absolute; inset: calc(-.1 * var(--u)) calc(-.12 * var(--u)); }
+.note a:hover { color: var(--gold); border-color: var(--gold); }
+.s-feltro .note { left: calc(7 * var(--u)); top: calc(2.56 * var(--u)); }
+.s-vpt .note { left: calc(.3 * var(--u)); }
+.s-moba .note { left: calc(.02 * var(--u)); top: calc(.1 * var(--u)); }
+.s-kill .note { left: calc(5.16 * var(--u)); top: calc(3.34 * var(--u)); line-height: 1.8; }
+.s-kill .note span { display: block; }
+.s-kill .note span + a { margin: 0; }
+/* the next drawing looks in at the right, still in the dark: the line has not got there yet */
+.ahead { position: absolute; left: calc(7.96 * var(--u)); top: 0; width: calc(.8 * var(--u)); height: 100%; background: var(--sheet); opacity: .5; }
+/* where the edge of the stage cuts a drawing, the line runs along the cut, up to its highest point. So it is never broken, also halfway */
+.cut { position: absolute; top: 0; width: calc(.032 * var(--u)); height: calc(5.04 * var(--u)); background: var(--gold); transform: scaleY(0); transform-origin: 50% 100%; }
+.cut.left { left: 0; }
+.cut.right { left: calc(7.944 * var(--u)); }
+/* the line round the three short lines: a gold sheet, cut to the shape of a line by home.js (the clip path) */
+.thread { left: 0; top: 0; width: calc(14.4 * var(--u)); height: calc(8.1 * var(--u)); background: var(--gold); pointer-events: none; clip-path: polygon(0 0); }
+.js .rest { display: none; } /* without the script this line stands still instead */
+
+/* ------------------------------------------------ the names on the line */
+.names { list-style: none; left: 0; top: calc(7.06 * var(--u)); }
+.names li { position: absolute; left: calc(var(--x) * var(--u)); top: 0; width: calc(2.5 * var(--u)); height: calc(.8 * var(--u)); }
+.names a, .names button { display: block; width: 100%; padding: calc(.15 * var(--u)) calc(.1 * var(--u)) calc(.1 * var(--u)) 0; }
+.names b { display: block; font-size: calc(.1 * var(--u) + .625rem); line-height: 1.25; letter-spacing: -.02em; }
+.names span { display: block; font-size: calc(.075 * var(--u) + .46875rem); line-height: 1.35; color: var(--dim); white-space: nowrap; }
+.names li::before { content: ""; position: absolute; left: 0; top: calc(-.065 * var(--u)); width: calc(.13 * var(--u)); height: calc(.13 * var(--u)); background: var(--sheet); border: calc(.024 * var(--u)) solid var(--gold); }
+.names [data-on] b, .names a:hover b, .names button:hover b { color: var(--gold); }
+.names [data-on]::before { background: var(--gold); }
+.bead { left: calc(.72 * var(--u)); top: calc(6.995 * var(--u)); width: calc(.13 * var(--u)); height: calc(.13 * var(--u)); background: var(--ink); pointer-events: none; } /* walks to the next name */
+.pause { left: calc(13.4 * var(--u)); top: calc(6.88 * var(--u)); width: calc(.36 * var(--u)); height: calc(.36 * var(--u)); background: var(--sheet); border: calc(.02 * var(--u)) solid var(--gold); }
+.pause::after { content: ""; position: absolute; inset: calc(-.08 * var(--u)); }
+.pause svg { width: 100%; height: 100%; fill: var(--gold); }
+.pause:hover { background: var(--gold); }
+.pause:hover svg { fill: var(--dark); }
+.pause .p-go, .stopped .p-stop { display: none; }
+.stopped .p-go { display: block; }
+html:not(.js) .pause, html:not(.js) .bead { display: none; }
+
+/* the page opens: the wolf, down the side, along the ground, round the first drawing, round its words, along the names. Done in 2.4 seconds.
+   The words and the picture are there from the start */
+@keyframes draw { from { stroke-dasharray: 1 2; stroke-dashoffset: 1.001; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+@keyframes draw-back { from { stroke-dasharray: 1 2; stroke-dashoffset: -1.001; } to { stroke-dasharray: 1 2; stroke-dashoffset: 0; } }
+.play .a1 { animation: draw .55s cubic-bezier(.5, 0, .8, .8) both; }
+.play .a2 { animation: draw .25s .55s linear both; }
+.play .panel[data-on] .l, .play .panel[data-on] .case { animation: draw 1.05s .8s cubic-bezier(.35, .2, .6, .95) both; }
+.play .a4 { animation: draw .06s 1.82s linear both; }
+.play .a6 { animation: draw .24s 2.16s linear both; }
+.play .bead { opacity: 0; }
+
+/* ------------------------------------------------ the scenes: 8.1u each, one for each project */
+.scene { height: calc(8.1 * var(--u)); }
+.scene > * { position: absolute; }
+.scene h2 { font-size: calc(.72 * var(--u)); line-height: .98; letter-spacing: -.05em; }
+.scene h2 a:hover { color: var(--gold); }
+.can-open .scene { cursor: pointer; } /* a click anywhere on a project opens its page */
+.can-open .scene .arena { cursor: crosshair; }
+.scene .txt { font-size: calc(.095 * var(--u) + .59375rem); line-height: 1.5; }
+.scene .made, .scene .state { font-family: var(--mono); font-size: calc(.075 * var(--u) + .46875rem); line-height: 1.5; }
+.made { color: var(--dim); }
+.state { color: var(--gold); }
+.art { left: 0; top: 0; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.art .live { pointer-events: all; touch-action: pan-y; }
+.hit { fill: transparent; stroke: none; }
+.tag { background: var(--sheet); font-size: calc(.075 * var(--u) + .46875rem); padding: calc(.04 * var(--u)) calc(.11 * var(--u)) calc(.05 * var(--u)); line-height: 1.3; }
+.tag.art { left: 0; top: auto; bottom: 0; width: auto; color: var(--dim); }
+
+.fight { left: 0; top: calc(.44 * var(--u)); width: 100%; height: calc(7.66 * var(--u)); overflow: hidden; }
+.fight img { width: calc(15.32 * var(--u)); max-width: none; height: auto; margin-top: calc(-.46 * var(--u)); }
+.sand { left: calc(.72 * var(--u)); top: calc(.92 * var(--u)); width: calc(3.22 * var(--u)); }
+.sand h2 { margin-left: calc(-.04 * var(--u)); white-space: nowrap; }
+.sand .state { margin-bottom: calc(.05 * var(--u)); }
+.sand .txt { margin: calc(.2 * var(--u)) 0 calc(.16 * var(--u)); }
+.sand .made { color: var(--ink); }
+.sand .more { margin-top: calc(.16 * var(--u)); }
+
+.feltro h2 { left: calc(.68 * var(--u)); top: calc(.96 * var(--u)); }
+.lead { left: calc(.72 * var(--u)); top: calc(1.88 * var(--u)); width: calc(4.5 * var(--u)); font-size: calc(.13 * var(--u) + .8125rem); line-height: 1.3; letter-spacing: -.01em; }
+.feltro .txt { left: calc(.72 * var(--u)); top: calc(2.86 * var(--u)); width: calc(4.4 * var(--u)); }
+.feltro .two { top: calc(3.88 * var(--u)); }
+.feltro .more { left: calc(.72 * var(--u)); top: calc(4.78 * var(--u)); }
+.feltro .made { left: calc(.72 * var(--u)); top: calc(7.2 * var(--u)); }
+.screen { left: calc(5.7 * var(--u)); top: calc(1.62 * var(--u)); width: calc(7.84 * var(--u)); height: calc(5.26 * var(--u)); }
+.screen .crop { position: absolute; left: calc(.1 * var(--u)); width: calc(7.64 * var(--u)); }
+/* a piece of a picture: --k is its scale in page widths, --x and --y the corner of the piece in the pixels of the picture */
+.crop { display: block; overflow: hidden; }
+.crop img { width: calc(var(--k) * calc(14.4 * var(--u))); max-width: none; height: auto; margin: calc(var(--y) * var(--k) * calc(-.01 * var(--u))) 0 0 calc(var(--x) * var(--k) * calc(-.01 * var(--u))); }
+.feltro .words { left: calc(.72 * var(--u)); top: calc(1.88 * var(--u)); }
+/* each block has the room it needs in the design, and pushes the next one down when zooming makes it taller */
+.words > .lead { min-height: calc(.98 * var(--u)); padding-bottom: calc(.1 * var(--u)); }
+.words > .txt { min-height: calc(1.02 * var(--u)); padding-bottom: calc(.12 * var(--u)); }
+.words > .two { min-height: calc(.9 * var(--u)); padding-bottom: calc(.12 * var(--u)); }
+/* two pieces of one page, with the part between them left out */
+.top { --k: .87; --x: 40; --y: 128; top: calc(.16 * var(--u)); height: calc(1.45 * var(--u)); }
+.low { --k: .87; --x: 40; --y: 514; top: calc(1.74 * var(--u)); height: calc(3.35 * var(--u)); }
+.feltro .slab { left: calc(5.2 * var(--u)); top: calc(6.92 * var(--u)); width: calc(8.84 * var(--u)); height: calc(.13 * var(--u)); background: #2b2b2f; clip-path: polygon(0 0, 100% 0, 98.5% 100%, 1.5% 100%); }
+
+.box { top: calc(.44 * var(--u)); width: calc(4.5 * var(--u)); height: auto; }
+.box.a { left: 0; }
+.box.b { left: calc(4.62 * var(--u)); }
+.cap { left: calc(.72 * var(--u)); top: calc(5.02 * var(--u)); font-size: calc(.075 * var(--u) + .46875rem); color: var(--dim); }
+.vpt h2 { left: calc(9.58 * var(--u)); top: calc(.8 * var(--u)); }
+.vpt .txt { left: calc(9.62 * var(--u)); top: calc(2.94 * var(--u)); width: calc(4 * var(--u)); }
+.vpt .words { left: calc(9.62 * var(--u)); top: calc(2.94 * var(--u)); width: calc(4 * var(--u)); }
+.vpt .words > .txt { min-height: calc(1.3 * var(--u)); }
+.vpt .words > .made { min-height: calc(.42 * var(--u)); padding-bottom: calc(.08 * var(--u)); }
+.vpt .more { left: calc(9.62 * var(--u)); top: calc(4.66 * var(--u)); }
+.fast { left: calc(.72 * var(--u)); top: calc(5.74 * var(--u)); width: calc(13 * var(--u)); display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(.06 * var(--u)) calc(.24 * var(--u)); font-size: calc(.095 * var(--u) + .59375rem); }
+.fast b { font-size: calc(.56 * var(--u)); line-height: 1.15; letter-spacing: -.045em; white-space: nowrap; }
+.scale { z-index: 1; left: 0; top: calc(7.14 * var(--u)); width: 100%; font-family: var(--mono); font-size: calc(.075 * var(--u) + .46875rem); }
+.scale i { font-style: normal; color: var(--dim); }
+.scale > span { position: absolute; top: 0; white-space: nowrap; }
+.scale > span::before { content: ""; position: absolute; left: 0; top: calc(-.21 * var(--u)); width: calc(.14 * var(--u)); height: calc(.14 * var(--u)); background: var(--gold); }
+.scale > span:nth-child(1) { left: calc(.72 * var(--u)); }
+.scale > span:nth-child(2) { left: calc(2.16 * var(--u)); }
+.scale > span:nth-child(3) { right: calc(.72 * var(--u)); }
+.scale > span:nth-child(3)::before { left: auto; right: 0; }
+
+.kill h2 { left: calc(.68 * var(--u)); top: calc(1.1 * var(--u)); }
+.kill .state { left: calc(.72 * var(--u)); top: calc(1.96 * var(--u)); }
+.kill .txt { left: calc(.72 * var(--u)); top: calc(2.36 * var(--u)); width: calc(4.3 * var(--u)); }
+.kill .more { left: calc(.72 * var(--u)); top: calc(3.42 * var(--u)); }
+.kill .made { left: calc(.72 * var(--u)); top: calc(4 * var(--u)); }
+.look { left: calc(.72 * var(--u)); top: calc(5.9 * var(--u)); font-size: calc(.075 * var(--u) + .46875rem); color: var(--dim); }
+html:not(.js) .look { display: none; }
+
+/* Desert Moba and Feltro were built with my workflow: a quiet way there, next to their tools */
+.built { font-size: calc(.075 * var(--u) + .46875rem); line-height: 1.5; }
+.built a { position: relative; color: var(--dim); padding-left: calc(.21 * var(--u)); }
+.built a::before { content: ""; position: absolute; left: 0; top: .2em; width: calc(.11 * var(--u)); height: calc(.11 * var(--u)); border: calc(.022 * var(--u)) solid var(--gold); }
+.built a::after { content: ""; position: absolute; inset: calc(-.08 * var(--u)) calc(-.08 * var(--u)); }
+.built a:hover { color: var(--gold); }
+.sand .built { margin-top: calc(.1 * var(--u)); }
+.feltro .built { left: calc(.72 * var(--u)); top: calc(7.46 * var(--u)); }
+
+/* ------------------------------------------------ my workflow: under the projects, on the same line. Less than half a screen */
+.flowing { height: calc(3.4 * var(--u)); }
+.flowing > * { position: absolute; }
+.flowing h2 { left: calc(.69 * var(--u)); top: calc(.54 * var(--u)); font-size: calc(.5 * var(--u)); letter-spacing: -.045em; white-space: nowrap; }
+.flowing .txt { left: calc(.72 * var(--u)); top: calc(1.2 * var(--u)); width: calc(4 * var(--u)); font-size: calc(.085 * var(--u) + .53125rem); line-height: 1.5; }
+.flowing .words { left: calc(.72 * var(--u)); top: calc(1.2 * var(--u)); width: calc(4 * var(--u)); }
+.flowing .words > .txt { min-height: calc(.94 * var(--u)); padding-bottom: 0; }
+.flowing .lead { left: calc(5.72 * var(--u)); top: calc(.5 * var(--u)); width: auto; font-weight: 700; letter-spacing: -.035em; font-size: calc(.15 * var(--u) + .9375rem); line-height: 1.5; white-space: nowrap; }
+.flowing .lead span { display: block; }
+.flowing .mine { left: calc(5.72 * var(--u)); top: calc(2.19 * var(--u)); font-size: calc(.32 * var(--u)); line-height: 1.35; font-weight: 700; letter-spacing: -.035em; color: var(--gold); white-space: nowrap; }
+
+/* ------------------------------------------------ about, experience, studies and contact */
+.end { height: calc(5.3 * var(--u)); }
+#experience { scroll-margin-top: calc(.72 * var(--u)); }
+.job, footer > * { position: absolute; }
+.job { left: calc(.72 * var(--u)); top: calc(.6 * var(--u)); width: calc(3.8 * var(--u)); }
+.work { left: calc(5 * var(--u)); width: calc(6.3 * var(--u)); }
+.study { left: calc(11.74 * var(--u)); width: calc(2 * var(--u)); }
+.job h2 { font-size: calc(.075 * var(--u) + .46875rem); font-weight: 400; color: var(--dim); letter-spacing: 0; margin-bottom: calc(.1 * var(--u)); }
+.job h3 { font-size: calc(.17 * var(--u) + 1.0625rem); margin-bottom: calc(.08 * var(--u)); }
+.job .state { font-family: var(--mono); font-size: calc(.075 * var(--u) + .46875rem); margin-bottom: calc(.06 * var(--u)); }
+/* the link is only as wide as the address: 4.17em is "bisbouras", 4.57em "gmail.com". The words end and start where the line expects them */
+.mail { left: calc(3.78 * var(--u) - 4.17em); top: calc(3.12 * var(--u)); width: calc(8.74em + 1.94 * var(--u)); height: calc(.9 * var(--u)); font-size: calc(.74 * var(--u)); font-weight: 700; letter-spacing: -.045em; line-height: 1.2; }
+.mail span { position: absolute; right: calc(100% - 4.17em); }
+.mail span:last-child { right: auto; left: calc(4.17em + 1.94 * var(--u)); }
+.mail i { position: absolute; left: calc(4.17em + .52 * var(--u)); color: transparent; } /* the @ is drawn by the gold line */
+.mail:hover { color: var(--gold); }
+footer .keys { right: calc(.74 * var(--u)); top: calc(3.4 * var(--u)); }
+.date { left: calc(.72 * var(--u)); top: calc(4.72 * var(--u)); font-size: calc(.075 * var(--u) + .46875rem); color: var(--dim); }
+
+@media (min-width: 62.5em) {
+  .ph { display: none !important; }
+}
+/* a small PC screen, or zoomed in: the words are bigger against the drawing, so About gets a little more width to stay in its frame */
+@media (min-width: 62.5em) and (max-width: 84.375em) {
+  .job.about { width: calc(4.15 * var(--u)); }
+}
+/* between the phone page and a 1440 screen the words are bigger against the drawing: more room above the line and between the columns */
+@media (min-width: 62.5em) and (max-width: 89.99875em) {
+  .fast { top: calc(5.62 * var(--u)); }
+  .flowing h2 { top: calc(.4 * var(--u)); }
+  .flowing .words { top: calc(1.02 * var(--u)); width: calc(4.5 * var(--u)); }
+  .flowing .words > .txt { line-height: 1.4; }
+  .work { left: calc(5.35 * var(--u)); width: calc(6.05 * var(--u)); }
+}
+@media (min-width: 62.5em) and (max-width: 76.25em) {
+  .flowing h2 { top: calc(.36 * var(--u)); font-size: calc(.46 * var(--u)); }
+  .flowing .words { top: calc(.9 * var(--u)); }
+  .flowing .words > .txt { line-height: 1.25; }
+}
+@media (min-width: 62.5em) and (max-width: 70em) {
+  .job { top: calc(.48 * var(--u)); }
+  .job.about { width: calc(4.2 * var(--u)); }
+}
+/* narrower still: About needs five lines, not six, or its last one sits on the gold line */
+@media (min-width: 62.5em) and (max-width: 71.99875em) {
+  .job { top: calc(.48 * var(--u)); }
+  .job.about { width: calc(4.55 * var(--u)); }
+  .job.about p { line-height: 1.4; }
+  .work { left: calc(5.62 * var(--u)); width: calc(5.9 * var(--u)); }
+  .study { left: calc(11.74 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause { display: none; }
+  .say [data-for] { transition: none; }
+}
+
+/* ================================================ phone: its own drawing, 393 units wide */
+@media (max-width: 62.49875em) {
+  /* as in site.css, but the widest the phone drawing gets is counted in the text size (35rem is 560px at normal text), so that
+     very large text gets a wider drawing and the two keep their proportion */
+  :root { --u: calc(min(100vw - var(--sb, 0px), 35rem) / 3.93); }
+  .pc { display: none !important; }
+  .words { display: contents; } /* no groups here: each line keeps its own place */
+  .words > * { position: absolute; }
+  .words > .lead, .words > .txt, .words > .two, .words > .made, .flowing .words > .txt, .vpt .words > .txt { min-height: 0; padding-bottom: 0; }
+  main { width: calc(3.93 * var(--u)); }
+  body { font-size: calc(.0825 * var(--u) + .51562rem); }
+  .l { stroke-width: 2.6; }
+  .case { stroke-width: 8; }
+
+  .hero { height: calc(calc(6.72 * var(--u)) + var(--n) * calc(.4 * var(--u))); }
+  .hero h1 { left: calc(1.4 * var(--u)); top: calc(.46 * var(--u)); font-size: calc(.296 * var(--u)); }
+  .role { left: calc(.36 * var(--u)); top: calc(1.31 * var(--u)); font-size: calc(.09 * var(--u) + .5625rem); }
+  .want { left: calc(.33 * var(--u)); top: calc(1.6 * var(--u)); font-size: calc(.74 * var(--u)); line-height: .88; }
+  .say { top: 0; font-size: calc(.164 * var(--u)); }
+  .say a::after, .say button::after { inset: calc(-.033 * var(--u)) calc(-.1 * var(--u)); }
+  .say .p1, .say .p2, .say .p3 { left: calc(.36 * var(--u)); }
+  .say .p1 { top: calc(3.08 * var(--u)); }
+  .say .p2 { top: calc(3.36 * var(--u)); }
+  .say .p3 { top: calc(3.64 * var(--u)); }
+  .hero .keys { left: calc(1.41 * var(--u)); top: calc(.84 * var(--u)); gap: calc(.13 * var(--u)); font-size: calc(.0725 * var(--u) + .45312rem); }
+
+  /* the drawings start right on the line at the left side, so the stage is a hair wider than they are */
+  .stage { --step: calc(3.56 * var(--u)); left: calc(.14 * var(--u)); top: calc(4.08 * var(--u)); width: calc(3.79 * var(--u)); height: calc(2.44 * var(--u)); }
+  .panel { left: calc(.02 * var(--u)); }
+  .pane, .s-vpt .pane { left: 0; width: calc(2.9 * var(--u)); height: calc(2.36 * var(--u)); }
+  .cut.left { left: calc(.007 * var(--u)); }
+  .beast { height: calc(2.36 * var(--u)); }
+  .beast.gone { width: calc(1.15 * var(--u)); padding: calc(.3 * var(--u)) 0 0 calc(.08 * var(--u)); font-size: calc(.06 * var(--u) + .375rem); }
+  .s-feltro .crop { --k: .6; left: calc(.16 * var(--u)); top: calc(.46 * var(--u)); width: calc(2.4 * var(--u)); height: calc(.4 * var(--u)); }
+  .s-feltro .r1, .s-feltro .r2, .s-feltro .r3 { width: calc(1.1 * var(--u)); height: calc(.3 * var(--u)); }
+  .s-feltro .x.x { --x: 140; left: calc(.16 * var(--u)); width: calc(2.1 * var(--u)); }
+  .s-feltro .r1.x { width: calc(1.1 * var(--u)); }
+  .s-feltro .r1 { --y: 282; --x: 560; top: calc(.99 * var(--u)); left: calc(1.66 * var(--u)); width: calc(1.66 * var(--u)); }
+  .s-feltro .r2 { --y: 357; --x: 700; top: calc(1.43 * var(--u)); left: calc(2.5 * var(--u)); width: calc(.82 * var(--u)); }
+  .s-feltro .r3 { --y: 433; --x: 676; top: calc(1.87 * var(--u)); left: calc(2.36 * var(--u)); width: calc(.96 * var(--u)); }
+  .ink .tab { font-size: 14px; }
+  .s-vpt .pane img { left: calc(-.14 * var(--u)); top: calc(-.36 * var(--u)); width: calc(3.36 * var(--u)); }
+  .ink .foe { stroke-width: 2; }
+  .note { top: calc(2.1 * var(--u)); font-size: calc(.0675 * var(--u) + .42188rem); line-height: 1.85; padding: 0 calc(.08 * var(--u)); }
+  .note span { display: none; }
+  .s-moba .note span { display: inline; }
+  .note a { margin: 0 !important; }
+  .s-moba .note a { margin-left: calc(.08 * var(--u)) !important; }
+  .s-feltro .note { left: calc(2.7 * var(--u)); top: calc(.06 * var(--u)); }
+  .s-vpt .note { left: calc(.14 * var(--u)); }
+  .s-moba .note { left: 0; top: 0; }
+  .s-kill .note { left: calc(2.44 * var(--u)); top: calc(1.36 * var(--u)); width: calc(.98 * var(--u)); line-height: 1.4; white-space: normal; }
+  .s-kill .note a { display: inline-block; margin-top: calc(.05 * var(--u)) !important; }
+  .ahead { left: calc(3.48 * var(--u)); width: calc(.4 * var(--u)); }
+  .cut { width: calc(.026 * var(--u)); height: calc(2.36 * var(--u)); }
+  .cut.right { display: none; }
+  .thread { width: calc(3.93 * var(--u)); height: 100%; }
+
+  .names { left: calc(.36 * var(--u)); top: calc(6.62 * var(--u)); }
+  .names li { position: relative; left: 0; width: calc(3.4 * var(--u)); height: calc(.4 * var(--u)); }
+  .names a, .names button { display: flex; align-items: baseline; gap: calc(.1 * var(--u)); height: 100%; padding: calc(.07 * var(--u)) 0 0; }
+  .names b { font-size: calc(.09 * var(--u) + .5625rem); white-space: nowrap; }
+  .names span { font-size: calc(.0675 * var(--u) + .42188rem); }
+  .names li::before { left: calc(-.255 * var(--u)); top: calc(.15 * var(--u)); width: calc(.11 * var(--u)); height: calc(.11 * var(--u)); border-width: calc(.02 * var(--u)); }
+  .bead { left: calc(.105 * var(--u)); top: calc(6.77 * var(--u)); width: calc(.11 * var(--u)); height: calc(.11 * var(--u)); }
+  .pause { left: calc(3.45 * var(--u)); top: calc(calc(6.24 * var(--u)) + var(--n) * calc(.4 * var(--u))); width: calc(.32 * var(--u)); height: calc(.32 * var(--u)); }
+
+  .play .a2 { animation-duration: .08s; }
+  .play .a3 { animation: draw .2s .84s linear both; }
+  .play .panel[data-on] .l, .play .panel[data-on] .case { animation-name: draw-back; animation-delay: 1.04s; animation-duration: .9s; }
+  .play .a6 { animation-delay: 1.9s; animation-duration: .4s; }
+
+  .scene { height: calc(7.6 * var(--u)); }
+  .scene h2 { left: calc(.34 * var(--u)); top: calc(.5 * var(--u)); font-size: calc(.46 * var(--u)); }
+  .scene .txt { font-size: calc(.0825 * var(--u) + .51562rem); line-height: 1.45; }
+  .scene .made, .scene .state { font-size: calc(.07 * var(--u) + .4375rem); }
+  .fight { top: calc(2.96 * var(--u)); height: calc(4.23 * var(--u)); }
+  .fight img { width: calc(3.93 * var(--u)); margin: 0; }
+  .sand { left: calc(.36 * var(--u)); top: calc(.42 * var(--u)); width: calc(3.35 * var(--u)); }
+  .sand .made { color: var(--dim); }
+  .sand h2 { margin-left: calc(-.02 * var(--u)); }
+  .sand .txt { margin: calc(.08 * var(--u)) 0 calc(.06 * var(--u)); }
+  .sand .more { position: absolute; right: calc(.04 * var(--u)); top: calc(6.83 * var(--u)); margin: 0; } /* on the bottom row, or it would run onto the picture */
+  .tag { font-size: calc(.07 * var(--u) + .4375rem); }
+  .tag.art { bottom: calc(.41 * var(--u)); }
+  .lead { left: calc(.36 * var(--u)); top: calc(1.06 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.1 * var(--u) + .625rem); }
+  .feltro .txt { left: calc(.36 * var(--u)); top: calc(1.64 * var(--u)); width: calc(3.4 * var(--u)); }
+  .feltro .two { display: none; }
+  .feltro .more { left: calc(.36 * var(--u)); top: calc(2.98 * var(--u)); }
+  .feltro .made { left: calc(.36 * var(--u)); top: calc(6.84 * var(--u)); width: calc(3.3 * var(--u)); }
+  .screen { left: calc(.47 * var(--u)); top: calc(3.66 * var(--u)); width: calc(2.99 * var(--u)); height: calc(2.38 * var(--u)); }
+  .screen .crop { left: calc(.03 * var(--u)); width: calc(2.92 * var(--u)); }
+  .top { --k: .47; --x: 50; --y: 128; top: calc(.05 * var(--u)); height: calc(.79 * var(--u)); }
+  .low { --k: .47; --x: 50; --y: 606; top: calc(.94 * var(--u)); height: calc(1.38 * var(--u)); }
+  .feltro .slab { left: calc(.28 * var(--u)); top: calc(6.04 * var(--u)); width: calc(3.37 * var(--u)); height: calc(.07 * var(--u)); }
+  .pill { --k: .85; --x: 62; --y: 534; left: calc(.5 * var(--u)); top: calc(6.375 * var(--u)); width: calc(2.92 * var(--u)); height: calc(.29 * var(--u)); }
+  .vpt .txt { left: calc(.36 * var(--u)); top: calc(1.46 * var(--u)); width: calc(3.35 * var(--u)); font-size: calc(.08 * var(--u) + .5rem); }
+  .vpt .made { left: calc(.36 * var(--u)); top: calc(2.2 * var(--u)); }
+  .vpt .more { left: auto; right: calc(.2 * var(--u)); top: calc(2.17 * var(--u)); font-size: calc(.075 * var(--u) + .46875rem); }
+  .box { top: calc(2.5 * var(--u)); width: calc(1.92 * var(--u)); }
+  .box.b { left: calc(2.01 * var(--u)); }
+  .cap, .vpt .cap { left: calc(.36 * var(--u)); top: calc(4.5 * var(--u)); font-size: calc(.07 * var(--u) + .4375rem); }
+  .fast { left: calc(.36 * var(--u)); top: calc(5.02 * var(--u)); width: calc(3.35 * var(--u)); display: block; font-size: calc(.08 * var(--u) + .5rem); line-height: 1.4; }
+  .fast b { display: block; font-size: calc(.33 * var(--u)); margin-bottom: calc(.04 * var(--u)); }
+  .scale { top: calc(6.54 * var(--u)); font-size: calc(.07 * var(--u) + .4375rem); }
+  .scale > span:first-child i { display: none; }
+  .scale > span::before { top: calc(-.19 * var(--u)); width: calc(.1 * var(--u)); height: calc(.1 * var(--u)); }
+  .scale > span:nth-child(1) { left: calc(.36 * var(--u)); }
+  .scale > span:nth-child(2) { left: calc(.74 * var(--u)); }
+  .scale > span:nth-child(3) { right: calc(.36 * var(--u)); }
+  .kill .state { left: calc(.36 * var(--u)); top: calc(1.04 * var(--u)); }
+  .kill .txt { left: calc(.36 * var(--u)); top: calc(1.3 * var(--u)); width: calc(3.35 * var(--u)); }
+  .kill .more { left: calc(.36 * var(--u)); top: calc(2.16 * var(--u)); }
+  .kill .made { left: calc(.36 * var(--u)); top: calc(2.62 * var(--u)); }
+  .look { display: none; }
+  .foe { stroke-width: 2; }
+
+  .feltro .built { left: calc(.36 * var(--u)); top: calc(7.27 * var(--u)); }
+  .sand .built { position: absolute; left: 0; top: calc(6.85 * var(--u)); margin: 0; }
+  .flowing { height: calc(4.9 * var(--u)); }
+  .flowing h2 { left: calc(.34 * var(--u)); top: calc(.46 * var(--u)); font-size: calc(.4 * var(--u)); }
+  .flowing .lead { left: calc(.36 * var(--u)); top: calc(.98 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.1 * var(--u) + .625rem); line-height: 1.35; white-space: normal; }
+  .flowing .mine { left: calc(.36 * var(--u)); top: calc(2.2 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.24 * var(--u)); line-height: 1.25; white-space: normal; }
+  .flowing .txt { left: calc(.36 * var(--u)); top: calc(3 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.08 * var(--u) + .5rem); }
+  .flowing .more { left: calc(.36 * var(--u)); top: calc(4.08 * var(--u)); }
+
+  .end { height: calc(9 * var(--u)); }
+  .job { left: calc(.36 * var(--u)); top: calc(.36 * var(--u)); width: calc(3.3 * var(--u)); }
+  .work { top: calc(2.36 * var(--u)); }
+  .study { top: calc(4.28 * var(--u)); }
+  .job h3 { font-size: calc(.125 * var(--u) + .78125rem); }
+  .job h2 { margin-bottom: calc(.05 * var(--u)); }
+  .job .state { font-size: calc(.07 * var(--u) + .4375rem); }
+  .mail { left: calc(.36 * var(--u)); top: calc(5.84 * var(--u)); width: 4.57em; height: calc(1.13 * var(--u)); font-size: calc(.47 * var(--u)); }
+  .mail span { right: auto; left: 0; }
+  .mail span:last-child { left: 0; top: calc(.56 * var(--u)); }
+  .mail i { left: calc(2.44 * var(--u)); }
+  footer .keys { left: calc(.36 * var(--u)); right: auto; top: calc(7.3 * var(--u)); }
+  .date { left: calc(.36 * var(--u)); top: calc(7.96 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.07 * var(--u) + .4375rem); }
+}
+
+/* ================================================ very large text on a small screen (a phone with the text size turned up):
+   less than 20 letters' worth of width. No room for a drawing: everything comes one under the other, without the gold line and
+   without slides. The pictures and their pieces keep their own shapes. home.js stays out of the way here. */
+@media (max-width: 22.49em) {
+  main { overflow-wrap: break-word; }
+  .draw, .thread, .cut, .ahead, .bead, .pause, .names li::before, .scale > span::before, .slab { display: none !important; }
+  .hero, .scene, .flowing, .end { height: auto; }
+  /* the small wolf and the name in the menu bar from the start, as on the project pages: the big wolf is not here */
+  .bar { background: var(--sheet); justify-content: space-between; margin-bottom: 0; }
+  .bar, .bar nav { flex-wrap: wrap; }
+  .bar nav { justify-content: flex-end; margin-left: auto; }
+  .nb { white-space: normal; }
+  .bar .home { display: flex; align-items: center; gap: calc(.08 * var(--u)); padding-left: calc(.1 * var(--u)); font-size: calc(.1 * var(--u) + .625rem); font-weight: 700; letter-spacing: -.02em; }
+  .hero { padding-top: calc(.24 * var(--u)); }
+  .hero > *, .scene > *, .words > *, .flowing > *, .job, footer > *, .scale > span { position: static !important; width: auto; }
+  .hero > *, .scene > *, .words > *, .flowing > *, .job, footer > * { margin: 0 calc(.3 * var(--u)) calc(.16 * var(--u)); }
+  h1, .want, .say, .say a, .say button, .names b, .names span, .note, .fast b, .flowing h2, .sand h2 { white-space: normal; }
+  .hero .keys, .names a { flex-wrap: wrap; }
+  .show > * { position: static; margin: 0 calc(.3 * var(--u)); }
+  .show > .stage { width: calc(3.56 * var(--u)); margin: calc(.2 * var(--u)) 0 0 calc(.14 * var(--u)); }
+  /* only the render keeps its stroke: it is the path of light */
+  .panel:not(.s-vpt) .ink :is(.l, .case) { display: none; }
+  .say { font-size: inherit; line-height: 1.35; }
+  .scale > span { display: block; }
+  .scale > span:first-child i { display: inline; }
+  .say span { position: static; display: block; margin-bottom: calc(.08 * var(--u)); }
+
+  .stage { height: auto; overflow: visible; cursor: auto; user-select: auto; touch-action: auto; }
+  .panel { position: relative; width: auto; height: auto; padding-top: calc(2.5 * var(--u)); margin-bottom: calc(.2 * var(--u)); transform: none !important; visibility: visible !important; }
+  .panel .note { position: static; width: auto; }
+
+  .names { margin-top: calc(.3 * var(--u)); }
+  .names li { width: auto; height: auto; margin-bottom: calc(.1 * var(--u)); }
+
+  .scene { padding-top: calc(.5 * var(--u)); }
+  /* "design art" right under its picture */
+  .scene.moba { display: flex; flex-direction: column; }
+  .moba > .fight { order: -2; }
+  .moba > .tag.art { order: -1; align-self: flex-start; }
+  .sand > * { position: static !important; margin-bottom: calc(.12 * var(--u)); }
+  .scene > .fight { margin-left: 0; margin-right: 0; height: auto; }
+  .scene > .fight img { width: 100%; }
+  .scene > .box { width: calc(3.33 * var(--u)); }
+  .screen { height: auto; }
+  .screen .crop { position: static; margin-bottom: calc(.1 * var(--u)); }
+  .scene > .pill { margin-bottom: calc(.16 * var(--u)); }
+  /* the Killstreak arena stands low in its drawing: cut the empty part above it */
+  .scene > .art.ph { width: 100%; margin: -86% 0 -14%; }
+  .scene > .tag.art { display: block; margin-top: calc(.1 * var(--u)); }
+
+  .mail { display: block; width: auto; height: auto; }
+  .mail span, .mail i { position: static; color: inherit; }
+  .mail span:last-child { display: block; }
+}

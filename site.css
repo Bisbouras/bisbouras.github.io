@@ -1,0 +1,88 @@
+/* What every page of the site shares: the colours, the fonts, the menu bar, links, buttons and the focus mark.
+
+   Two units.
+   --u is a hundredth of the drawing: the page is drawn 1440 wide (a phone page 393 wide), so 14.4u (3.93u) is the whole width, up to
+   2560 (560 on a phone). Things that are part of the drawing are sized with it, and follow the window.
+   rem is the reader's own text size. Running text, small labels and the menu take half their size from each, so that they grow when
+   somebody zooms in. Half and half looks like this:  calc(.095 * var(--u) + .59375rem)  is 19 units of text on a 1440 screen. */
+
+:root {
+  --sheet: #101012;     /* the page, the same black as the pictures of Feltro, so they have no edge */
+  --raise: #1d1d20;
+  --ink: #f2eadb;
+  --dim: #b7ae9d;
+  --faint: #5e5443;     /* walls, small rules */
+  --gold: #efbb45;      /* the line, and what it touches */
+  --dark: #14100a;      /* words on gold and on sand */
+  --sans: "B612", "B612 fallback", "Segoe UI", system-ui, sans-serif;
+  --mono: "B612 Mono", "B612 Mono fallback", ui-monospace, Consolas, monospace;
+  --u: calc(min(100vw - var(--sb, 0px), 2560px) / 14.4); /* --sb is the width of the scrollbar, set by the small script in the head */
+}
+@media (max-width: 62.49875em) {
+  :root { --u: calc(min(100vw - var(--sb, 0px), 560px) / 3.93); }
+}
+
+/* The fonts are our own files. Behind each one stands a normal font, stretched until a line of text is about as wide, so nothing
+   jumps when the real one arrives. */
+@font-face { font-family: "B612"; font-weight: 400; font-display: swap; src: url("/fonts/b612-regular.woff2") format("woff2"); }
+@font-face { font-family: "B612"; font-weight: 700; font-display: swap; src: url("/fonts/b612-bold.woff2") format("woff2"); }
+@font-face { font-family: "B612 Mono"; font-weight: 400; font-display: swap; src: url("/fonts/b612-mono-regular.woff2") format("woff2"); }
+@font-face { font-family: "B612 fallback"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 109.35%; ascent-override: 88.4%; descent-override: 32.6%; line-gap-override: 0%; }
+@font-face { font-family: "B612 fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"); size-adjust: 102.07%; ascent-override: 94.7%; descent-override: 34.9%; line-gap-override: 0%; }
+@font-face { font-family: "B612 Mono fallback"; font-weight: 400; src: local("Courier New"), local("Liberation Mono"); size-adjust: 108.32%; ascent-override: 90.7%; descent-override: 32.9%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; background: var(--sheet); }
+body { margin: 0; background: var(--sheet); color: var(--ink); font-family: var(--sans); font-size: calc(.085 * var(--u) + .53125rem); line-height: 1.47; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+[hidden] { display: none !important; }
+/* room for the menu bar when the keyboard scrolls to a link or a button. Not scroll-padding: that would move the places the menu jumps to */
+:where(a, button):not(.bar *, .skip) { scroll-margin-top: calc(.44 * var(--u) + 1rem); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--gold); color: var(--dark); }
+
+/* ------------------------------------------------ links and buttons */
+.link { border-bottom: 1px solid var(--dim); padding-bottom: .1em; }
+.link:hover { color: var(--gold); border-color: var(--gold); }
+.go { display: inline-block; background: var(--gold); color: var(--dark); font-weight: 700; padding: calc(.1 * var(--u)) calc(.18 * var(--u)) calc(.11 * var(--u)); line-height: 1.2; }
+.go:hover { background: var(--ink); }
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: calc(.24 * var(--u)); }
+.nb { white-space: nowrap; }
+.skip { position: absolute; left: -100vw; top: 0; z-index: 20; background: var(--gold); color: var(--dark); padding: calc(.1 * var(--u)) calc(.2 * var(--u)); }
+.skip:focus { left: 0; }
+
+/* ------------------------------------------------ the menu bar */
+.bar { position: sticky; top: 0; z-index: 10; min-height: calc(.44 * var(--u)); margin-bottom: calc(-.44 * var(--u)); display: flex; justify-content: flex-end; align-items: stretch; }
+.bar .home { display: none; }
+.moved .bar { background: var(--sheet); justify-content: space-between; }
+.moved .bar .home { display: flex; align-items: center; gap: calc(.12 * var(--u)); padding-left: calc(.3 * var(--u)); font-size: calc(.115 * var(--u) + .71875rem); font-weight: 700; letter-spacing: -.02em; }
+.bar .home:hover { color: var(--gold); }
+.bar .home img { width: calc(.32 * var(--u)); height: calc(.32 * var(--u)); }
+.bar nav { display: flex; padding-right: calc(.36 * var(--u)); gap: calc(.3 * var(--u)); background: var(--sheet); }
+.bar nav a { display: flex; align-items: center; font-size: calc(.075 * var(--u) + .46875rem); color: var(--dim); white-space: nowrap; }
+.bar nav a:hover { color: var(--gold); }
+html:not(.moved) .bar .to, .moved .bar .all { display: none; }
+
+@media (max-width: 62.49875em) {
+  .moved .bar .home { padding-left: calc(.1 * var(--u)); gap: calc(.08 * var(--u)); font-size: calc(.1 * var(--u) + .625rem); }
+  .bar nav { padding-right: calc(.16 * var(--u)); gap: calc(.2 * var(--u)); }
+  .bar .to { display: none !important; }
+  .moved .bar .all { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* very large text on a narrow window (a phone is 22.5em or wider with normal text): rather break than run out of the side */
+@media (max-width: 19.99em) {
+  .bar, .bar nav { flex-wrap: wrap; }
+  .bar .home, .bar nav a { min-height: calc(.44 * var(--u)); }
+  .bar nav { justify-content: flex-end; margin-left: auto; }
+  :where(a, button):not(.bar *, .skip) { scroll-margin-top: calc(.88 * var(--u) + 1rem); }
+  main, footer { overflow-wrap: anywhere; }
+  .nb { white-space: normal; }
+}

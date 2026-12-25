@@ -1,78 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="moved">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Killstreak — Christos Enotiadis</title>
-<meta name="description" content="A top-down 1v1 tactical shooter where a vision cone decides what either player can see. Server-authoritative networking, a ground-weapon economy, and sound standing in for sight.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Expanded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<meta name="description" content="A top-down 1v1 tactical shooter where a vision cone decides what either player can see. Server-authoritative networking, a ground-weapon economy, and footsteps you see as arcs.">
+<link rel="canonical" href="https://bisbouras.github.io/killstreak/killstreak.html">
+<meta property="og:title" content="Killstreak — Christos Enotiadis">
+<meta property="og:description" content="A top-down 1v1 tactical shooter where a vision cone decides what either player can see. Server-authoritative networking, a ground-weapon economy, and footsteps you see as arcs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bisbouras.github.io/killstreak/killstreak.html">
+<meta property="og:image" content="https://bisbouras.github.io/killstreak/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Killstreak. Prototype, on hold">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/wolf.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/b612-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/b612-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/b612-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/project.css">
 </head>
 <body>
+<a class="skip" href="#text">Skip to the text</a>
 
-<div class="gutter gutter-left" aria-hidden="true"></div>
-<div class="gutter gutter-right" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="home" href="/"><img src="/small.svg" width="32" height="32" alt=""><span>Bisbo</span></a>
+  <nav aria-label="Main menu">
+    <a class="to" href="/desert-moba/">Desert Moba</a><a class="to" href="/feltro/">Feltro</a><a class="to" href="/VPT/vpt.html">Path Tracing</a><a class="to" href="/killstreak/killstreak.html" aria-current="page">Killstreak</a>
+    <a class="all" href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a>
+  </nav>
+</header>
 
-<main class="article">
-
-  <a class="backlink" href="/">Christos Enotiadis</a>
-
-  <header class="article-header">
+<main class="page" id="text">
+  <header class="row top on-left">
     <h1>Killstreak</h1>
-    <p class="article-meta">Godot 4, GDScript · 2026 · in progress</p>
-    <p class="standfirst">A top-down 1v1 shooter, built in Godot, where the map is always visible but the opponent is not: a vision cone decides what either player can actually see.</p>
+    <ul class="facts"><li>Godot 4, GDScript</li><li>2026</li><li>Prototype, on hold</li></ul>
+    <div class="lead"><p>A top-down 1v1 shooter, built in Godot, where the map is always visible but the opponent is not: a vision cone decides what either player can actually see.</p></div>
   </header>
 
-  <figure>
-    <img src="greybox.svg" alt="Top-down diagram of the Milestone 1 arena, showing mirrored spawns, a rifle pickup behind a phase wall on each side, corner cover, and a centre pillar">
-    <figcaption>The Milestone 1 arena: 1050×900, mirror-symmetric between the two spawns, but with asymmetric approach lanes. Contesting a rifle means crossing a lane the other player can watch, not staring straight down their spawn angle.</figcaption>
-  </figure>
+  <section class="row beside drawing from-top to-right">
+    <figure class="pic">
+      <picture><source media="(max-width: 81.24875em)" srcset="/killstreak/greybox-phone.svg" width="355" height="532"><img src="/killstreak/greybox.svg" width="1140" height="1295" alt="Top-down diagram of the Milestone 1 arena, showing mirrored spawns, a rifle pickup behind a phase wall on each side, corner cover, and a centre pillar"></picture>
+      <figcaption>The Milestone 1 arena: 1050×900, mirror-symmetric between the two spawns. Contesting a rifle means crossing a lane the other player can watch, not staring straight down their spawn angle.</figcaption>
+    </figure>
+    <div class="words">
+      <h2>The pitch</h2>
+      <p>Killstreak is a 1v1 shooter played from directly above. The camera shows the whole arena's geometry at all times, but the opponent, every gun on the ground, and every thrown weapon only render when they fall inside your vision cone, a slice of the map in front of wherever you are currently aiming. Checking a doorway means turning your gun away from whatever is in front of you right now.</p>
+      <p>It's a game of information: knowing where the opponent is, and whether they know where you are. No carryover between rounds, no progression, just a clean slate every time, which keeps the pacing arcade instead of building toward anything. Standing still is the most accurate way to shoot, but the map is built so that never moving loses anyway. Kills take real time too, the pistol runs about 1.5 to 2.5 seconds depending on range and the rifle roughly half that, long enough for whoever gets caught out to actually fight back.</p>
+    </div>
+  </section>
 
-  <h2>The pitch</h2>
+  <section class="row text on-right">
+    <h2>Vision</h2>
+    <div class="prose">
+      <p>The camera holds one fixed shot of the whole arena. Each player's view still rotates independently though, so their own spawn sits at the bottom and they always play upward, the way a fighting game keeps both players facing in. That flip only touches rendering and input, since the simulation runs on one shared coordinate frame that both peers have to agree on.</p>
+    </div>
+  </section>
 
-  <p>Killstreak is a 1v1 shooter played from directly above. The camera shows the whole arena's geometry at all times, but the opponent, every gun on the ground, and every thrown weapon only render when they fall inside your vision cone, a slice of the map in front of wherever you are currently aiming. Checking a doorway means turning your gun away from whatever is in front of you right now.</p>
+  <section class="row beside to-left">
+    <figure class="pic">
+      <picture><source media="(max-width: 81.24875em)" srcset="/killstreak/vision-cone-phone.svg" width="355" height="266"><img src="/killstreak/vision-cone.svg" width="760" height="540" loading="lazy" alt="Diagram of a player's vision cone hard-clipped by a wall's shadow, with a visible opponent inside the cone, a hidden opponent outside it, and an audio arc whose true bearing sits off-centre within the band"></picture>
+      <figcaption>One player's view of a single moment. The opponent past the wall is lit and rendered. The one outside the cone entirely doesn't exist on screen at all. The audio arc gives away that something is moving up there, but its true bearing sits off centre in the band, not at its middle, so the arc alone can't be aimed at directly.</figcaption>
+    </figure>
+    <div class="words">
+      <p>The vision cone is what actually hides things. The opponent, a gun on the ground, a thrown weapon: all of it exists in the world, but none of it draws to your screen unless it falls inside your cone, and the edge is a hard cutoff rather than a fade, so what you see is exactly what your position and aim earn you.</p>
+      <p>Sound covers the gap the cone leaves. Footsteps outside your vision draw as an arc of possible bearings instead of an exact position, narrower for a loud sound like running and wider for a quiet one like walking, with the true direction sitting off centre within that arc on purpose so you can't just aim at its middle. Reload, pickup, and gunfire events show up as a marker at roughly the right spot, since what matters there is that it happened.</p>
+    </div>
+  </section>
 
-  <p>It's a game of information: knowing where the opponent is, and whether they know where you are. No carryover between rounds, no progression, just a clean slate every time, which keeps the pacing arcade instead of building toward anything. Standing still is the most accurate way to shoot, but the map is built so that never moving loses anyway. Kills take real time too, the pistol runs about 1.5 to 2.5 seconds depending on range and the rifle roughly half that, long enough for whoever gets caught out to actually fight back.</p>
+  <section class="row text on-left">
+    <h2>Ground weapons</h2>
+    <div class="prose">
+      <p>Everyone starts with a pistol. Every stronger weapon is a pickup on the ground, and you can only hold one gun at a time, so taking a new one means throwing your current one away first, which can leave you weaponless for the rest of the round since nothing respawns mid-round. A thrown weapon does real damage on impact, bounces off walls and cover, and keeps whatever ammo it had loaded, so throwing an empty pistol at someone can literally arm them. The Milestone 1 arena gates its two rifles behind a wall that cycles solid and open every 8 seconds, so getting to one is a matter of timing as much as positioning.</p>
+    </div>
+  </section>
+  <section class="row text to-right">
+    <h2>Networking</h2>
+    <div class="prose">
+      <p>Milestone 1 runs networked over LAN from the start rather than as a local build retrofitted later, server-authoritative, with clients sending input and the server deciding what happened. Every piece of gameplay state, positions, health, ammo, even the map's own random numbers, was built from the beginning to be readable and restorable as a single snapshot, on a fixed timestep, with nothing hidden away in the scene tree. That discipline is what let the netcode for internet play get pulled forward: adding client-side prediction for movement later was a matter of plugging a rollback library into an already-deterministic simulation, not restructuring one that wasn't.</p>
+      <p>The one place prediction and server authority have to meet is a shot. Movement is predicted locally so it feels instant, but hit detection stays fully server-side and unpredicted, since a game built around sudden, close-range reveals is the last place you want a guessed outcome. Instead the server keeps a short buffered history of where the opponent actually was and checks a shot against their position rewound by the shooter's own round-trip time, so real internet latency doesn't turn a clean-looking shot into a miss against a target that had already moved by the time it arrived.</p>
+    </div>
+  </section>
+  <section class="row text on-right">
+    <h2>Where it stands</h2>
+    <div class="prose">
+      <p>Milestone 1, a LAN-playable prototype, is fully built: server-authoritative movement, vision-cone rendering and occlusion, hitscan combat, the ground-weapon pickup and throw loop, and round reset. The netcode for internet play was pulled forward ahead of schedule: a dedicated server, client-side movement prediction and lag-compensated hit detection. So far it has only been tuned in small tests. The visual side of the audio system, the arcs and symbols, is built too. The actual sound hasn't been wired in yet.</p>
+      <p>What's left is the thing Milestone 1 exists to answer, and the part I'm most curious about: a full playtest on two separate machines, to see whether contesting weapons under vision cones produces real decisions or just two players holding angles.</p>
+    </div>
+  </section>
+  <section class="row text to-left">
+    <h2>What's next</h2>
+    <div class="prose">
+      <p>It is on hold for now. When I pick it up again, the playtest comes first. The spread, TTK, and timing numbers in the design doc are starting points, and tuning them against real two-player sessions is Milestone 1's actual deliverable. After that, wiring real sound into the audio system that is already built for it, then round structure and the match-level streak win condition, with grenades and penetrable cover under consideration for later.</p>
+      <p>Design document available on request.</p>
+    </div>
+  </section>
 
-  <h2>Vision</h2>
-
-  <p>The camera holds one fixed shot of the whole arena. Each player's view still rotates independently though, so their own spawn sits at the bottom and they always play upward, the way a fighting game keeps both players facing in. That flip only touches rendering and input, since the simulation runs on one shared coordinate frame that both peers have to agree on.</p>
-
-  <p>The vision cone is what actually hides things. The opponent, a gun on the ground, a thrown weapon: all of it exists in the world, but none of it draws to your screen unless it falls inside your cone, and the edge is a hard cutoff rather than a fade, so what you see is exactly what your position and aim earn you.</p>
-
-  <p>Sound covers the gap the cone leaves. Footsteps outside your vision draw as an arc of possible bearings instead of an exact position, narrower for a loud sound like running and wider for a quiet one like walking, with the true direction sitting off centre within that arc on purpose so you can't just aim at its middle. Reload, pickup, and gunfire events show up as a marker at roughly the right spot, since what matters there is that it happened.</p>
-
-  <figure>
-    <img src="vision-cone.svg" alt="Diagram of a player's vision cone hard-clipped by a wall's shadow, with a visible opponent inside the cone, a hidden opponent outside it, and an audio arc whose true bearing sits off-centre within the band">
-    <figcaption>One player's view of a single moment. The opponent past the wall is lit and rendered. The one outside the cone entirely doesn't exist on screen at all. The audio arc gives away that something is moving up there, but its true bearing sits off centre in the band, not at its middle, so the arc alone can't be aimed at directly.</figcaption>
-  </figure>
-
-  <h2>Ground weapons</h2>
-
-  <p>Everyone starts with a pistol. Every stronger weapon is a pickup on the ground, and you can only hold one gun at a time, so taking a new one means throwing your current one away first, which can leave you weaponless for the rest of the round since nothing respawns mid-round. A thrown weapon does real damage on impact, bounces off walls and cover, and keeps whatever ammo it had loaded, so throwing an empty pistol at someone can literally arm them. The Milestone 1 arena gates its two rifles behind a wall that cycles solid and open every 8 seconds, so getting to one is a matter of timing as much as positioning.</p>
-
-  <h2>Networking</h2>
-
-  <p>Milestone 1 runs networked over LAN from the start rather than as a local build retrofitted later, server-authoritative, with clients sending input and the server deciding what happened. Every piece of gameplay state, positions, health, ammo, even the map's own random numbers, was built from the beginning to be readable and restorable as a single snapshot, on a fixed timestep, with nothing hidden away in the scene tree. That discipline is what let internet play get pulled forward and actually work: adding client-side prediction for movement later was a matter of plugging a rollback library into an already-deterministic simulation, not restructuring one that wasn't.</p>
-
-  <p>The one place prediction and server authority have to meet is a shot. Movement is predicted locally so it feels instant, but hit detection stays fully server-side and unpredicted, since a game built around sudden, close-range reveals is the last place you want a guessed outcome. Instead the server keeps a short buffered history of where the opponent actually was and checks a shot against their position rewound by the shooter's own round-trip time, so real internet latency doesn't turn a clean-looking shot into a miss against a target that had already moved by the time it arrived.</p>
-
-  <h2>Where it stands</h2>
-
-  <p>Milestone 1, a LAN-playable prototype, is fully built: server-authoritative movement, vision-cone rendering and occlusion, hitscan combat, the ground-weapon pickup and throw loop, and round reset. Internet play was pulled forward ahead of schedule and runs through a dedicated host with client-side movement prediction and lag-compensated hit detection. The visual side of the audio system, the arcs and symbols, is built too. The actual sound hasn't been wired in yet.</p>
-
-  <p>What's left is the thing Milestone 1 exists to answer, and the part I'm most curious about: a full playtest on two separate machines, to see whether contesting weapons under vision cones produces real decisions or just two players holding angles.</p>
-
-  <h2>What's next</h2>
-
-  <p>The playtest comes first. The spread, TTK, and timing numbers in the design doc are starting points, and tuning them against real two-player sessions is Milestone 1's actual deliverable. After that, wiring real sound into the audio system that is already built for it, then round structure and the match-level streak win condition, with grenades and penetrable cover under consideration for later.</p>
-
-  <p>Design document available on request.</p>
-
+  <nav aria-label="Projects">
+    <div class="row next on-left"><a href="/desert-moba/"><span><small>Next project</small><b>Desert Moba</b><span>A 3D arena game set in a desert of sand, ruins and magicians.</span></span><img src="/desert-moba/next.webp" width="950" height="366" loading="lazy" alt=""></a></div>
+    <div class="row names"><ul>
+      <li><a href="/desert-moba/">Desert Moba <small>Work in progress, Godot</small></a></li>
+      <li><a href="/feltro/">Feltro <small>Play-money poker for friends</small></a></li>
+      <li><a href="/VPT/vpt.html">Path Tracing <small>C++, OpenMP, CUDA</small></a></li>
+      <li class="here"><span aria-current="page">Killstreak <small>Top-down shooter, on hold</small></span></li>
+    </ul></div>
+  </nav>
 </main>
 
+<footer class="row foot"><b>Christos Enotiadis</b><a class="go" href="/cv.pdf">CV</a><a class="link" href="https://github.com/Bisbouras">GitHub</a><a class="link" href="https://linkedin.com/in/christos-enotiadis">LinkedIn</a><a class="link" href="mailto:bisbouras@gmail.com">Email</a></footer>
 </body>
 </html>
