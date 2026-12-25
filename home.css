@@ -223,7 +223,7 @@ html:not(.js) .look { display: none; }
 .flowing .mine { left: calc(5.72 * var(--u)); top: calc(2.19 * var(--u)); font-size: calc(.32 * var(--u)); line-height: 1.35; font-weight: 700; letter-spacing: -.035em; color: var(--gold); white-space: nowrap; }
 
 /* ------------------------------------------------ about, experience, studies and contact */
-.end { height: calc(5.3 * var(--u)); }
+.end { height: calc(5.8 * var(--u)); }
 #experience { scroll-margin-top: calc(.72 * var(--u)); }
 .job, footer > * { position: absolute; }
 .job { left: calc(.72 * var(--u)); top: calc(.6 * var(--u)); width: calc(3.8 * var(--u)); }
@@ -233,13 +233,13 @@ html:not(.js) .look { display: none; }
 .job h3 { font-size: calc(.17 * var(--u) + 1.0625rem); margin-bottom: calc(.08 * var(--u)); }
 .job .state { font-family: var(--mono); font-size: calc(.075 * var(--u) + .46875rem); margin-bottom: calc(.06 * var(--u)); }
 /* the link is only as wide as the address: 4.17em is "bisbouras", 4.57em "gmail.com". The words end and start where the line expects them */
-.mail { left: calc(3.78 * var(--u) - 4.17em); top: calc(3.12 * var(--u)); width: calc(8.74em + 1.94 * var(--u)); height: calc(.9 * var(--u)); font-size: calc(.74 * var(--u)); font-weight: 700; letter-spacing: -.045em; line-height: 1.2; }
+.mail { left: calc(3.78 * var(--u) - 4.17em); top: calc(3.62 * var(--u)); width: calc(8.74em + 1.94 * var(--u)); height: calc(.9 * var(--u)); font-size: calc(.74 * var(--u)); font-weight: 700; letter-spacing: -.045em; line-height: 1.2; }
 .mail span { position: absolute; right: calc(100% - 4.17em); }
 .mail span:last-child { right: auto; left: calc(4.17em + 1.94 * var(--u)); }
 .mail i { position: absolute; left: calc(4.17em + .52 * var(--u)); color: transparent; } /* the @ is drawn by the gold line */
 .mail:hover { color: var(--gold); }
-footer .keys { right: calc(.74 * var(--u)); top: calc(3.4 * var(--u)); }
-.date { left: calc(.72 * var(--u)); top: calc(4.72 * var(--u)); font-size: calc(.075 * var(--u) + .46875rem); color: var(--dim); }
+footer .keys { right: calc(.74 * var(--u)); top: calc(3.9 * var(--u)); }
+.date { left: calc(.72 * var(--u)); top: calc(5.22 * var(--u)); font-size: calc(.075 * var(--u) + .46875rem); color: var(--dim); }
 
 @media (min-width: 62.5em) {
   .ph { display: none !important; }
@@ -270,6 +270,7 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.4 * var(--u)); }
   .job { top: calc(.48 * var(--u)); }
   .job.about { width: calc(4.55 * var(--u)); }
   .job.about p { line-height: 1.4; }
+  .job.work p { line-height: 1.35; }
   .work { left: calc(5.62 * var(--u)); width: calc(5.9 * var(--u)); }
   .study { left: calc(11.74 * var(--u)); }
 }
@@ -404,19 +405,24 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.4 * var(--u)); }
   .flowing .txt { left: calc(.36 * var(--u)); top: calc(3 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.08 * var(--u) + .5rem); }
   .flowing .more { left: calc(.36 * var(--u)); top: calc(4.08 * var(--u)); }
 
-  .end { height: calc(9 * var(--u)); }
+  .end { height: calc(10.3 * var(--u)); }
   .job { left: calc(.36 * var(--u)); top: calc(.36 * var(--u)); width: calc(3.3 * var(--u)); }
   .work { top: calc(2.36 * var(--u)); }
-  .study { top: calc(4.28 * var(--u)); }
+  .study { top: calc(5.58 * var(--u)); }
   .job h3 { font-size: calc(.125 * var(--u) + .78125rem); }
   .job h2 { margin-bottom: calc(.05 * var(--u)); }
   .job .state { font-size: calc(.07 * var(--u) + .4375rem); }
-  .mail { left: calc(.36 * var(--u)); top: calc(5.84 * var(--u)); width: 4.57em; height: calc(1.13 * var(--u)); font-size: calc(.47 * var(--u)); }
+  .mail { left: calc(.36 * var(--u)); top: calc(7.14 * var(--u)); width: 4.57em; height: calc(1.13 * var(--u)); font-size: calc(.47 * var(--u)); }
   .mail span { right: auto; left: 0; }
   .mail span:last-child { left: 0; top: calc(.56 * var(--u)); }
   .mail i { left: calc(2.44 * var(--u)); }
-  footer .keys { left: calc(.36 * var(--u)); right: auto; top: calc(7.3 * var(--u)); }
-  .date { left: calc(.36 * var(--u)); top: calc(7.96 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.07 * var(--u) + .4375rem); }
+  footer .keys { left: calc(.36 * var(--u)); right: auto; top: calc(8.6 * var(--u)); }
+  .date { left: calc(.36 * var(--u)); top: calc(9.26 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.07 * var(--u) + .4375rem); }
+}
+
+/* a tablet: the words are small against the drawing, so Studies moves up to them and leaves no hole */
+@media (min-width: 30em) and (max-width: 62.49875em) {
+  .study { top: calc(5 * var(--u)); }
 }
 
 /* ================================================ very large text on a small screen (a phone with the text size turned up):

@@ -50,10 +50,10 @@
   <div class="row numbers on-right">
     <p class="note">On 24 December 2026:</p>
     <ul>
-      <li><b>191,000</b> <span>lines of TypeScript, about half of them tests</span></li>
       <li><b>256</b> <span>commits since 11 October</span></li>
       <li><b>48</b> <span>versions since 29 November</span></li>
       <li><b>32</b> <span>kinds of poker, all run by one engine</span></li>
+      <li><b>About half</b> <span>of the code is tests</span></li>
     </ul>
   </div>
 
@@ -145,6 +145,15 @@
       </ul>
     </div>
   </section>
+  <section class="row text on-left">
+    <h2>Three calls I made</h2>
+    <div class="prose">
+      <p><b>The pause that hides a perfect hand.</b> In one of the games, a player who hits the perfect hand stops automatically. Stopping that fast would tell everyone what they have. So the others only see it one to four seconds later, at random.</p>
+      <p><b>The update I shipped anyway.</b> That random wait had a side effect: the rehearsal showed that the new code could no longer replay the one table that was open. I shipped it and accepted the loss. Since the next version, every hand keeps the rules it was dealt under, so a rule change can't do that again.</p>
+      <p><b>The check that refused my own wolf.</b> The automatic check on profile pictures turned down my wolf logo, because it is bad at judging drawings. I made it less strict, and players can report what it misses.</p>
+    </div>
+  </section>
+
   <section class="row text on-left">
     <h2 id="how-it-was-built">How it was built</h2>
     <div class="prose">
