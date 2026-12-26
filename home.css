@@ -211,6 +211,22 @@ html:not(.js) .look { display: none; }
 .sand .built { margin-top: calc(.1 * var(--u)); }
 .feltro .built { left: calc(.72 * var(--u)); top: calc(7.46 * var(--u)); }
 
+/* ------------------------------------------------ "More projects": the small ones, one line each, between the last large section
+   and "My workflow". docs/tools/pages.mjs writes it, and nothing of it is there while no project is small. The gold line runs down
+   the right side: its drawing is as high as the two heights below say (2.04 and .96 a row, on a phone 1.34 and 1.26), and pages.mjs
+   uses the same numbers. The heading is the size of "My workflow" */
+.others { min-height: calc((2.04 + .96 * var(--rows)) * var(--u)); padding: calc(.54 * var(--u)) 0 0 calc(.72 * var(--u)); }
+.others > .draw { height: 100%; }
+.others h2 { height: calc(.5 * var(--u)); margin: 0 0 calc(.3 * var(--u)) calc(-.03 * var(--u)); font-size: calc(.5 * var(--u)); letter-spacing: -.045em; white-space: nowrap; }
+.others ul { list-style: none; width: calc(12.96 * var(--u)); }
+.others li { border-top: 1px solid var(--faint); }
+.others li:last-child { border-bottom: 1px solid var(--faint); }
+.others li a { display: grid; grid-template-columns: calc(3.6 * var(--u)) minmax(0, 1fr) auto; column-gap: calc(.3 * var(--u)); align-content: center; align-items: baseline; min-height: calc(.96 * var(--u)); padding: calc(.1 * var(--u)) 0; }
+.others b { font-size: calc(.17 * var(--u) + 1.0625rem); line-height: 1.2; letter-spacing: -.02em; }
+.others span { font-size: calc(.085 * var(--u) + .53125rem); line-height: 1.45; }
+.others small { font-family: var(--mono); font-size: calc(.075 * var(--u) + .46875rem); color: var(--gold); text-align: right; }
+.others a:hover b { color: var(--gold); }
+
 /* ------------------------------------------------ my workflow: under the projects, on the same line. Less than half a screen */
 .flowing { height: calc(3.4 * var(--u)); }
 .flowing > * { position: absolute; }
@@ -258,6 +274,7 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.9 * var(--u)); }
 }
 @media (min-width: 62.5em) and (max-width: 76.25em) {
   .flowing h2 { top: calc(.36 * var(--u)); font-size: calc(.46 * var(--u)); }
+  .others h2 { font-size: calc(.46 * var(--u)); }
   .flowing .words { top: calc(.9 * var(--u)); }
   .flowing .words > .txt { line-height: 1.25; }
 }
@@ -405,6 +422,14 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.9 * var(--u)); }
   .flowing .txt { left: calc(.36 * var(--u)); top: calc(3 * var(--u)); width: calc(3.3 * var(--u)); font-size: calc(.08 * var(--u) + .5rem); }
   .flowing .more { left: calc(.36 * var(--u)); top: calc(4.08 * var(--u)); }
 
+  .others { min-height: calc((1.34 + 1.26 * var(--rows)) * var(--u)); padding: calc(.4 * var(--u)) 0 0 calc(.36 * var(--u)); }
+  .others h2 { height: calc(.4 * var(--u)); margin: 0 0 calc(.2 * var(--u)) calc(-.02 * var(--u)); font-size: calc(.4 * var(--u)); }
+  .others ul { width: calc(3.14 * var(--u)); }
+  .others li a { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: calc(1.26 * var(--u)); gap: calc(.03 * var(--u)); }
+  .others b { font-size: calc(.125 * var(--u) + .78125rem); }
+  .others span { font-size: calc(.0825 * var(--u) + .51562rem); line-height: 1.4; }
+  .others small { text-align: left; font-size: calc(.07 * var(--u) + .4375rem); }
+
   .end { height: calc(10.3 * var(--u)); }
   .job { left: calc(.36 * var(--u)); top: calc(.36 * var(--u)); width: calc(3.3 * var(--u)); }
   .work { top: calc(2.36 * var(--u)); }
@@ -458,6 +483,10 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.9 * var(--u)); }
 
   .names { margin-top: calc(.3 * var(--u)); }
   .names li { width: auto; height: auto; margin-bottom: calc(.1 * var(--u)); }
+
+  .others { min-height: 0; padding: calc(.5 * var(--u)) calc(.3 * var(--u)); }
+  .others h2 { height: auto; white-space: normal; }
+  .others ul { width: auto; }
 
   .scene { padding-top: calc(.5 * var(--u)); }
   /* "design art" right under its picture */
