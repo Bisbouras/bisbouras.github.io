@@ -18,6 +18,8 @@
       else video.pause()
     }
     const load = () => {
+      // clips wait for the page: in Safari's engine a page whose clip starts earlier may never count as loaded
+      if (document.readyState !== 'complete') return addEventListener('load', () => { load(); update() }, { once: true })
       if (video && !video.src && !calm.matches) video.src = (phone.matches && video.dataset.phone) || video.dataset.src
     }
     // the clip takes the place of the picture: same size, so nothing moves
