@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://bisbouras.github.io/desert-moba/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Desert Moba. A 3D arena game. A real screenshot">
+<meta property="og:image:alt" content="Desert Moba. A 3D arena game. A picture from the game">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/wolf.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/b612-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,54 +37,115 @@
   <header class="row top on-left">
     <h1>Desert Moba</h1>
     <ul class="facts"><li>Godot, GDScript</li><li>since December 2026</li><li>solo project, work in progress</li></ul>
-    <div class="lead"><p>A 3D arena game set in a desert of sand, ruins and magicians. It is a work in progress, but a full one against one match already works, against a bot on four levels or online against a friend.</p></div>
+    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It is a work in progress, but a full one against one match already works, against a bot on four levels or online against a friend.</p></div>
   </header>
 
-  <figure>
-    <div class="row wide to-right"><img class="closer" src="/desert-moba/real-beast-at-tower.webp" srcset="/desert-moba/real-beast-at-tower-960.webp 960w, /desert-moba/real-beast-at-tower-1200.webp 1200w, /desert-moba/real-beast-at-tower.webp 1920w" sizes="(max-width: 62.49875em) 134vw, 100vw" width="1920" height="1080" fetchpriority="high" alt="The game seen from above. A huge beast with yellow fins stands at a sandstone tower with violet cloths, which hits it with a blue laser. Beside it are two old men with staffs, one in yellow and one in violet. The clock shows 4:48, the score is 1 to 0, and the abilities are in a row at the bottom."></div>
-    <figcaption class="row caption on-right"><p><b>A real screenshot,</b> nothing posed: two Expert bots play each other, one of them in your place. You are always yellow, the enemy is always violet. A beast on your side has reached the enemy tower.</p></figcaption>
+  <figure class="clip flight">
+    <div class="row wide to-right">
+      <div class="screen">
+        <picture>
+          <source media="(max-width: 62.49875em)" srcset="/desert-moba/flight-phone-poster.webp" width="800" height="600">
+          <img src="/desert-moba/flight-poster.webp" data-clip-phone="/desert-moba/flight-phone.webm" width="1600" height="900" fetchpriority="high" data-clip="/desert-moba/flight.webm" alt="A flying camera over a match: two magicians fight among their minions on the sand, then come a tower, an oasis with an old tree, a staircase down into the dark and a red cave where a beast rises out of its quicksand">
+        </picture>
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+    </div>
+    <figcaption class="row caption on-right"><p><b>The real game,</b> filmed by a second camera that flies over it. When you play, the camera looks down from above and follows your hero. Some scenes are set up for the camera, and the health bars and numbers are hidden.</p></figcaption>
   </figure>
 
   <section class="row text on-right">
     <h2>A whole match already works</h2>
     <div class="prose">
-      <p>If you know League of Legends, you know the idea: waves of minions walk down a lane, a tower guards each side, and you win by destroying the other base.</p>
+      <p>If you know League of Legends, you know the idea: waves of minions walk down a lane, a tower guards each side, and you win by destroying the other base. A match starts at midday. If nobody has won after ten minutes, you fight on at dusk.</p>
     </div>
   </section>
 
-  <div class="row wide to-left"><img aria-describedby="fire" src="/desert-moba/tower-ice-to-fire.webp" srcset="/desert-moba/tower-ice-to-fire-766.webp 766w, /desert-moba/tower-ice-to-fire.webp 1532w" sizes="100vw" width="1532" height="545" loading="lazy" alt="The same sandstone tower five times in a row. The block of ice above it melts step by step and becomes a whirl of red fire."></div>
-  <div class="row text after on-left">
-    <p class="note" id="fire"><b>Design art:</b> the longer the laser of a tower stays on you, the more its ice turns to fire.</p>
-    <div class="prose"><p>Under the lane runs a tunnel, where a beast sleeps in quicksand. It wakes when you hurt it, and hits back. Land the last hit on it and it joins you: it crashes out of the rock into the lane, in your colour, and marches on the enemy tower.</p></div>
+  <section class="row beside words-first on-right">
+    <div class="words">
+      <h2>Throw them into your own wall</h2>
+      <p>Your hero is Wandor, an old magician who fights with wind, stone and sand. He can raise a stone wall, and he can send out a giant ghostly hand that grabs your enemy and throws them towards your cursor. So raise the wall, grab them, and throw them into it. The wall shatters and they are stunned. Or throw them down a stairwell, and they drop into the cave under the lane.</p>
+    </div>
+    <figure class="pic clip">
+      <div class="screen">
+        <img src="/desert-moba/throw-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/throw.webm" alt="A giant ghostly hand grabs a magician and throws him into a stone wall that Wandor has raised. The wall shatters and he is left stunned">
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+      <figcaption>The hand, the throw and the wall.</figcaption>
+    </figure>
+  </section>
+
+  <div class="row pair clips to-left">
+    <figure class="clip">
+      <div class="screen">
+        <img src="/desert-moba/tower-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/tower.webm" alt="A tower fires its laser at Wandor, and while it keeps firing, the laser and the ice of the tower turn to fire">
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+      <figcaption>The longer a tower's laser stays on you, the more it hurts, and the more its ice turns to fire.</figcaption>
+    </figure>
+    <figure class="clip">
+      <div class="screen">
+        <img src="/desert-moba/oasis-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/oasis.webm" alt="A purple beast strikes at an oasis with one old tree. The oasis is green with clear water, then turns yellow, then dries into bare branches and cracked ground">
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+      <figcaption>Each base is an oasis around one old tree. It heals your hero when you go home, and it withers as the enemy tears it down.</figcaption>
+    </figure>
   </div>
 
-  <figure>
-    <div class="scene">
-      <div class="in">
-        <img src="/desert-moba/beast-tunnel.webp" srcset="/desert-moba/beast-tunnel-900.webp 900w, /desert-moba/beast-tunnel.webp 1532w, /desert-moba/beast-tunnel-2x.webp 3064w" sizes="(max-width: 62.49875em) 172vw, 100vw" width="1532" height="846" loading="lazy" alt="A sea green beast with fins along its clawed arms rises out of a round pool of quicksand in a dark tunnel. One arm is raised to strike. In front of it stands a small hooded man in yellow with a glowing staff.">
-        <!-- the line, drawn in the pixels of the picture: it goes round the beast -->
-        <svg viewBox="0 -2 1532 846" aria-hidden="true">
-      <path class="case pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L640 766"/><path class="case pc" d="M686 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="case round" pathLength="1" d="M640 766L657 766Q660 766 660.6 763.1L673.4 700.9Q674 698 674.8 695.1L681.2 672.9Q682 670 679.1 670.7L642.9 679.3Q640 680 638.9 677.2L631.1 656.8Q630 654 627.5 652.3L558.5 605.7Q556 604 555.8 601L552.2 557Q552 554 551.3 556.9L540.7 601.1Q540 604 538 601.7L528 590.3Q526 588 524.7 585.3L513.3 560.7Q512 558 509.2 559.1L464.8 576.9Q462 578 461.3 575.1L456.7 556.9Q456 554 457.4 551.4L468.6 530.6Q470 528 467 527.6L425 522.4Q422 522 422 519L422 509Q422 506 424.4 504.2L453.6 481.8Q456 480 455.6 477L450.4 441Q450 438 451.3 435.3L466.7 404.7Q468 402 466.7 399.3L456.3 376.7Q455 374 452.3 372.7L418.7 357.3Q416 356 416.8 353.1L445.2 254.9Q446 252 448.9 251.2L557.1 220.8Q560 220 563 220.5L639 233.5Q642 234 641.1 231.1L624.9 180.9Q624 178 626.9 178.8L731.1 207.2Q734 208 735.4 205.4L766.6 146.6Q768 144 770.9 144.6L775.1 145.4Q778 146 780.1 143.8L843.9 78.2Q846 76 849 76.2L865.5 77L882 77.8Q885 78 887.9 78.7L955.1 95.3Q958 96 957.8 99L956.2 127Q956 130 958.1 132.1L983.9 157.9Q986 160 986.8 162.9L995.2 195.1Q996 198 993.3 196.7L947.7 175.3Q945 174 942.1 174.7L914.9 181.3Q912 182 910.8 184.7L899.2 211.3Q898 214 901 214L927 214Q930 214 932.4 215.8L1011.6 276.2Q1014 278 1015.2 280.8L1050.8 363.2Q1052 366 1050.4 368.5L1031.6 397.5Q1030 400 1033 399.9L1075 398.1Q1078 398 1079.3 400.7L1086.7 415.3Q1088 418 1085.5 419.7L1066.5 432.3Q1064 434 1065.2 436.7L1084.8 479.3Q1086 482 1083 481.9L1047 480.1Q1044 480 1044.1 483L1045.9 533Q1046 536 1043.6 534.3L1006.4 507.7Q1004 506 1002.9 508.8L981.1 561.2Q980 564 977.4 562.5L964.6 555.5Q962 554 961.7 551L958.3 511Q958 508 955.9 510.1L938.1 527.9Q936 530 934 532.2L908 561.8Q906 564 903.6 565.7L866.4 592.3Q864 594 861.2 595.2L828.8 608.8Q826 610 827.9 612.3L842.1 629.7Q844 632 841.1 632.9L808.9 643.1Q806 644 806.6 646.9L817.4 699.1Q818 702 815.4 700.6L762.6 671.4Q760 670 759.9 673L758.1 739Q758 742 755.2 742.9L742.8 747.1Q740 748 738.7 745.3L715.3 694.7Q714 692 711.6 693.8L700.4 702.2Q698 704 697.4 706.9L686 766L686 766"/>
-      <path class="gold pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L640 766"/><path class="gold pc" d="M686 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="gold round" pathLength="1" d="M640 766L657 766Q660 766 660.6 763.1L673.4 700.9Q674 698 674.8 695.1L681.2 672.9Q682 670 679.1 670.7L642.9 679.3Q640 680 638.9 677.2L631.1 656.8Q630 654 627.5 652.3L558.5 605.7Q556 604 555.8 601L552.2 557Q552 554 551.3 556.9L540.7 601.1Q540 604 538 601.7L528 590.3Q526 588 524.7 585.3L513.3 560.7Q512 558 509.2 559.1L464.8 576.9Q462 578 461.3 575.1L456.7 556.9Q456 554 457.4 551.4L468.6 530.6Q470 528 467 527.6L425 522.4Q422 522 422 519L422 509Q422 506 424.4 504.2L453.6 481.8Q456 480 455.6 477L450.4 441Q450 438 451.3 435.3L466.7 404.7Q468 402 466.7 399.3L456.3 376.7Q455 374 452.3 372.7L418.7 357.3Q416 356 416.8 353.1L445.2 254.9Q446 252 448.9 251.2L557.1 220.8Q560 220 563 220.5L639 233.5Q642 234 641.1 231.1L624.9 180.9Q624 178 626.9 178.8L731.1 207.2Q734 208 735.4 205.4L766.6 146.6Q768 144 770.9 144.6L775.1 145.4Q778 146 780.1 143.8L843.9 78.2Q846 76 849 76.2L865.5 77L882 77.8Q885 78 887.9 78.7L955.1 95.3Q958 96 957.8 99L956.2 127Q956 130 958.1 132.1L983.9 157.9Q986 160 986.8 162.9L995.2 195.1Q996 198 993.3 196.7L947.7 175.3Q945 174 942.1 174.7L914.9 181.3Q912 182 910.8 184.7L899.2 211.3Q898 214 901 214L927 214Q930 214 932.4 215.8L1011.6 276.2Q1014 278 1015.2 280.8L1050.8 363.2Q1052 366 1050.4 368.5L1031.6 397.5Q1030 400 1033 399.9L1075 398.1Q1078 398 1079.3 400.7L1086.7 415.3Q1088 418 1085.5 419.7L1066.5 432.3Q1064 434 1065.2 436.7L1084.8 479.3Q1086 482 1083 481.9L1047 480.1Q1044 480 1044.1 483L1045.9 533Q1046 536 1043.6 534.3L1006.4 507.7Q1004 506 1002.9 508.8L981.1 561.2Q980 564 977.4 562.5L964.6 555.5Q962 554 961.7 551L958.3 511Q958 508 955.9 510.1L938.1 527.9Q936 530 934 532.2L908 561.8Q906 564 903.6 565.7L866.4 592.3Q864 594 861.2 595.2L828.8 608.8Q826 610 827.9 612.3L842.1 629.7Q844 632 841.1 632.9L808.9 643.1Q806 644 806.6 646.9L817.4 699.1Q818 702 815.4 700.6L762.6 671.4Q760 670 759.9 673L758.1 739Q758 742 755.2 742.9L742.8 747.1Q740 748 738.7 745.3L715.3 694.7Q714 692 711.6 693.8L700.4 702.2Q698 704 697.4 706.9L686 766L686 766"/>
-    </svg>
-      </div>
+  <section class="row beside words-first on-left">
+    <div class="words">
+      <h2>Something sleeps under the lane</h2>
+      <p>Stairs on both sides of the lane lead down into a cave, where a beast sleeps in quicksand. It wakes when you hurt it, and hits back. Beating it alone costs you about half of your health. But land the last hit and it joins you: it crashes out of the rock into the lane, in your colour, and marches on the enemy tower.</p>
     </div>
-    <figcaption class="row caption on-right"><p><b>Design art:</b> the beast about to strike, posed with the model from the game. Down here it belongs to nobody, so it has colours of its own.</p></figcaption>
-  </figure>
+    <figure class="pic clip">
+      <div class="screen">
+        <img src="/desert-moba/beast-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/beast.webm" alt="In a red cave Wandor strikes the sleeping beast. It rises out of its quicksand, raises an arm and strikes back">
+        <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+      </div>
+      <figcaption>The beast wakes up. Down here it belongs to nobody, so it has colours of its own.</figcaption>
+    </figure>
+  </section>
 
-  <div class="row beside to-left">
-    <div class="pic fill"><img src="/desert-moba/wandor-full.webp" width="622" height="997" loading="lazy" alt="An old man with a long greying beard, a torn pale cloak with the hood up, and a thick wooden staff that holds a glowing light."></div>
+  <section class="row text on-left">
+    <h2>The world behind it</h2>
+    <div class="prose">
+      <p>I'm writing a story, and the game is set in its world. This much I can tell:</p>
+      <ul>
+        <li>A great city lies broken under the sand. Nobody agrees on how old it is.</li>
+        <li>The beast in the quicksand is a dragon-serpent. It has been asleep for a very long time, and it has never stopped growing.</li>
+        <li>Seven more beasts live out there, each in a place of its own. All seven are planned as heroes, and none of them is in the game yet.</li>
+      </ul>
+      <p>The rest belongs to the story. In the story you never really get to see the beast. In the game it hits back.</p>
+    </div>
+  </section>
+
+  <div class="scene">
+    <div class="in">
+      <img src="/desert-moba/beast-cave.webp" srcset="/desert-moba/beast-cave-900.webp 900w, /desert-moba/beast-cave.webp 1532w, /desert-moba/beast-cave-2x.webp 3064w" sizes="(max-width: 62.49875em) 172vw, 100vw" width="1532" height="846" loading="lazy" alt="The beast risen from its quicksand in the red cave with one arm raised, and Wandor small in front of it">
+      <!-- the line, drawn in the pixels of the picture: it goes round the beast -->
+      <svg viewBox="0 -2 1532 846" aria-hidden="true">
+      <path class="case ph" d="M935 766L1532 766"/><path class="case pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L605 766"/><path class="case pc" d="M935 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="case round" pathLength="1" d="M605 766L605 636Q605 633 602.4 631.5L600.6 630.5Q598 629 597.2 626.1L588.8 594.9Q588 592 585 592.2L578 592.8Q575 593 572.8 595.1L555.2 611.9Q553 614 550.1 613.3L543.9 611.7Q541 611 541.6 608.1L547.4 579.9Q548 577 549.8 574.6L570.2 547.4Q572 545 570.2 542.6L567.8 539.4Q566 537 563.1 536.3L537.9 530.7Q535 530 534.4 527.1L523.6 476.9Q523 474 521.2 471.6L502.8 447.4Q501 445 502.2 442.2L509.8 424.8Q511 422 509.3 419.5L501.7 408.5Q500 406 500.9 403.2L505.1 390.8Q506 388 508.5 386.3L530.5 371.7Q533 370 532.8 367L531.2 336Q531 333 529.3 330.6L527.7 328.4Q526 326 523 325.7L509 324.3Q506 324 503.4 325.5L478.6 339.5Q476 341 473.8 339L469.2 335Q467 333 467.9 330.1L477.1 301.9Q478 299 480.4 297.2L501.6 281.8Q504 280 503.3 277.1L498.7 256.9Q498 254 500.8 252.8L571.2 223.2Q574 222 577 222.2L650 226.8Q653 227 654.7 224.6L661.3 215.4Q663 213 665.8 212.1L672.2 209.9Q675 209 677.6 210.5L720.4 235.5Q723 237 725.7 235.7L754.3 221.3Q757 220 759.6 221.5L793.4 241.5Q796 243 798.8 242L847.2 224Q850 223 852 220.7L866 204.3Q868 202 868 199L868 189Q868 186 866.2 183.6L850.8 163.4Q849 161 846 160.7L803 156.3Q800 156 800 153L800 147Q800 144 802 141.7L816 125.3Q818 123 820.9 122.2L837.1 117.8Q840 117 842.9 117.8L870.1 125.2Q873 126 875.7 124.8L888.3 119.2Q891 118 893.4 119.8L913.6 135.2Q916 137 918.9 136.1L932.1 131.9Q935 131 938 131.4L952 133.6Q955 134 956.7 136.4L963.3 145.6Q965 148 964.9 151L964.1 173Q964 176 961 176.1L946 176.9Q943 177 941 179.2L936 184.8Q934 187 932.7 189.7L927.3 200.3Q926 203 925.7 206L921.3 252Q921 255 919.3 257.5L913.7 265.5Q912 268 914.3 269.9L954.7 303.1Q957 305 958.6 307.5L971.4 327.5Q973 330 975.1 332.1L1019.9 375.9Q1022 378 1021.4 380.9L1015.6 410.1Q1015 413 1015.7 415.9L1025.3 459.1Q1026 462 1023.7 463.9L997.3 485.1Q995 487 997.4 488.8L1026.6 511.2Q1029 513 1029.8 515.9L1037.2 542.1Q1038 545 1035.1 544.1L1007.9 535.9Q1005 535 1003.3 537.4L1001.7 539.6Q1000 542 1000.4 545L1003.6 569Q1004 572 1001.9 574.1L998.1 577.9Q996 580 993.9 577.9L974.1 558.1Q972 556 969 555.8L959 555.2Q956 555 954.6 557.7L936.4 592.3Q935 595 935 598L935 766"/>
+      <path class="gold ph" d="M935 766L1532 766"/><path class="gold pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L605 766"/><path class="gold pc" d="M935 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="gold round" pathLength="1" d="M605 766L605 636Q605 633 602.4 631.5L600.6 630.5Q598 629 597.2 626.1L588.8 594.9Q588 592 585 592.2L578 592.8Q575 593 572.8 595.1L555.2 611.9Q553 614 550.1 613.3L543.9 611.7Q541 611 541.6 608.1L547.4 579.9Q548 577 549.8 574.6L570.2 547.4Q572 545 570.2 542.6L567.8 539.4Q566 537 563.1 536.3L537.9 530.7Q535 530 534.4 527.1L523.6 476.9Q523 474 521.2 471.6L502.8 447.4Q501 445 502.2 442.2L509.8 424.8Q511 422 509.3 419.5L501.7 408.5Q500 406 500.9 403.2L505.1 390.8Q506 388 508.5 386.3L530.5 371.7Q533 370 532.8 367L531.2 336Q531 333 529.3 330.6L527.7 328.4Q526 326 523 325.7L509 324.3Q506 324 503.4 325.5L478.6 339.5Q476 341 473.8 339L469.2 335Q467 333 467.9 330.1L477.1 301.9Q478 299 480.4 297.2L501.6 281.8Q504 280 503.3 277.1L498.7 256.9Q498 254 500.8 252.8L571.2 223.2Q574 222 577 222.2L650 226.8Q653 227 654.7 224.6L661.3 215.4Q663 213 665.8 212.1L672.2 209.9Q675 209 677.6 210.5L720.4 235.5Q723 237 725.7 235.7L754.3 221.3Q757 220 759.6 221.5L793.4 241.5Q796 243 798.8 242L847.2 224Q850 223 852 220.7L866 204.3Q868 202 868 199L868 189Q868 186 866.2 183.6L850.8 163.4Q849 161 846 160.7L803 156.3Q800 156 800 153L800 147Q800 144 802 141.7L816 125.3Q818 123 820.9 122.2L837.1 117.8Q840 117 842.9 117.8L870.1 125.2Q873 126 875.7 124.8L888.3 119.2Q891 118 893.4 119.8L913.6 135.2Q916 137 918.9 136.1L932.1 131.9Q935 131 938 131.4L952 133.6Q955 134 956.7 136.4L963.3 145.6Q965 148 964.9 151L964.1 173Q964 176 961 176.1L946 176.9Q943 177 941 179.2L936 184.8Q934 187 932.7 189.7L927.3 200.3Q926 203 925.7 206L921.3 252Q921 255 919.3 257.5L913.7 265.5Q912 268 914.3 269.9L954.7 303.1Q957 305 958.6 307.5L971.4 327.5Q973 330 975.1 332.1L1019.9 375.9Q1022 378 1021.4 380.9L1015.6 410.1Q1015 413 1015.7 415.9L1025.3 459.1Q1026 462 1023.7 463.9L997.3 485.1Q995 487 997.4 488.8L1026.6 511.2Q1029 513 1029.8 515.9L1037.2 542.1Q1038 545 1035.1 544.1L1007.9 535.9Q1005 535 1003.3 537.4L1001.7 539.6Q1000 542 1000.4 545L1003.6 569Q1004 572 1001.9 574.1L998.1 577.9Q996 580 993.9 577.9L974.1 558.1Q972 556 969 555.8L959 555.2Q956 555 954.6 557.7L936.4 592.3Q935 595 935 598L935 766"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="row beside upright on-right">
+    <div class="pic"><img src="/desert-moba/wandor.webp" srcset="/desert-moba/wandor.webp 622w, /desert-moba/wandor-2x.webp 1244w" sizes="(max-width: 62.49875em) 17rem, 35vw" width="622" height="997" loading="lazy" alt="Wandor, an old magician with a long white beard, in yellow and white, holding a staff with a glowing stone"></div>
     <div class="words">
       <h2>What is missing</h2>
-      <p>It is one hero, one map and two players so far, without sound. The abilities and the quicksand are still plain shapes, the menus have no style yet, and there is nothing to download.</p>
-      <p class="note"><b>Design art:</b> Wandor, the one hero. In the game he is a simpler model, with 4,270 triangles instead of about 110,000.</p>
+      <p>It is one hero, one map and two players so far, without sound. The menus have no style yet, and there is nothing to download.</p>
       <h2>The rules run without graphics</h2>
       <p>A match moves in 30 fixed steps a second, and all chance comes from a seed. The same seed and the same orders give exactly the same match.</p>
       <p>So the bots can play each other with nobody watching. On 24 December 2026 they got through 300 matches, about 111 hours of play.</p>
+      <p>It also shows when a change breaks something. When the abilities were rebuilt, 191 recorded matches were played again with the new code, and every step of every match came out the same.</p>
     </div>
   </div>
 
-  <div class="row pair on-left">
+  <div class="row pair to-left">
+    <section>
+      <h2>A hero is a data file</h2>
+      <div class="prose"><p>What a hero can do stands in one file, put together from blocks: a push, a stun, a wall, a throw. The next hero made of these blocks needs no new rules code, only his looks and a bot that can play him. That is the plan, at least. So far there is only Wandor.</p></div>
+    </section>
     <section>
       <h2>The bot sees only what you would see</h2>
       <div class="prose">
@@ -92,11 +153,12 @@
         <p>Online, the host's PC runs the match and sends the other player only what their side can see. An invisible enemy is not just left out of the picture: the other PC is not told where he is.</p>
       </div>
     </section>
-    <section>
-      <h2>Who does what</h2>
-      <div class="prose"><p>I decide how the game plays and looks, and I do the commits. Claude Code chats do the writing: one plans with me and checks the others, who write the code, the tests and the scripts that make the models and the design art. How that works: <a href="/bisbo-method/">bisbo-method</a>.</p></div>
-    </section>
   </div>
+
+  <section class="row text on-left">
+    <h2>Who does what</h2>
+    <div class="prose"><p>The world is mine, and so are the decisions about how the game plays and looks. I also do the commits. Claude Code chats build it: one plans with me and checks the others, who write the code, the tests and the scripts that make the models. How that works: <a href="/bisbo-method/">bisbo-method</a>.</p></div>
+  </section>
 
   <nav aria-label="Projects">
     <!--projects-->
@@ -112,5 +174,6 @@
 </main>
 
 <footer class="row foot"><b>Christos Enotiadis</b><a class="go" href="/cv.pdf">CV</a><a class="link" href="https://github.com/Bisbouras">GitHub</a><a class="link" href="https://linkedin.com/in/christos-enotiadis">LinkedIn</a><a class="link" href="mailto:bisbouras@gmail.com">Email</a></footer>
+<script src="/project.js" defer></script>
 </body>
 </html>

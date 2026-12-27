@@ -2,11 +2,15 @@
 // The page holds a plain still picture. This file turns it into the clip. Without it, or with less movement on, the picture stays.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const phone = matchMedia('(max-width: 62.49875em)')   // the same line as in project.css
   if (!('IntersectionObserver' in window)) return
 
   for (const clip of document.querySelectorAll('.clip')) {
     const still = clip.querySelector('img[data-clip]'), button = clip.querySelector('button')
+    const box = still.closest('picture') || still   // a picture with its own file for a phone goes and comes back as a whole
     let video = null, onScreen = false, stopped = false, failed = false
+    // a picture that is at the top of the page is waited for: the clip comes after it, not beside it
+    let ready = still.loading === 'lazy' || still.complete
 
     const update = () => {
       if (!video) return
@@ -14,21 +18,24 @@
       else video.pause()
     }
     const load = () => {
-      if (video && !video.src && !calm.matches) video.src = video.dataset.src
+      if (video && !video.src && !calm.matches) video.src = (phone.matches && video.dataset.phone) || video.dataset.src
     }
     // the clip takes the place of the picture: same size, so nothing moves
     const set = () => {
+      if (!ready) return
       button.hidden = calm.matches || failed
       if (video || calm.matches || failed) return
       video = document.createElement('video')
       video.muted = video.loop = video.playsInline = true
       video.preload = 'none'
-      video.width = 960
-      video.height = 600
-      video.poster = still.getAttribute('src')
+      video.width = still.getAttribute('width') || 960
+      video.height = still.getAttribute('height') || 600
+      // the picture the browser has already loaded, when the page offers it in more than one size
+      video.poster = ((still.srcset || box !== still) && still.currentSrc) || still.getAttribute('src')
       video.dataset.src = still.dataset.clip
+      if (still.dataset.clipPhone) video.dataset.phone = still.dataset.clipPhone
       video.setAttribute('aria-label', still.alt)
-      still.replaceWith(video)
+      box.replaceWith(video)
       video.addEventListener('error', fail)
 
       new IntersectionObserver(([entry]) => {
@@ -46,7 +53,7 @@
     const fail = () => {
       failed = true
       still.loading = 'eager'
-      video.replaceWith(still)
+      video.replaceWith(box)
       video = null
       if (document.activeElement === button) {
         clip.tabIndex = -1
@@ -66,6 +73,15 @@
       if (onScreen) load()
       update()
     })
-    set()
+    if (ready) set()
+    else {
+      const arrived = () => {
+        if (ready) return
+        ready = true
+        set()
+      }
+      still.addEventListener('load', arrived, { once: true })
+      still.addEventListener('error', arrived, { once: true })
+    }
   }
 })()

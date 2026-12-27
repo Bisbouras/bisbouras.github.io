@@ -48,10 +48,10 @@
   </figure>
 
   <div class="row numbers on-right">
-    <p class="note">On 24 December 2026:</p>
+    <p class="note">On 26 December 2026:</p>
     <ul>
-      <li><b>256</b> <span>commits since 11 October</span></li>
-      <li><b>48</b> <span>versions since 29 November</span></li>
+      <li><b>271</b> <span>commits since 11 October</span></li>
+      <li><b>50</b> <span>versions since 29 November</span></li>
       <li><b>32</b> <span>kinds of poker, all run by one engine</span></li>
       <li><b>About half</b> <span>of the code is tests</span></li>
     </ul>
@@ -80,7 +80,7 @@
         <li><b>Restarts.</b> The server saves a table after every change, in the middle of a hand too. After a restart the turn timers start again, so nobody runs out of time because I updated something.</li>
         <li><b>Replays.</b> No replay is stored. The server keeps a log of every input, plays it again, and shows each step the way that player was allowed to see it.</li>
         <li><b>Tests.</b> Some tests play random games. After every step they check that no chips appeared or vanished, that the turn order holds, and that nobody can see a card they should not.</li>
-        <li><b>New rules.</b> When a rule changes, old hands must still replay the way they were played. So hands dealt before the change keep the old code, and a test replays a log recorded before it, byte for byte. The rules are at version 6.</li>
+        <li><b>New rules.</b> When a rule changes, old hands must still replay the way they were played. So hands dealt before the change keep the old code, and a test replays a log recorded before it, byte for byte. The rules are at version 7.</li>
       </ul>
     </div>
   </section>
@@ -106,6 +106,7 @@
       <p>A game here is a settings object: how many cards each player gets, what is in the deck, which hand beats which, how the betting works. When a new game needs something the others do not have, that becomes one more setting, and the older games stay as they were.</p>
       <p>There are 32 kinds of poker made this way, starting with Texas Hold'em, the one from the films. Two are my own ideas. In one of them, Graveyard, a second row of cards burns every card of the same rank, in your hand and on the table.</p>
       <p>An editor builds the same kind of object, so a game that a player designs runs on the same engine as the built-in ones. Players can save their games, publish them, and star the ones they like.</p>
+      <p>What if a player designs a game nobody has thought of? To find out, a tester chat made up random games and checked the winners with a second scorer, written from the rules alone. In about 100,000 showdowns the two never disagreed.</p>
     </div>
   </section>
 

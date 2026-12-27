@@ -90,6 +90,7 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 .scene svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .scene path { fill: none; stroke: var(--gold); stroke-width: 3.3; stroke-linejoin: round; stroke-linecap: round; }
 .scene .case { stroke: var(--sheet); stroke-width: 11; }
+.scene .ph { display: none; }   /* only the phone: the ground that leads out of the picture */
 
 /* a picture with words beside it. The picture runs out of the window on the side where the line is not */
 .beside { display: grid; column-gap: calc(64 * var(--px)); }
@@ -132,6 +133,14 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 .clip button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .clip button .go-on, .clip button.off .stop { display: none; }
 .clip button.off .go-on { display: block; }
+
+/* a wide clip, and two clips beside each other */
+.wide .screen img, .wide .screen > video, .clips .screen img, .clips .screen > video { width: 100%; height: auto; }
+.clips > figure { align-self: start; }
+.beside.words-first.on-right > .pic { order: -1; }   /* the words stand first in the page, the clip still on the left */
+/* a tall picture shown whole, with the words beside it */
+.beside.upright.on-right { grid-template-columns: minmax(0, 7fr) minmax(0, 13fr); }
+.beside.upright .pic img { display: block; }
 
 /* the way on: the next project large, then all of them on the line */
 .next { padding-top: calc(var(--gap) * .6); }
@@ -201,12 +210,17 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
   .caption, .row figcaption, .note { font-size: .94rem; }
   .scene .in { width: 172%; margin-left: -34%; }
   .scene .pc { display: none; }
+  .scene .ph { display: inline; }
   .scene::before { content: ""; position: absolute; z-index: 1; left: calc(var(--rail) - var(--w) / 2); top: 0; bottom: 0; width: var(--w); background: var(--gold); box-shadow: 0 0 0 2.5px var(--sheet); }
-  .scene::after { content: ""; position: absolute; z-index: 1; left: var(--rail); width: calc(42% - var(--rail)); top: calc(90.8% - var(--w) / 2); height: var(--w); background: var(--gold); }
+  .scene::after { content: ""; position: absolute; z-index: 1; left: var(--rail); width: calc(33.9% - var(--rail)); top: calc(90.8% - var(--w) / 2); height: var(--w); background: var(--gold); }
   .scene path { stroke-width: 6.1; }
   .scene .case { stroke-width: 18; }
   .beside { padding-top: calc(var(--gap) * .5); }
   .row.beside { padding-right: 0; }
+  .flight .screen img, .flight .screen > video { aspect-ratio: 4 / 3; object-fit: cover; }   /* the phone clip is filmed this way, and the box has its shape from the start */
+  .beside.words-first, .beside.words-first .words { padding-top: 0; }   /* the row above has its own room under it */
+  .pair.clips { padding-bottom: var(--gap); }
+  .beside.upright .pic { max-width: 17rem; margin: 0 auto; }   /* smaller, so the heading under it is not a screen away */
   .beside .words { padding: 2.2rem 22px 0 0; }
   .beside .pic { padding: 1.4rem 0 0; }
   .beside .fill img { position: static; height: auto; }
@@ -234,12 +248,17 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
   .foot b { width: 100%; }
 }
 
+/* the line round the beast grows with its picture, so on a wider phone or a tablet it gets thinner in steps to match the other lines */
+@media (min-width: 30em) and (max-width: 62.49875em) { .scene path { stroke-width: 4.6; } .scene .case { stroke-width: 13.6; } }
+@media (min-width: 40em) and (max-width: 62.49875em) { .scene path { stroke-width: 3.5; } .scene .case { stroke-width: 10.3; } }
+@media (min-width: 50em) and (max-width: 62.49875em) { .scene path { stroke-width: 2.8; } .scene .case { stroke-width: 8.3; } }
+
 /* the drawings below 1300 are the narrow ones: not blown up past a size that reads well */
 @media (max-width: 81.24875em) { .beside.drawing .pic img { max-width: 32rem; margin: 0 auto; } }
 @media (max-width: 19.99em) { .numbers ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 19.99em) { .row h2 { hyphens: auto; } }
 /* very large text gives a PC window the phone layout: the pictures are not blown up to the whole of it */
-@media (max-width: 62.49875em) { .beside .pic, .pictures figure { max-width: 960px; } }
+@media (max-width: 62.49875em) { .beside .pic, .pictures figure, .clips > figure { max-width: 960px; } }
 /* where the keyboard stands when a clip could not load: a ring inside the picture, so all four sides show */
 .clip:focus-visible { outline: none; }
 .clip:focus-visible img { outline: 2px solid var(--gold); outline-offset: -2px; }
