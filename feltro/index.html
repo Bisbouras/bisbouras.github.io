@@ -61,7 +61,7 @@
     <h2>Every shuffle can be checked</h2>
     <div class="prose">
       <p>When you play cards online, you cannot watch anybody shuffle. So Feltro lets its players check the shuffle afterwards.</p>
-      <p>Each round, called a hand, is dealt from its own secret 32-byte seed. The SHA-256 hash of that seed, its fingerprint, is public from the deal on. When the table closes, its players get the seeds for seven days. A page in their browser hashes every seed and compares it with the fingerprint, and it can deal any hand again. The seeds give away every card, also the ones nobody showed, which is why nobody gets them earlier.</p>
+      <p>Each round, called a hand, is dealt from its own secret 32-byte seed. The SHA-256 hash of that seed, its fingerprint, is public from the deal on. When the table closes, or in a tournament once the tournament is over, its players get the seeds for seven days. A page in their browser hashes every seed and compares it with the fingerprint, and it can deal any hand again. The seeds give away every card, also the ones nobody showed, which is why nobody gets them earlier.</p>
       <p>The recipe: numbers from SHA-256 blocks of the seed and a counter, rejection sampling so that no card is favoured, then a Fisher-Yates shuffle. The server and the check page run the same code.</p>
       <p>This shows that the deck was fixed at the deal and not changed afterwards. It does not show that the server picked the seed fairly, because the server picks it alone. For that part you still have to trust me. Where later cards depend on what players do, it checks only the deal.</p>
     </div>

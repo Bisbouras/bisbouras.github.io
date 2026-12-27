@@ -55,7 +55,19 @@
   <section class="row text on-right">
     <h2>On the graphics card</h2>
     <div class="prose">
-      <p>I ported the path tracer to CUDA. The CPU and GPU versions share code, and the random numbers come from a stateless PCG sampler. The first version, not optimized yet, is <b>5 to 37 times faster</b> than the 20-thread CPU version on an RTX 3070 Ti, and its images match the CPU ones under NVIDIA FLIP, a tool that measures how different two images look.</p>
+      <p>I ported the path tracer to CUDA, and Claude Code wrote part of the code. The CPU and GPU versions share code, and the random numbers come from a stateless PCG sampler. The first version, not optimized yet, is <b>5 to 37 times faster</b> than the 20-thread CPU version on an RTX 3070 Ti, and its images match the CPU ones under NVIDIA FLIP, a tool that measures how different two images look.</p>
+      <table class="times">
+        <caption>128 samples per pixel, the middle of 5 runs, measured on 13 November 2026.</caption>
+        <thead><tr><th scope="col">Scene</th><th scope="col">CPU, 20 threads</th><th scope="col">CUDA</th><th scope="col">Faster</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Direct light only, one bounce</th><td>5.18 s</td><td>0.14 s</td><td><b>37 times</b></td></tr>
+          <tr><th scope="row">The hero scene, thin fog</th><td>8.86 s</td><td>1.25 s</td><td><b>7.1 times</b></td></tr>
+          <tr><th scope="row">A dragon of about 100,000 triangles</th><td>10.51 s</td><td>1.90 s</td><td><b>5.5 times</b></td></tr>
+          <tr><th scope="row">Cornell box with dense fog</th><td>3.69 s</td><td>0.74 s</td><td><b>5.0 times</b></td></tr>
+        </tbody>
+      </table>
+      <p>The 37 is the easy case: every thread runs the same short code, so the card stays busy. In fog each path decides for itself where it scatters, and some go on for 45 bounces, so I expect most threads to wait for the longest one. The dragon spends its time searching a tree of 100,000 triangles. I have not profiled it yet, and those two are where I would start.</p>
+      <p>How it was measured is in the <a href="https://github.com/Bisbouras/vpt/blob/cuda-port/PROGRESS.md">progress notes</a>.</p>
     </div>
   </section>
   <section class="row text on-right">

@@ -127,6 +127,15 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 .prose ol li { counter-increment: n; }
 .prose ol li::before { content: counter(n); position: absolute; left: 0; font-weight: 700; color: var(--gold); }
 
+/* a small table of measurements between paragraphs */
+.times { width: 100%; border-collapse: collapse; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.times caption { caption-side: bottom; padding-top: .7rem; font-size: 1rem; line-height: 1.5; text-align: left; color: var(--dim); }
+.times th, .times td { padding: .5em 0 .5em 1em; border-bottom: 1px solid var(--faint); text-align: right; font-weight: 400; vertical-align: baseline; }
+.times th:first-child { padding-left: 0; text-align: left; }
+.times td { white-space: nowrap; }
+.times thead th { font-size: 1rem; color: var(--dim); vertical-align: bottom; }
+.times td b { color: var(--gold); }
+
 /* clips: a still picture that project.js turns into a silent loop, with a button to pause it */
 .clip .screen { position: relative; }
 .clip button { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--sheet); color: var(--gold); border: 2px solid var(--gold); }
@@ -213,6 +222,12 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
   .scene .ph { display: inline; }
   .scene::before { content: ""; position: absolute; z-index: 1; left: calc(var(--rail) - var(--w) / 2); top: 0; bottom: 0; width: var(--w); background: var(--gold); box-shadow: 0 0 0 2.5px var(--sheet); }
   .scene::after { content: ""; position: absolute; z-index: 1; left: var(--rail); width: calc(33.9% - var(--rail)); top: calc(90.8% - var(--w) / 2); height: var(--w); background: var(--gold); }
+  /* the table of measurements: the scene on a line of its own, its three numbers under it */
+  .times thead tr, .times tbody tr { display: grid; grid-template-columns: 1.1fr .8fr 1.1fr; }
+  .times th, .times td { padding: .1rem 0 .6rem; }
+  .times th:first-child { grid-column: 1 / -1; border: 0; padding: .6rem 0 0; }
+  .times thead th:first-child { display: none; }
+  .times thead th:nth-child(2), .times td:nth-child(2) { text-align: left; }
   .scene path { stroke-width: 6.1; }
   .scene .case { stroke-width: 18; }
   .beside { padding-top: calc(var(--gap) * .5); }
