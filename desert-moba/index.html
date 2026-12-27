@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desert Moba — Christos Enotiadis</title>
-<meta name="description" content="A 3D arena game set in a desert, made in Godot. Work in progress: a full one against one match already works, against a bot or online.">
+<meta name="description" content="A 3D arena game set in a desert, made in Godot. Work in progress, with a free test demo for Windows: a full one against one match against a bot.">
 <link rel="canonical" href="https://bisbouras.github.io/desert-moba/">
 <meta property="og:title" content="Desert Moba — Christos Enotiadis">
-<meta property="og:description" content="A 3D arena game set in a desert, made in Godot. Work in progress: a full one against one match already works, against a bot or online.">
+<meta property="og:description" content="A 3D arena game set in a desert, made in Godot. Work in progress, with a free test demo for Windows: a full one against one match against a bot.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bisbouras.github.io/desert-moba/">
 <meta property="og:image" content="https://bisbouras.github.io/desert-moba/share.jpg">
@@ -36,8 +36,8 @@
 <main class="page" id="text">
   <header class="row top on-left">
     <h1>Desert Moba</h1>
-    <ul class="facts"><li>Godot, GDScript</li><li>since December 2026</li><li>solo project, work in progress</li></ul>
-    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It is a work in progress, but a full one against one match already works, against a bot on four levels or online against a friend.</p></div>
+    <ul class="facts"><li>Godot, GDScript</li><li>since December 2026</li><li>solo project, work in progress</li><li class="nocap"><a class="go" href="#play">Play the demo</a></li></ul>
+    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It is a work in progress, but a full one against one match already works, against a bot on four levels, and you can try it yourself.</p></div>
   </header>
 
   <figure class="clip flight">
@@ -52,6 +52,20 @@
     </div>
     <figcaption class="row caption on-right"><p><b>The real game,</b> filmed by a second camera that flies over it. When you play, the camera looks down from above and follows your hero. Some scenes are set up for the camera, and the health bars and numbers are hidden.</p></figcaption>
   </figure>
+
+  <section class="row text on-right" id="play">
+    <h2>Play the demo</h2>
+    <div class="prose">
+      <p>Test Demo 0.1.0 is free and runs on Windows. You play a whole match against the bot, or practise on your own first. Online it's only playable with me for now.</p>
+      <p class="get"><a class="go" href="https://github.com/Bisbouras/bisbouras.github.io/releases/latest/download/DesertMoba-windows.zip">Download for Windows</a> <span class="note">zip, 64 bit, about 52 MB</span></p>
+      <ul>
+        <li><b>To start it,</b> unzip everything and open DesertMoba.exe. Nothing gets installed.</li>
+        <li><b>Windows may say "Windows protected your PC",</b> because the game isn't signed yet. Click "More info", then "Run anyway".</li>
+        <li><b>On some Windows 11 PCs it won't start at all.</b> They have Smart App Control on, which blocks unsigned programs like this one.</li>
+        <li><b>It needs a graphics card with Vulkan or DirectX 12.</b> I've only tried this version on my own laptop. If it runs slowly on yours, switch on Low graphics in the settings.</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="row text on-right">
     <h2>A whole match already works</h2>
@@ -159,7 +173,7 @@
     <div class="pic"><img src="/desert-moba/wandor.webp" srcset="/desert-moba/wandor.webp 622w, /desert-moba/wandor-2x.webp 1244w" sizes="(max-width: 62.49875em) 17rem, 35vw" width="622" height="997" loading="lazy" alt="Wandor, an old magician with a long white beard, in yellow and white, holding a staff with a glowing stone"></div>
     <div class="words">
       <h2>What is missing</h2>
-      <p>It is one hero, one map and two players so far, without sound. The menus have no style yet, and there is nothing to download.</p>
+      <p>It is one hero, one map and two players so far, and there is no music.</p>
       <h2>The rules run without graphics</h2>
       <p>A match moves in 30 fixed steps a second, and all chance comes from a seed. The same seed and the same orders give exactly the same match.</p>
       <p>So the bots can play each other with nobody watching. On 24 December 2026 they got through 300 matches, about 111 hours of play.</p>

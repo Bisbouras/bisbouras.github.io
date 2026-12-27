@@ -25,8 +25,8 @@ body { container-type: inline-size; }
 ol, dl, dd, figure { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; }
 video { display: block; }
-.lead a, .words a, .prose a { border-bottom: 1px solid var(--dim); padding-bottom: .08em; }
-.lead a:hover, .words a:hover, .prose a:hover { color: var(--gold); border-color: var(--gold); }
+.lead a, .words a, .prose a:not(.go) { border-bottom: 1px solid var(--dim); padding-bottom: .08em; }
+.lead a:hover, .words a:hover, .prose a:not(.go):hover { color: var(--gold); border-color: var(--gold); }
 
 /* ------------------------------------------------ rows and the line */
 .page { max-width: 2560px; margin: 0 auto; font-size: var(--body); line-height: 1.55; overflow-x: clip; }
@@ -68,6 +68,7 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 .note { font-size: 1rem; line-height: 1.5; color: var(--dim); }
 .note b { color: var(--gold); font-weight: 400; }
 .text .note { max-width: 26em; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }   /* a download button, with its size beside it */
 
 /* two short parts beside each other */
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(72 * var(--px)); padding-top: var(--gap); padding-bottom: var(--gap); }
