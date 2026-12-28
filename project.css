@@ -143,6 +143,7 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 .clip button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
 .clip button .go-on, .clip button.off .stop { display: none; }
 .clip button.off .go-on { display: block; }
+.clip .sound { right: 3.95rem; width: auto; padding: 0 1.1rem; border-radius: 1.375rem; font: inherit; font-size: 1rem; line-height: 1; }   /* the one clip with sound: its button stands beside the pause */
 
 /* a wide clip, and two clips beside each other */
 .wide .screen img, .wide .screen > video, .clips .screen img, .clips .screen > video { width: 100%; height: auto; }

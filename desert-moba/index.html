@@ -44,10 +44,13 @@
     <div class="row wide to-right">
       <div class="screen">
         <picture>
+          <source media="(prefers-reduced-motion: reduce) and (max-width: 62.49875em)" srcset="/desert-moba/flight-phone-still.webp" width="800" height="600">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/desert-moba/flight-still.webp" width="1600" height="900">
           <source media="(max-width: 62.49875em)" srcset="/desert-moba/flight-phone-poster.webp" width="800" height="600">
-          <img src="/desert-moba/flight-poster.webp" data-clip-phone="/desert-moba/flight-phone.webm" width="1600" height="900" fetchpriority="high" data-clip="/desert-moba/flight.webm" alt="A flying camera over a match: two magicians fight among their minions on the sand, then come a tower, an oasis with an old tree, a staircase down into the dark and a red cave where a beast rises out of its quicksand">
+          <img src="/desert-moba/flight-poster.webp" data-clip-phone="/desert-moba/flight-phone.webm" width="1600" height="900" fetchpriority="high" data-clip="/desert-moba/flight.webm" alt="A calm lane of sand at dusk. The ground cracks, and a violet beast breaks out of the rock and looks into the camera. Then a flying camera over a match: two magicians fight among their minions, then come a tower, an oasis with an old tree, a staircase down into the dark and a red cave where a beast rises out of its quicksand">
         </picture>
         <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
+        <button type="button" class="sound" hidden>Play with sound</button>
       </div>
     </div>
     <figcaption class="row caption on-right"><p><b>The real game,</b> filmed by a second camera that flies over it. When you play, the camera looks down from above and follows your hero. Some scenes are set up for the camera, and the health bars and numbers are hidden.</p></figcaption>
