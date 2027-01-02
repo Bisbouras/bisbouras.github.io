@@ -48,11 +48,9 @@
   </figure>
 
   <div class="row numbers on-right">
-    <p class="note">On 2 January 2027:</p>
     <ul>
-      <li><b>275</b> <span>commits since 11 October</span></li>
-      <li><b>52</b> <span>versions since 29 November</span></li>
       <li><b>32</b> <span>kinds of poker, all run by one engine</span></li>
+      <li><b>Up to 90</b> <span>players fit in one tournament</span></li>
       <li><b>About half</b> <span>of the code is tests</span></li>
     </ul>
   </div>
@@ -61,8 +59,8 @@
     <h2>Every shuffle can be checked</h2>
     <div class="prose">
       <p>Each round, called a hand, is dealt from its own secret 32-byte seed. The SHA-256 hash of that seed, its fingerprint, is public from the deal on. When the table closes, or in a tournament once the tournament is over, its players get the seeds for seven days. A page in their browser hashes every seed and compares it with the fingerprint, and it can deal any hand again. The seeds give away every card, so nobody gets them earlier.</p>
-      <p>The recipe: numbers from SHA-256 blocks of the seed and a counter, rejection sampling so that no card is favoured, then a Fisher-Yates shuffle. The server and the check page run the same code.</p>
-      <p>This shows that the deck was fixed at the deal and not changed afterwards. It does not show that the server picked the seed fairly, because the server picks it alone. Where later cards depend on what players do, it checks only the deal.</p>
+      <p>How the shuffle works: numbers from SHA-256 blocks of the seed and a counter, rejection sampling so that no card is favored, then a Fisher-Yates shuffle. The server and the check page run the same code.</p>
+      <p>This shows that the deck was fixed at the deal and not changed afterwards. It doesn't show that the server picked the seed fairly, because the server picks it alone. Where later cards depend on what players do, it checks only the deal.</p>
     </div>
   </section>
 
@@ -74,11 +72,11 @@
     <div class="words prose">
       <h2>One engine: same inputs, same result</h2>
       <p>All the rules are in one package with no network, no files, no clock and no random numbers of its own. It takes the state of a table and one action, and returns the new state. The time and the random numbers are handed to it.</p>
-      <p>So the same inputs always give the same result. That is used for:</p>
+      <p>So the same inputs always give the same result. That's used for:</p>
       <ul>
         <li><b>Restarts.</b> The server saves a table after every change, in the middle of a hand too. After a restart the turn timers start again.</li>
         <li><b>Replays.</b> No replay is stored. The server keeps a log of every input, plays it again, and shows each step the way that player was allowed to see it.</li>
-        <li><b>Tests.</b> Some tests play random games. After every step they check that no chips appeared or vanished, that the turn order holds, and that nobody can see a card they should not.</li>
+        <li><b>Tests.</b> Property-based tests play random games. After every step they check that no chips appeared or vanished, that the turn order holds, and that nobody can see a card they shouldn't.</li>
         <li><b>New rules.</b> When a rule changes, old hands must still replay the way they were played. So hands dealt before the change keep the old code, and a test replays a log recorded before it, byte for byte. The rules are at version 7.</li>
       </ul>
     </div>
@@ -88,7 +86,7 @@
     <h2>Secrets stay on the server</h2>
     <div class="prose">
       <p>The server holds all the cards. A browser only gets a view made for its own player: their cards, the shared cards, and whatever has been turned face up for everybody. Whoever runs the table sees nothing extra. The page in the browser has no game logic: it draws what the server sends.</p>
-      <p>Tests search the views for any card that should not be there. Every message from a browser is checked before the server acts on it, and the engine still refuses an illegal move.</p>
+      <p>Tests search the views for any card that shouldn't be there. Every message from a browser is checked before the server acts on it, and the engine still refuses an illegal move.</p>
     </div>
   </section>
 
@@ -102,7 +100,7 @@
     </figure>
     <div class="words">
       <h2>Every game is a settings object</h2>
-      <p>That object says how many cards each player gets, what is in the deck, which hand beats which, how the betting works. When a new game needs something the others do not have, that becomes one more setting, and the older games stay as they were.</p>
+      <p>That object says how many cards each player gets, what's in the deck, which hand beats which, how the betting works. When a new game needs something the others don't have, that becomes one more setting, and the older games stay as they were.</p>
       <p>There are 32 kinds of poker made this way, and two are my own ideas. In one of them, Graveyard, a second row of cards burns every card of the same rank, in your hand and on the table.</p>
       <p>An editor builds the same kind of object, so a game that a player designs runs on the same engine as the built-in ones. Players can save their games, publish them, and star the ones they like.</p>
       <p>A tester chat made up random games and checked the winners with a second scorer, written from the rules alone. In about 100,000 showdowns the two never disagreed.</p>
@@ -127,8 +125,8 @@
     </figure>
     <div class="words">
       <h2>Playing with a link</h2>
-      <p>Somebody makes a table and sends the link. The others open it and sit down, on a computer or a phone. It is free and needs no account. Signing in with Google or Discord is only needed for a few things, such as tournaments.</p>
-      <p>The chips are play money. They cannot be bought, sold or exchanged for anything. The table keeps a ledger of its chips, and the results always add up to zero, in the middle of a hand too.</p>
+      <p>Somebody makes a table and sends the link. The others open it and sit down, on a computer or a phone. It's free and needs no account. Signing in with Google or Discord is only needed for a few things, such as tournaments.</p>
+      <p>The chips are play money. They can't be bought, sold or exchanged for anything. The table keeps a ledger of its chips, and the results always add up to zero, in the middle of a hand too.</p>
     </div>
   </section>
 
@@ -150,7 +148,7 @@
     <div class="prose">
       <p><b>The pause that hides a perfect hand.</b> In one of the games, a player who hits the perfect hand stops automatically. Stopping that fast would tell everyone what they have. So the others only see it one to four seconds later, at random.</p>
       <p><b>The update I shipped anyway.</b> That random wait had a side effect: the run on a copy of the real data showed that the new code could no longer replay the one table that was open. I shipped it and accepted the loss. Since the next version, every hand keeps the rules it was dealt under, so a rule change can't do that again.</p>
-      <p><b>The check that refused my own wolf.</b> The automatic check on profile pictures turned down my wolf logo, because it is bad at judging drawings. I made it less strict, and players can report what it misses.</p>
+      <p><b>The check that refused my own wolf.</b> The automatic check on profile pictures turned down my wolf logo, because it's bad at judging drawings. I made it less strict, and players can report what it misses.</p>
     </div>
   </section>
 
@@ -165,7 +163,7 @@
 
   <nav aria-label="Projects">
     <!--projects-->
-    <div class="row next on-left"><a href="/VPT/vpt.html"><span><small>Next project</small><b>Path Tracing</b><span>A renderer that works out how light travels through fog, written from scratch, then moved to the graphics card.</span></span><img src="/VPT/next.webp" width="950" height="366" loading="lazy" alt="Light shafts through a window into a foggy room"></a></div>
+    <div class="row next on-left"><a href="/VPT/vpt.html"><span><small>Next project</small><b>Path Tracing</b><span>A renderer that works out how light travels through fog, written from scratch, then ported to the GPU with CUDA.</span></span><img src="/VPT/next.webp" width="950" height="366" loading="lazy" alt="Light shafts through a window into a foggy room"></a></div>
     <div class="row names"><ul>
       <li><a href="/desert-moba/">Desert Moba <small>Work in progress, Godot</small></a></li>
       <li class="here"><span aria-current="page">Feltro <small>Play-money poker for friends</small></span></li>

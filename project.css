@@ -115,7 +115,7 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 
 /* numbers, and steps */
 .numbers { padding-top: calc(var(--gap) * .6); padding-bottom: calc(var(--gap) * .6); }
-.numbers ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem calc(40 * var(--px)); margin-top: .5rem; list-style: none; }
+.numbers ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem calc(40 * var(--px)); margin-top: .5rem; list-style: none; }
 .numbers li { display: flex; flex-direction: column; }
 .numbers b { font-size: calc(1.2rem + 48 * var(--px)); line-height: 1.15; letter-spacing: -.05em; }
 .numbers span { max-width: 15em; font-size: 1rem; line-height: 1.45; color: var(--dim); }

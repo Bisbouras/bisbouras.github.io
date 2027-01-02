@@ -37,18 +37,18 @@
   <header class="row top on-left">
     <h1>Killstreak</h1>
     <ul class="facts"><li>Godot 4, GDScript</li><li>2026</li><li>Prototype, on hold</li></ul>
-    <div class="lead"><p>A top-down 1v1 shooter, built in Godot, where the map is always visible but the opponent is not: a vision cone decides what either player can actually see.</p></div>
+    <div class="lead"><p>A top-down 1v1 shooter where you always see the map, but not your opponent: a vision cone decides what each player can see.</p></div>
   </header>
 
   <section class="row beside drawing from-top to-right">
     <figure class="pic">
-      <picture><source media="(max-width: 81.24875em)" srcset="/killstreak/greybox-phone.svg" width="355" height="532"><img src="/killstreak/greybox.svg" width="1140" height="1295" alt="Top-down diagram of the Milestone 1 arena, showing mirrored spawns, a rifle pickup behind a phase wall on each side, corner cover, and a centre pillar"></picture>
-      <figcaption>The Milestone 1 arena: 1050×900, mirror-symmetric between the two spawns. To reach a rifle you have to cross a lane the other player can watch.</figcaption>
+      <picture><source media="(max-width: 81.24875em)" srcset="/killstreak/greybox-phone.svg" width="355" height="532"><img src="/killstreak/greybox.svg" width="1140" height="1295" alt="Top-down diagram of the first arena, showing mirrored spawns, a rifle pickup behind a phase wall on each side, corner cover, and a center pillar"></picture>
+      <figcaption>The first arena: 1050×900, mirror-symmetric between the two spawns. To reach a rifle you have to cross a lane the other player can watch.</figcaption>
     </figure>
     <div class="words">
-      <h2>The pitch</h2>
-      <p>Killstreak is a 1v1 shooter played from directly above. The camera shows the whole arena's geometry at all times, but the opponent, every gun on the ground, and every thrown weapon only render when they fall inside your vision cone, a slice of the map in front of wherever you are currently aiming. To check a doorway you have to turn your gun away from what is in front of you.</p>
-      <p>Nothing carries over between rounds. Standing still is the most accurate way to shoot, but the map is built so that never moving loses. A kill takes about 1.5 to 2.5 seconds with the pistol, depending on range, and roughly half that with the rifle, so there is time to fight back.</p>
+      <h2>The idea</h2>
+      <p>Killstreak is a 1v1 shooter played from directly above. The camera shows the whole arena's geometry at all times, but the opponent, every gun on the ground, and every thrown weapon only render when they fall inside your vision cone, a slice of the map in front of wherever you're currently aiming. To check a doorway you have to turn your gun away from what's in front of you.</p>
+      <p>Nothing carries over between rounds. Standing still is the most accurate way to shoot, but the map is built so that never moving loses. A kill takes about 1.5 to 2.5 seconds with the pistol, depending on range, and roughly half that with the rifle, so there's time to fight back.</p>
     </div>
   </section>
 
@@ -61,39 +61,39 @@
 
   <section class="row beside to-left">
     <figure class="pic">
-      <picture><source media="(max-width: 81.24875em)" srcset="/killstreak/vision-cone-phone.svg" width="355" height="266"><img src="/killstreak/vision-cone.svg" width="760" height="540" loading="lazy" alt="Diagram of a player's vision cone hard-clipped by a wall's shadow, with a visible opponent inside the cone, a hidden opponent outside it, and an audio arc whose true bearing sits off-centre within the band"></picture>
-      <figcaption>One player's view. The opponent inside the cone is drawn, the one outside it isn't. The arc shows that something is moving up there, but the true direction is off centre.</figcaption>
+      <picture><source media="(max-width: 81.24875em)" srcset="/killstreak/vision-cone-phone.svg" width="355" height="266"><img src="/killstreak/vision-cone.svg" width="760" height="540" loading="lazy" alt="Diagram of a player's vision cone hard-clipped by a wall's shadow, with a visible opponent inside the cone, a hidden opponent outside it, and an audio arc whose true bearing sits off-center within the band"></picture>
+      <figcaption>One player's view. The opponent inside the cone is drawn, the one outside it isn't. The arc shows that something is moving up there, but the true direction is off center.</figcaption>
     </figure>
     <div class="words">
       <p>The edge of the cone is a hard cutoff, without a fade, and walls block it.</p>
-      <p>Footsteps outside your vision draw as an arc of possible bearings instead of an exact position, narrower for a loud sound like running and wider for a quiet one like walking, with the true direction sitting off centre within that arc on purpose so you can't just aim at its middle. Reload, pickup, and gunfire events show up as a marker at roughly the right spot.</p>
+      <p>Footsteps outside your vision draw as an arc of possible bearings instead of an exact position, narrower for a loud sound like running and wider for a quiet one like walking, with the true direction sitting off center within that arc on purpose so you can't just aim at its middle. Reload, pickup, and gunfire events show up as a marker at roughly the right spot.</p>
     </div>
   </section>
 
   <section class="row text on-left">
     <h2>Ground weapons</h2>
     <div class="prose">
-      <p>Everyone starts with a pistol. Every stronger weapon is a pickup on the ground, and you can only hold one gun at a time, so taking a new one means throwing your current one away first, which can leave you weaponless for the rest of the round since nothing respawns mid-round. A thrown weapon does real damage on impact, bounces off walls and cover, and keeps whatever ammo it had loaded, so a gun you throw at someone can arm them. In the Milestone 1 arena, each of the two rifles is behind a wall that opens and closes every 8 seconds.</p>
+      <p>Everyone starts with a pistol. Every stronger weapon is a pickup on the ground, and you can only hold one gun at a time, so taking a new one means throwing your current one away first, which can leave you weaponless for the rest of the round since nothing respawns mid-round. A thrown weapon does real damage on impact, bounces off walls and cover, and keeps whatever ammo it had loaded, so a gun you throw at someone can arm them. In the first arena, each of the two rifles is behind a wall that opens and closes every 8 seconds.</p>
     </div>
   </section>
   <section class="row text to-right">
     <h2>Networking</h2>
     <div class="prose">
-      <p>Milestone 1 was networked over LAN from the start. It is server-authoritative: clients send input and the server decides what happened. All gameplay state (positions, health, ammo, the map's own random numbers) can be read and restored as a single snapshot, on a fixed timestep. So client-side prediction for movement could be added later by plugging in a rollback library, without restructuring the simulation.</p>
-      <p>Movement is predicted locally so it feels instant. Hit detection is not predicted and stays on the server. The server keeps a short history of where the opponent was, and checks a shot against their position rewound by the shooter's round-trip time, so latency doesn't turn a hit into a miss.</p>
+      <p>The first version was networked over LAN from the start. It's server-authoritative: clients send input and the server decides what happened. All gameplay state (positions, health, ammo, the map's own random numbers) can be read and restored as a single snapshot, on a fixed timestep. So I could add client-side prediction for movement later, with the rollback library netfox.</p>
+      <p>Movement is predicted locally so it feels instant. Hit detection isn't predicted and stays on the server. The server keeps a short history of where the opponent was, and checks a shot against their position rewound by the shooter's round-trip time, so latency doesn't turn a hit into a miss.</p>
     </div>
   </section>
   <section class="row text on-right">
     <h2>Where it stands</h2>
     <div class="prose">
-      <p>Milestone 1, a LAN-playable prototype, is fully built: server-authoritative movement, vision-cone rendering and occlusion, hitscan combat, the ground-weapon pickup and throw loop, and round reset. The netcode for internet play is built too: a dedicated server, client-side movement prediction and lag-compensated hit detection. So far it has only been tuned in small tests. The arcs and symbols for sounds work, but there is no actual sound yet.</p>
+      <p>The first version, a LAN-playable prototype, is fully built: server-authoritative movement, vision-cone rendering and occlusion, hitscan combat, the ground-weapon pickup and throw loop, and round reset. The netcode for internet play is built too: a dedicated server, client-side movement prediction and lag-compensated hit detection. So far it has only been tuned in small tests. The arcs and symbols for sounds work, but there's no actual sound yet.</p>
       <p>What's left is a full playtest on two separate machines, to see whether contesting weapons under vision cones produces real decisions or just two players holding angles.</p>
     </div>
   </section>
   <section class="row text to-left">
     <h2>What's next</h2>
     <div class="prose">
-      <p>It is on hold for now. When I pick it up again, the playtest comes first. The spread, TTK, and timing numbers in the design doc are starting points and need tuning in real two-player sessions. After that comes real sound, then round structure and the match-level streak win condition, with grenades and penetrable cover under consideration for later.</p>
+      <p>It's on hold for now. When I pick it up again, the playtest comes first. The spread, time-to-kill and timing numbers in the design document are starting points and need tuning in real two-player sessions. After that comes real sound, then round structure and the match-level streak win condition, with grenades and penetrable cover under consideration for later.</p>
       <p>Design document available on request.</p>
     </div>
   </section>

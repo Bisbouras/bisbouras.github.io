@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desert Moba — Christos Enotiadis</title>
-<meta name="description" content="A 3D arena game set in a desert, made in Godot. Work in progress, with a free test demo for Windows: a full one against one match against a bot.">
+<meta name="description" content="A 3D arena game set in a desert, made in Godot. Work in progress, with a free test demo for Windows: a full 1v1 match against a bot.">
 <link rel="canonical" href="https://bisbouras.github.io/desert-moba/">
 <meta property="og:title" content="Desert Moba — Christos Enotiadis">
-<meta property="og:description" content="A 3D arena game set in a desert, made in Godot. Work in progress, with a free test demo for Windows: a full one against one match against a bot.">
+<meta property="og:description" content="A 3D arena game set in a desert, made in Godot. Work in progress, with a free test demo for Windows: a full 1v1 match against a bot.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bisbouras.github.io/desert-moba/">
 <meta property="og:image" content="https://bisbouras.github.io/desert-moba/share.jpg">
@@ -37,7 +37,7 @@
   <header class="row top on-left">
     <h1>Desert Moba</h1>
     <ul class="facts"><li>Godot, GDScript</li><li>since December 2026</li><li>solo project, work in progress</li><li class="nocap"><a class="go" href="#play">Play the demo</a></li></ul>
-    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It's a work in progress, and some of the assets are still placeholders. A full one against one match already works, against a bot on four levels.</p></div>
+    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It's a work in progress, and some of the assets are still placeholders. A full 1v1 match already works, against a bot on four levels.</p></div>
   </header>
 
   <figure class="clip flight">
@@ -59,7 +59,7 @@
   <section class="row text on-right" id="play">
     <h2>Play the demo</h2>
     <div class="prose">
-      <p>Test Demo 0.2.3 is free and runs on Windows. You can play a match against the bot, or practise on your own. Online it's only playable with me for now.</p>
+      <p>Test Demo 0.2.3 is free and runs on Windows. You can play a match against the bot, or practice on your own. Online it's only playable with me for now.</p>
       <p>In Practice you can also try the second hero and Descend Mode, a test of a new kind of match which will most likely become the default. The map with one lane is a test map too, and the final one will be bigger.</p>
       <p class="get"><a class="go" href="https://github.com/Bisbouras/bisbouras.github.io/releases/latest/download/DesertMoba-windows.zip">Download for Windows</a> <span class="note">zip, 64 bit, about 56 MB</span></p>
       <ul>
@@ -72,17 +72,17 @@
   </section>
 
   <section class="row text on-right">
-    <h2>A whole match already works</h2>
+    <h2>How a match goes</h2>
     <div class="prose">
       <p>The idea is like League of Legends: waves of minions walk down a lane, a tower guards each side, and you win by destroying the other base. A match starts at midday and turns to dusk after ten minutes.</p>
-      <p>I've played League since 2017, mostly as support, and peaked at Diamond 2. A few friends have tried this game so far. For one of them it froze for two seconds in the middle of a fight, so now it draws everything once before the first match. They also found the footsteps too loud and the laser of the towers too crackly. Both are softer now, and there are five volume sliders instead of one.</p>
+      <p>I've played League since 2017, mostly as support, and peaked at Diamond 2. A few friends have tried this game so far. For one of them it froze for two seconds in the middle of a fight, because the GPU had to compile shaders the first time it drew something. Now the game draws everything once before the first match. They also found the footsteps too loud and the laser of the towers too crackly. Both are softer now, and there are five volume sliders instead of one.</p>
     </div>
   </section>
 
   <section class="row beside words-first on-right">
     <div class="words">
       <h2>Throw them into your own wall</h2>
-      <p>Your hero is Wandor, an old magician who fights with wind, stone and sand. He can raise a stone wall, and his ultimate is a giant fist that grabs an enemy and throws them towards your cursor. Throw them into the wall and it shatters and stuns them. You can also throw them down a stairwell, into the cave under the lane.</p>
+      <p>Your hero is Wandor, an old magician who fights with wind, stone and sand. He can raise a stone wall, and his ultimate is a giant fist that grabs an enemy and throws them toward your cursor. Throw them into the wall and it shatters and stuns them. You can also throw them down a stairwell, into the cave under the lane.</p>
     </div>
     <figure class="pic clip">
       <div class="screen">
@@ -92,30 +92,14 @@
     </figure>
   </section>
 
-  <div class="row pair on-right">
-    <section>
-      <h2>Why he plays like this</h2>
-      <div class="prose">
-        <p>Wandor is a wise old wizard and a bit of a jack of all trades, so he gets wind, stone and sand. I designed his ultimate first: grab somebody from a distance and slam them into a wall. The Stone wall came naturally from that. With a wall of your own, you can set up the combo anywhere.</p>
-        <p>I also wanted him to fight up close, so he had to be able to move. That's his Wind slash, which started from Aurora's E in League. It hits what's in front of him and pushes him back. Press it again and he's pushed towards your cursor, while a second gust goes the other way. So flick the mouse behind you and both parts can hit. When an ability hits the enemy hero, his next attack reaches further, so you can fit one in even after you've backed off.</p>
-      </div>
-    </section>
-    <section>
-      <h2>The ultimate I changed</h2>
-      <div class="prose">
-        <p>At first the fist flew off almost at once and went a long way. It felt like it belonged to a hero who fights from far away. Now he charges it for almost a second while it grows out of his staff, and you can still turn it a little. It's faster, but it doesn't reach as far. It feels more powerful, and the other player gets a chance: they see it coming, and can get away with Sand step, or push themselves aside with a well-timed Wind slash.</p>
-        <table class="times short">
-          <caption>For comparison: his normal attack reaches 175.</caption>
-          <thead><tr><th scope="col">The fist</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Wind-up</th><td>0.25 s</td><td><b>0.8 s</b></td></tr>
-            <tr><th scope="row">Reach</th><td>1,000</td><td><b>620</b></td></tr>
-            <tr><th scope="row">Speed</th><td>1,200</td><td><b>2,300</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </div>
+  <section class="row text on-right">
+    <h2>Why he plays like this</h2>
+    <div class="prose">
+      <p>Wandor is a wise old wizard and a bit of a jack of all trades, so he gets wind, stone and sand. I designed his ultimate first: grab somebody from a distance and slam them into a wall. The Stone wall came naturally from that. With a wall of your own, you can set up the combo anywhere.</p>
+      <p>I also wanted him to fight up close, so he had to be able to move. That's his Wind slash, which started from Aurora's E in League. It hits what's in front of him and pushes him back. Press it again and he's pushed toward your cursor, while a second gust goes the other way, so both parts can hit.</p>
+      <p>The ultimate has changed since then. At first the fist flew off almost at once and went a long way, as if he were a hero who fights from far away. Now he charges it for almost a second, and it flies faster but not as far. It feels more powerful, and the other player can see it coming and get out of the way.</p>
+    </div>
+  </section>
 
   <section class="row beside upright on-right">
     <div class="pic"><img src="/desert-moba/yargkula.webp" srcset="/desert-moba/yargkula.webp 622w, /desert-moba/yargkula-2x.webp 1244w" sizes="(max-width: 62.49875em) 17rem, 35vw" width="622" height="778" loading="lazy" alt="Yargkula, a thin figure of pink and yellow goo with two small black eyes. His long arms reach down to the sand, and his feet melt into a puddle"></div>
@@ -146,7 +130,7 @@
   <section class="row beside words-first on-left">
     <div class="words">
       <h2>The beast under the lane</h2>
-      <p>Stairs on both sides of the lane lead down into a cave, where a beast sleeps in quicksand. It wakes when you hurt it, and the ground shows each of its attacks before it lands. Whoever lands the last hit gets it on their side: it breaks out into the lane and marches on the enemy tower. Crystals grow out of it before its heavy blow, and the other side can stop the blow by breaking them all in time.</p>
+      <p>Stairs on both sides of the lane lead down into a cave, where a beast sleeps in quicksand. It wakes when you hurt it, and the ground shows each of its attacks before it lands. Whoever lands the last hit gets it on their side: it breaks out into the lane and marches on the enemy tower.</p>
     </div>
     <figure class="pic clip">
       <div class="screen">
@@ -162,7 +146,7 @@
       <p>The game is set in the world of a story I'm writing.</p>
       <ul>
         <li>A great city lies broken under the sand. Nobody agrees on how old it is.</li>
-        <li>The beast in the quicksand is a dragon-serpent. It has been asleep for a very long time, and it has never stopped growing.</li>
+        <li>The beast in the quicksand is a dragon-serpent. It's been asleep for a very long time, and it has never stopped growing.</li>
         <li>Seven more beasts live out there, each in a place of its own. All seven are planned as heroes.</li>
       </ul>
     </div>
@@ -182,11 +166,11 @@
   <div class="row beside upright on-right">
     <div class="pic"><img src="/desert-moba/wandor.webp" srcset="/desert-moba/wandor.webp 622w, /desert-moba/wandor-2x.webp 1244w" sizes="(max-width: 62.49875em) 17rem, 35vw" width="622" height="997" loading="lazy" alt="Wandor, an old magician with a long white beard, in yellow and white, holding a staff with a glowing stone"></div>
     <div class="words">
-      <h2>What is missing</h2>
-      <p>There is only one finished hero, and no music. Up to three players fit on each side, but I haven't played a real three against three yet.</p>
+      <h2>What's next</h2>
+      <p>So far there's only one finished hero, and no music. Up to three players fit on each side, but I haven't played a real 3v3 yet.</p>
       <h2>The rules run without graphics</h2>
-      <p>A match moves in 30 fixed steps a second, and all chance comes from a seed. The same seed and the same orders give exactly the same match.</p>
-      <p>So the bots can play each other without graphics. On 24 December 2026 they played 300 matches, about 111 hours of play. When the abilities were rebuilt, 191 recorded matches were played again with the new code, and every step came out the same.</p>
+      <p>Matches are deterministic: 30 fixed ticks a second, and all randomness comes from a seed. The same seed and the same commands give exactly the same match.</p>
+      <p>So the bots can play each other without graphics. On 24 December 2026 they played 300 matches, about 111 hours of play. When the abilities were rebuilt, 191 recorded matches were played again with the new code, and every tick came out the same.</p>
     </div>
   </div>
 
@@ -198,8 +182,8 @@
     <section>
       <h2>The bot sees only what you would see</h2>
       <div class="prose">
-        <p>The bot is given only what a player in its place could see. It needs 0.2 to 0.6 seconds to react to you, and it sends the same orders as you do.</p>
-        <p>Online, one player hosts a room for up to eight people: two teams of up to three, and the others watch. The host's PC runs the match and sends everybody only what their side can see, so the other PCs don't know where an invisible enemy is.</p>
+        <p>The bot is given only what a player in its place could see. It needs 0.2 to 0.6 seconds to react to you, and it sends the same commands as you do.</p>
+        <p>Online, one player hosts a room for up to eight people: two teams of up to three, and the others watch. It's host-authoritative: the host's PC runs the match and sends everybody only what their side can see, so the other PCs don't know where an invisible enemy is.</p>
       </div>
     </section>
   </div>

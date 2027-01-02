@@ -1,7 +1,7 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 355 266' font-family='Segoe UI, system-ui, sans-serif'>
 <text x='177.5' y='18' font-size='15' fill='#efbb45' text-anchor='middle' font-weight='bold'>WHAT A PLAYER ACTUALLY SEES</text>
 <text x='177.5' y='36' font-size='12' fill='#b7ae9d' text-anchor='middle'>hard-edged cone occlusion, plus an audio arc</text>
-<text x='177.5' y='51' font-size='12' fill='#b7ae9d' text-anchor='middle'>that is never centred on the truth</text>
+<text x='177.5' y='51' font-size='12' fill='#b7ae9d' text-anchor='middle'>that is never centered on the truth</text>
 <g transform='translate(10 62) scale(0.49265) translate(-40 -40)'>
 <rect x='40' y='40' width='680' height='400' fill='#1d1d20' stroke='#5e5443' stroke-width='2'/>
   <polygon points='140,400 720,120 720,340' fill='#efbb45' fill-opacity='0.20'/>

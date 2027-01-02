@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volumetric Path Tracing — Christos Enotiadis</title>
-<meta name="description" content="A physically based renderer extended with participating media: free flight sampling, the Henyey-Greenstein phase function, and MIS at scattering vertices.">
+<meta name="description" content="A renderer that follows light through fog, written from scratch in C++ and ported to the GPU with CUDA.">
 <link rel="canonical" href="https://bisbouras.github.io/VPT/vpt.html">
 <meta property="og:title" content="Volumetric Path Tracing — Christos Enotiadis">
-<meta property="og:description" content="A physically based renderer extended with participating media: free flight sampling, the Henyey-Greenstein phase function, and MIS at scattering vertices.">
+<meta property="og:description" content="A renderer that follows light through fog, written from scratch in C++ and ported to the GPU with CUDA.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bisbouras.github.io/VPT/vpt.html">
 <meta property="og:image" content="https://bisbouras.github.io/VPT/share.jpg">
@@ -36,58 +36,29 @@
 <main class="page" id="text">
   <header class="row top on-left">
     <h1 class="long">Volumetric Path Tracing</h1>
-    <ul class="facts"><li>C++, OpenMP, CUDA</li><li>2026</li><li>UCSD, Spring 2026</li></ul>
-    <div class="lead"><p>A physically based renderer I wrote over a quarter, extended to support participating media: fog, haze, and the light shafts they produce. Then moved to the graphics card.</p></div>
+    <ul class="facts"><li>C++, OpenMP, CUDA</li><li>UCSD, spring 2026</li></ul>
+    <div class="lead"><p>A physically based renderer I wrote from scratch for a graphics course at UCSD, then extended with participating media: fog, haze, and the light shafts they produce. Later I ported it to the GPU with CUDA.</p></div>
   </header>
 
   <section class="row beside from-top to-right">
     <figure class="pic">
       <img src="/VPT/hero_4096.webp" srcset="/VPT/hero_4096-480.webp 480w, /VPT/hero_4096.webp 800w" sizes="(max-width: 62.49875em) 90vw, 50vw" width="800" height="800" fetchpriority="high" alt="Light shafts through a window into a foggy room">
-      <figcaption>800x800, 4096spp. Homogeneous scattering medium with sigma_a = 0.02, sigma_s = 0.075, g = 0.45. Scene breakdown further down.</figcaption>
+      <figcaption>800x800, 4096spp. Homogeneous scattering medium with sigma_a = 0.02, sigma_s = 0.075, g = 0.45.</figcaption>
     </figure>
     <div class="words">
-      <h2>The base renderer</h2>
-      <p>The volumetric work sits on top of a path tracer built from scratch: a BVH for acceleration, an iterative integrator in <code>pathTrace()</code>, next event estimation and multiple importance sampling for surface direct lighting in <code>shadeMIS()</code> using the power heuristic, Russian roulette termination, cosine and BRDF importance sampling, and Phong and GGX microfacet BRDFs through <code>evalBRDF()</code>.</p>
-      <p>Media are handled at each bounce rather than in a separate integrator. The absorption-only path is kept as a fallback when sigma_s = 0, so every scene written for the surface-only renderer still produces identical output.</p>
+      <h2>The hero scene</h2>
+      <p>A dark room with a four-pane window in one wall and a small, very bright quad light far outside it, about 25 units away with intensity in the thousands.</p>
+      <p>The distance matters: shaft definition comes from the angular size of the source, and a large close light gives every shadow edge a huge penumbra and the beam turns to mush. Small and far away, with intensity scaled up by distance squared to compensate, keeps the mullion shadows crisp inside the beam.</p>
+      <p>The medium is sigma_a = 0.02, sigma_s = 0.075, g = 0.45, picked so the mean free path is on the order of the room size and the beam stays visible from a side-on camera (high g values dim the beam at large scatter angles). A GGX sphere sits in the beam landing zone.</p>
+      <p>Geometry is emitted by a small Python script taking room, window, light and camera parameters, mostly so that iterating on the composition meant editing three numbers instead of rederiving vertex coordinates by hand.</p>
+      <p>The long streak behind the sphere is its shadow through the fog, which I think is the best volumetric detail in the image: the fog behind the sphere receives no direct light so there's no in-scattering there, and the darkness is visible in mid air.</p>
     </div>
   </section>
 
-  <section class="row text on-right">
-    <h2>On the graphics card</h2>
-    <div class="prose">
-      <p>I ported the path tracer to CUDA, and Claude Code wrote part of the code. The CPU and GPU versions share code, and the random numbers come from a stateless PCG sampler. The first version, not optimized yet, is <b>5 to 37 times faster</b> than the 20-thread CPU version on an RTX 3070 Ti, and its images match the CPU ones under NVIDIA FLIP, a tool that measures how different two images look.</p>
-      <table class="times">
-        <caption>128 samples per pixel, the middle of 5 runs, measured on 13 November 2026.</caption>
-        <thead><tr><th scope="col">Scene</th><th scope="col">CPU, 20 threads</th><th scope="col">CUDA</th><th scope="col">Faster</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Direct light only, one bounce</th><td>5.18 s</td><td>0.14 s</td><td><b>37 times</b></td></tr>
-          <tr><th scope="row">The hero scene, thin fog</th><td>8.86 s</td><td>1.25 s</td><td><b>7.1 times</b></td></tr>
-          <tr><th scope="row">A dragon of about 100,000 triangles</th><td>10.51 s</td><td>1.90 s</td><td><b>5.5 times</b></td></tr>
-          <tr><th scope="row">Cornell box with dense fog</th><td>3.69 s</td><td>0.74 s</td><td><b>5.0 times</b></td></tr>
-        </tbody>
-      </table>
-      <p>The 37 is the easy case: every thread runs the same short code, so the card stays busy. In fog each path decides for itself where it scatters, and some go on for 45 bounces, so I expect most threads to wait for the longest one. The dragon spends its time searching a tree of 100,000 triangles. I have not profiled it yet, and those two are where I would start.</p>
-      <p>How it was measured is in the <a href="https://github.com/Bisbouras/vpt/blob/cuda-port/PROGRESS.md">progress notes</a>.</p>
-    </div>
-  </section>
-  <section class="row text on-right">
-    <h2>Implementation</h2>
-    <div class="prose">
-      <ol>
-        <li>A <code>Medium</code> struct holds absorption sigma_a, scattering sigma_s, and the Henyey-Greenstein asymmetry parameter g, with derived <code><span class="nb">sigma_t = sigma_a + sigma_s</span></code> and <code><span class="nb">albedo = sigma_s / sigma_t</span></code>. One homogeneous medium covers the whole scene.</li>
-        <li>A <code>transmittance(d, sc)</code> helper returns <code>glm::exp(-sigma_t * d)</code> componentwise, so coloured fog works. Throughput picks it up on each segment between hits, and NEE and BRDF samples get the same attenuation along their light-direction segments.</li>
-        <li>Each bounce samples a free flight distance <code><span class="nb">t = -log(1-xi) / sigma_t_s</span></code> before the surface intersection is used, where sigma_t_s is the mean of the rgb sigma_t channels. If t is less than the hit distance, the next vertex is a scattering event in the medium instead of the surface hit.</li>
-        <li>Sampling distances with a scalar sigma_t_s but attenuating with the rgb sigma_t means the weight at a scatter vertex is <code><span class="nb">(sigma_s / sigma_t_s)</span> <span class="nb">* exp((sigma_t_s - sigma_t)</span> <span class="nb">* t)</span></code>. When the ray reaches a surface without scattering the weight is <code><span class="nb">exp((sigma_t_s - sigma_t)</span> <span class="nb">* t)</span></code>. Both are exact, the estimator stays unbiased for coloured media.</li>
-        <li><code>hgPhase(cosTheta, g)</code> and <code>sampleHG()</code> give closed-form evaluation and inverse CDF sampling on cosTheta, with an isotropic special case near g = 0. The HG value doubles as the solid angle pdf since the sampling is exact, which is what makes it usable in MIS.</li>
-        <li><code>shadeMISVolume()</code> mirrors the surface direct lighting estimator with the same multi-sample power heuristic, except the phase function replaces the BRDF and there is no surface cosine. NEE shadow rays pick up transmittance over their length. The phase-side contribution simplifies to <code><span class="nb">w * Li * transmittance</span></code> since <code><span class="nb">p_HG / pdf = 1</span></code>.</li>
-        <li>After the direct estimator the path continues along a direction sampled from HG. The pdf cancels exactly against the phase function, so the throughput carries only the scatter vertex weight from item 4.</li>
-      </ol>
-    </div>
-  </section>
   <section class="row text to-left">
     <h2>Absorption</h2>
     <div class="prose">
-      <p>The three renders below are the same cornell box with identical path tracer settings, varying only the medium parameters. Absorption only: sigma_s = 0, no scattering events, no phase function. With no scattering there is no missing in-scattering term to compensate for, so the renderer is physically correct at this stage.</p>
+      <p>The three renders below are the same Cornell box with identical path tracer settings, varying only the medium parameters. Absorption only: sigma_s = 0, no scattering events, no phase function. With no scattering there's no missing in-scattering term to compensate for, so the renderer is physically correct at this stage.</p>
     </div>
   </section>
   <div class="row pictures on-left" style="--most: 480px">
@@ -98,14 +69,14 @@
 
   <div class="row text after on-left">
     <div class="prose">
-      <p>The warm colour cast is the expected behaviour. Blue is absorbed most and red least, so what reaches the camera is biased toward warm wavelengths. Depth-dependent attenuation is visible too: the back wall and the sphere are noticeably dimmer than surfaces close to the camera, and the soft floor shadow under the sphere takes on a warm tint because that bounce light travels farther through the medium before reaching the camera.</p>
+      <p>The warm color cast is the expected behavior. Blue is absorbed most and red least, so what reaches the camera is biased toward warm wavelengths. Depth-dependent attenuation is visible too: the back wall and the sphere are noticeably dimmer than surfaces close to the camera, and the soft floor shadow under the sphere takes on a warm tint because that bounce light travels farther through the medium before reaching the camera.</p>
     </div>
   </div>
 
   <section class="row text to-right">
     <h2>In-scattering</h2>
     <div class="prose">
-      <p>Same box, now with sigma_a = 0.05 and sigma_s = (0.30, 0.40, 0.50). The glow extending below the light is light scattered toward the camera in mid air, which the absorption-only renders cannot produce.</p>
+      <p>Same box, now with sigma_a = 0.05 and sigma_s = (0.30, 0.40, 0.50). The glow extending below the light is light scattered toward the camera in mid air, which the absorption-only renders can't produce.</p>
     </div>
   </section>
   <div class="row pictures two-up on-right" style="--most: 480px">
@@ -120,19 +91,48 @@
   </div>
 
   <section class="row text to-left">
-    <h2>The hero scene</h2>
+    <h2>The base renderer</h2>
     <div class="prose">
-      <p>A dark room with a four-pane window in one wall and a small, very bright quad light far outside it, about 25 units away with intensity in the thousands.</p>
-      <p>The distance matters: shaft definition comes from the angular size of the source, and a large close light gives every shadow edge a huge penumbra and the beam turns to mush. Small and far away, with intensity scaled up by distance squared to compensate, keeps the mullion shadows crisp inside the beam.</p>
-      <p>The medium is sigma_a = 0.02, sigma_s = 0.075, g = 0.45, picked so the mean free path is on the order of the room size and the beam stays visible from a side-on camera (high g values dim the beam at large scatter angles). A GGX sphere sits in the beam landing zone.</p>
-      <p>Geometry is emitted by a small python script taking room, window, light and camera parameters, mostly so that iterating on the composition meant editing three numbers instead of rederiving vertex coordinates by hand.</p>
-      <p>The long streak behind the sphere is its shadow through the fog, which I think is the best volumetric detail in the image: the fog behind the sphere receives no direct light so there is no in-scattering there, and the darkness is visible in mid air.</p>
+      <p>The volumetric work sits on top of a path tracer built from scratch: a BVH for acceleration, an iterative integrator in <code>pathTrace()</code>, next event estimation and multiple importance sampling for surface direct lighting in <code>shadeMIS()</code> using the power heuristic, Russian roulette termination, cosine and BRDF importance sampling, and Phong and GGX microfacet BRDFs through <code>evalBRDF()</code>.</p>
+      <p>Media are handled at each bounce rather than in a separate integrator. The absorption-only path is kept as a fallback when sigma_s = 0, so every scene written for the surface-only renderer still produces identical output.</p>
     </div>
   </section>
-  <section class="row text on-left">
+  <section class="row text to-right">
+    <h2>On the GPU</h2>
+    <div class="prose">
+      <p>I ported the path tracer to CUDA, and Claude Code wrote part of the code. The CPU and GPU versions share code, and the random numbers come from a stateless PCG sampler. The first version, not optimized yet, is <b>5 to 37 times faster</b> than the 20-thread CPU version on an RTX 3070 Ti, and its images match the CPU ones under NVIDIA FLIP, a tool that measures how different two images look.</p>
+      <table class="times">
+        <caption>128 samples per pixel, the middle of 5 runs, measured on 13 November 2026.</caption>
+        <thead><tr><th scope="col">Scene</th><th scope="col">CPU, 20 threads</th><th scope="col">CUDA</th><th scope="col">Faster</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Direct light only, one bounce</th><td>5.18 s</td><td>0.14 s</td><td><b>37 times</b></td></tr>
+          <tr><th scope="row">The hero scene, thin fog</th><td>8.86 s</td><td>1.25 s</td><td><b>7.1 times</b></td></tr>
+          <tr><th scope="row">A dragon of about 100,000 triangles</th><td>10.51 s</td><td>1.90 s</td><td><b>5.5 times</b></td></tr>
+          <tr><th scope="row">Cornell box with dense fog</th><td>3.69 s</td><td>0.74 s</td><td><b>5.0 times</b></td></tr>
+        </tbody>
+      </table>
+      <p>The 37 is the easy case: every thread runs the same short code, so the card stays busy. In fog each path decides for itself where it scatters, and some go on for 45 bounces, so I expect most threads to wait for the longest one. The dragon spends its time searching a tree of 100,000 triangles. I haven't profiled it yet, and those two are where I'd start.</p>
+      <p>How it was measured is in the <a href="https://github.com/Bisbouras/vpt/blob/cuda-port/PROGRESS.md">progress notes</a>.</p>
+    </div>
+  </section>
+  <section class="row text on-right">
+    <h2>Implementation</h2>
+    <div class="prose">
+      <ol>
+        <li>A <code>Medium</code> struct holds absorption sigma_a, scattering sigma_s, and the Henyey-Greenstein asymmetry parameter g, with derived <code><span class="nb">sigma_t = sigma_a + sigma_s</span></code> and <code><span class="nb">albedo = sigma_s / sigma_t</span></code>. One homogeneous medium covers the whole scene.</li>
+        <li>A <code>transmittance(d, sc)</code> helper returns <code>glm::exp(-sigma_t * d)</code> componentwise, so colored fog works. Throughput picks it up on each segment between hits, and NEE and BRDF samples get the same attenuation along their light-direction segments.</li>
+        <li>Each bounce samples a free flight distance <code><span class="nb">t = -log(1-xi) / sigma_t_s</span></code> before the surface intersection is used, where sigma_t_s is the mean of the rgb sigma_t channels. If t is less than the hit distance, the next vertex is a scattering event in the medium instead of the surface hit.</li>
+        <li>Sampling distances with a scalar sigma_t_s but attenuating with the rgb sigma_t means the weight at a scatter vertex is <code><span class="nb">(sigma_s / sigma_t_s)</span> <span class="nb">* exp((sigma_t_s - sigma_t)</span> <span class="nb">* t)</span></code>. When the ray reaches a surface without scattering the weight is <code><span class="nb">exp((sigma_t_s - sigma_t)</span> <span class="nb">* t)</span></code>. Both are exact, so the estimator stays unbiased for colored media.</li>
+        <li><code>hgPhase(cosTheta, g)</code> and <code>sampleHG()</code> give closed-form evaluation and inverse CDF sampling on cosTheta, with an isotropic special case near g = 0. The HG value doubles as the solid angle pdf since the sampling is exact, which is what makes it usable in MIS.</li>
+        <li><code>shadeMISVolume()</code> mirrors the surface direct lighting estimator with the same multi-sample power heuristic, except the phase function replaces the BRDF and there's no surface cosine. NEE shadow rays pick up transmittance over their length. The phase-side contribution simplifies to <code><span class="nb">w * Li * transmittance</span></code> since <code><span class="nb">p_HG / pdf = 1</span></code>.</li>
+        <li>After the direct estimator the path continues along a direction sampled from HG. The pdf cancels exactly against the phase function, so the throughput carries only the scatter vertex weight from item 4.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="row text to-left">
     <h2>Noise</h2>
     <div class="prose">
-      <p>Volumetric scenes with small bright lights are firefly territory. Rare paths scatter in the fog and then connect to the light with a tiny pdf, dumping a lot of energy into one sample. These outliers converge much more slowly than ordinary variance: going from 1024spp to 4096spp visibly reduced the speckle but did not eliminate it.</p>
+      <p>Volumetric scenes with small bright lights get fireflies: rare paths scatter in the fog, connect to the light with a tiny pdf, and put a lot of energy into one sample. These outliers converge much more slowly than ordinary variance: going from 1024spp to 4096spp visibly reduced the speckle but didn't eliminate it.</p>
     </div>
   </section>
   <div class="row pictures on-left" style="--most: 800px">
@@ -142,21 +142,21 @@
 
   <div class="row text after on-left">
     <div class="prose">
-      <p>The remaining speckle could be removed with per-sample radiance clamping, which is standard practice in production renderers, but it introduces bias and I preferred keeping the estimator unbiased and letting the grain read as film grain.</p>
+      <p>The remaining speckle could be removed with per-sample radiance clamping, which is standard practice in production renderers, but it introduces bias, so I left it out.</p>
     </div>
   </div>
 
   <section class="row text on-left">
     <h2>Limitations</h2>
     <div class="prose">
-      <p>Media are homogeneous and global. Heterogeneous media via delta tracking with a constant majorant, plus ratio tracking for unbiased transmittance on shadow rays (Novák et al. 2014), was scoped as a stretch goal conditional on the homogeneous path landing early. It did not, and the time went into MIS correctness and the hero scene instead. Variance gets ugly fast in heterogeneous media, and I'd rather ship a working homogeneous renderer than a half-debugged heterogeneous one.</p>
+      <p>Media are homogeneous and global. Heterogeneous media via delta tracking with a constant majorant, plus ratio tracking for unbiased transmittance on shadow rays (Novák et al. 2014), was only planned if the homogeneous version was done early. It wasn't, and the time went into MIS correctness and the hero scene instead.</p>
       <p>The source is on <a href="https://github.com/Bisbouras/vpt">GitHub</a>. The CUDA version is on the branch <code>cuda-port</code>.</p>
     </div>
   </section>
 
   <nav aria-label="Projects">
     <!--projects-->
-    <div class="row next on-left"><a href="/killstreak/killstreak.html"><span><small>Next project</small><b>Killstreak</b><span>A top-down one against one shooter where you only see what your character sees.</span></span><img src="/killstreak/arena.svg" width="950" height="366" loading="lazy" alt=""></a></div>
+    <div class="row next on-left"><a href="/killstreak/killstreak.html"><span><small>Next project</small><b>Killstreak</b><span>A top-down 1v1 shooter where you only see what your character sees.</span></span><img src="/killstreak/arena.svg" width="950" height="366" loading="lazy" alt=""></a></div>
     <div class="row names"><ul>
       <li><a href="/desert-moba/">Desert Moba <small>Work in progress, Godot</small></a></li>
       <li><a href="/feltro/">Feltro <small>Play-money poker for friends</small></a></li>

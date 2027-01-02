@@ -1,6 +1,6 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='-570 -625 1140 1295' font-family='Segoe UI, system-ui, sans-serif'>
-<text x='0' y='-592' text-anchor='middle' font-size='40' font-weight='bold' fill='#efbb45'>KILLSTREAK - Milestone 1 arena</text>
-<text x='0' y='-557' text-anchor='middle' font-size='24' fill='#b7ae9d'>1050 x 900 - origin at centre - P1 north / P2 south - 180 rotational symmetry</text>
+<text x='0' y='-592' text-anchor='middle' font-size='40' font-weight='bold' fill='#efbb45'>KILLSTREAK - First arena</text>
+<text x='0' y='-557' text-anchor='middle' font-size='24' fill='#b7ae9d'>1050 x 900 - origin at center - P1 north / P2 south - 180 rotational symmetry</text>
 <rect x='-525.000000' y='-450.000000' width='1050.000000' height='900.000000' fill='#1d1d20' stroke='#5e5443' stroke-width='2'/>
 <rect x='-545.000000' y='-470.000000' width='470.000000' height='20.000000' fill='#8d8269'/>
 <rect x='75.000000' y='-470.000000' width='470.000000' height='20.000000' fill='#8d8269'/>

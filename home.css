@@ -285,6 +285,12 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.9 * var(--u)); }
   .job { top: calc(.48 * var(--u)); }
   .job.about { width: calc(4.2 * var(--u)); }
 }
+/* the text about the job is the longest: it stays above the gold line, and the name of the university fits in its column */
+@media (min-width: 62.5em) and (max-width: 77em) {
+  .job { top: calc(.44 * var(--u)) !important; }
+  .job.work p { line-height: 1.25 !important; }
+  .study h3 { font-size: calc(.35 * var(--u)); }
+}
 /* narrower still: About needs five lines, not six, or its last one sits on the gold line */
 @media (min-width: 62.5em) and (max-width: 71.99875em) {
   .job { top: calc(.48 * var(--u)); }
@@ -432,8 +438,9 @@ footer .keys { right: calc(.74 * var(--u)); top: calc(3.9 * var(--u)); }
 
   .end { height: calc(10.3 * var(--u)); }
   .job { left: calc(.36 * var(--u)); top: calc(.36 * var(--u)); width: calc(3.3 * var(--u)); }
-  .work { top: calc(2.36 * var(--u)); }
-  .study { top: calc(5.58 * var(--u)); }
+  .job p { line-height: 1.4; }
+  .work { top: calc(2.28 * var(--u)); }
+  .study { top: calc(5.68 * var(--u)); }
   .job h3 { font-size: calc(.125 * var(--u) + .78125rem); }
   .job h2 { margin-bottom: calc(.05 * var(--u)); }
   .job .state { font-size: calc(.07 * var(--u) + .4375rem); }
