@@ -46,6 +46,8 @@
       video.height = still.getAttribute('height') || 600
       // the picture the browser has already loaded, when the page offers it in more than one size
       video.poster = ((still.srcset || box !== still) && still.currentSrc) || still.getAttribute('src')
+      // and behind the clip too: Safari's engine can leave the place empty until the clip has its first picture
+      video.style.background = 'url("' + video.poster + '") center / cover no-repeat'
       video.dataset.src = still.dataset.clip
       if (still.dataset.clipPhone) video.dataset.phone = still.dataset.clipPhone
       video.setAttribute('aria-label', still.alt)

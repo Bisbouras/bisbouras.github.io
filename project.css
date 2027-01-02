@@ -147,6 +147,7 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
 
 /* a wide clip, and two clips beside each other */
 .wide .screen img, .wide .screen > video, .clips .screen img, .clips .screen > video { width: 100%; height: auto; }
+.screen > video { object-fit: cover; }   /* fills its frame: an engine of Safari can take a clip for wider than it is, and would leave black at the sides */
 .clips > figure { align-self: start; }
 .beside.words-first.on-right > .pic { order: -1; }   /* the words stand first in the page, the clip still on the left */
 /* a tall picture shown whole, with the words beside it */
