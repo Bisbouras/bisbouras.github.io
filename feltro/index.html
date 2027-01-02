@@ -38,20 +38,20 @@
   <header class="row top on-left">
     <h1>Feltro</h1>
     <ul class="facts"><li>TypeScript, React, Node, SQLite, Docker</li><li>October 2026 to now</li><li>Solo project</li><li class="nocap"><a class="go" href="https://feltro.club">feltro.club</a></li></ul>
-    <div class="lead"><p>Feltro is a multiplayer web app: play-money poker for friends. The hard part is trust: the server has to keep everybody's cards secret, lose nothing when it restarts, and let the players check afterwards that it never changed the deck in the middle of a game.</p>
+    <div class="lead"><p>Feltro is a multiplayer web app: play-money poker for friends. The server keeps everybody's cards secret, saves every table after each change, and lets the players check afterwards that the deck didn't change in the middle of a game.</p>
       <p>I decide what it does, how it looks and how it plays. Claude Code chats write the code. <a href="#how-it-was-built">More on that below.</a></p></div>
   </header>
 
   <figure>
     <div class="row wide to-right"><img class="column" src="/feltro/media/check-shuffles.webp" srcset="/feltro/media/check-shuffles-720.webp 720w, /feltro/media/check-shuffles.webp 1440w" sizes="(max-width: 62.49875em) 160vw, 100vw" width="1440" height="900" fetchpriority="high" alt="A page called Check the shuffles. It says that all 48 hands match their fingerprints, above a list of the hands, each with its fingerprint and the word Matches"></div>
-    <figcaption class="row caption on-right"><p>The page where players check the shuffles: 48 hands, and all 48 match.</p></figcaption>
+    <figcaption class="row caption on-right"><p>The page where players check the shuffles.</p></figcaption>
   </figure>
 
   <div class="row numbers on-right">
-    <p class="note">On 26 December 2026:</p>
+    <p class="note">On 2 January 2027:</p>
     <ul>
-      <li><b>271</b> <span>commits since 11 October</span></li>
-      <li><b>50</b> <span>versions since 29 November</span></li>
+      <li><b>275</b> <span>commits since 11 October</span></li>
+      <li><b>52</b> <span>versions since 29 November</span></li>
       <li><b>32</b> <span>kinds of poker, all run by one engine</span></li>
       <li><b>About half</b> <span>of the code is tests</span></li>
     </ul>
@@ -60,10 +60,9 @@
   <section class="row text on-right">
     <h2>Every shuffle can be checked</h2>
     <div class="prose">
-      <p>When you play cards online, you cannot watch anybody shuffle. So Feltro lets its players check the shuffle afterwards.</p>
-      <p>Each round, called a hand, is dealt from its own secret 32-byte seed. The SHA-256 hash of that seed, its fingerprint, is public from the deal on. When the table closes, or in a tournament once the tournament is over, its players get the seeds for seven days. A page in their browser hashes every seed and compares it with the fingerprint, and it can deal any hand again. The seeds give away every card, also the ones nobody showed, which is why nobody gets them earlier.</p>
+      <p>Each round, called a hand, is dealt from its own secret 32-byte seed. The SHA-256 hash of that seed, its fingerprint, is public from the deal on. When the table closes, or in a tournament once the tournament is over, its players get the seeds for seven days. A page in their browser hashes every seed and compares it with the fingerprint, and it can deal any hand again. The seeds give away every card, so nobody gets them earlier.</p>
       <p>The recipe: numbers from SHA-256 blocks of the seed and a counter, rejection sampling so that no card is favoured, then a Fisher-Yates shuffle. The server and the check page run the same code.</p>
-      <p>This shows that the deck was fixed at the deal and not changed afterwards. It does not show that the server picked the seed fairly, because the server picks it alone. For that part you still have to trust me. Where later cards depend on what players do, it checks only the deal.</p>
+      <p>This shows that the deck was fixed at the deal and not changed afterwards. It does not show that the server picked the seed fairly, because the server picks it alone. Where later cards depend on what players do, it checks only the deal.</p>
     </div>
   </section>
 
@@ -74,10 +73,10 @@
     </figure>
     <div class="words prose">
       <h2>One engine: same inputs, same result</h2>
-      <p>All the rules are in one package that touches nothing outside itself: no network, no files, no clock, no random numbers of its own. It takes the state of a table and one action, and returns the new state. The time and the random numbers are handed to it.</p>
-      <p>So the same inputs always give the same result, and much of the site leans on that:</p>
+      <p>All the rules are in one package with no network, no files, no clock and no random numbers of its own. It takes the state of a table and one action, and returns the new state. The time and the random numbers are handed to it.</p>
+      <p>So the same inputs always give the same result. That is used for:</p>
       <ul>
-        <li><b>Restarts.</b> The server saves a table after every change, in the middle of a hand too. After a restart the turn timers start again, so nobody runs out of time because I updated something.</li>
+        <li><b>Restarts.</b> The server saves a table after every change, in the middle of a hand too. After a restart the turn timers start again.</li>
         <li><b>Replays.</b> No replay is stored. The server keeps a log of every input, plays it again, and shows each step the way that player was allowed to see it.</li>
         <li><b>Tests.</b> Some tests play random games. After every step they check that no chips appeared or vanished, that the turn order holds, and that nobody can see a card they should not.</li>
         <li><b>New rules.</b> When a rule changes, old hands must still replay the way they were played. So hands dealt before the change keep the old code, and a test replays a log recorded before it, byte for byte. The rules are at version 7.</li>
@@ -102,11 +101,11 @@
       <figcaption>Designing a game. The example and the rules in plain words follow every change.</figcaption>
     </figure>
     <div class="words">
-      <h2>A game is data, not code</h2>
-      <p>A game here is a settings object: how many cards each player gets, what is in the deck, which hand beats which, how the betting works. When a new game needs something the others do not have, that becomes one more setting, and the older games stay as they were.</p>
-      <p>There are 32 kinds of poker made this way, starting with Texas Hold'em, the one from the films. Two are my own ideas. In one of them, Graveyard, a second row of cards burns every card of the same rank, in your hand and on the table.</p>
+      <h2>Every game is a settings object</h2>
+      <p>That object says how many cards each player gets, what is in the deck, which hand beats which, how the betting works. When a new game needs something the others do not have, that becomes one more setting, and the older games stay as they were.</p>
+      <p>There are 32 kinds of poker made this way, and two are my own ideas. In one of them, Graveyard, a second row of cards burns every card of the same rank, in your hand and on the table.</p>
       <p>An editor builds the same kind of object, so a game that a player designs runs on the same engine as the built-in ones. Players can save their games, publish them, and star the ones they like.</p>
-      <p>What if a player designs a game nobody has thought of? To find out, a tester chat made up random games and checked the winners with a second scorer, written from the rules alone. In about 100,000 showdowns the two never disagreed.</p>
+      <p>A tester chat made up random games and checked the winners with a second scorer, written from the rules alone. In about 100,000 showdowns the two never disagreed.</p>
     </div>
   </section>
 
@@ -114,7 +113,7 @@
     <h2>Tournaments on top of ordinary tables</h2>
     <div class="prose">
       <p>Tournaments came in December, for 2 to 90 players. The tournament is a state of its own in the engine, and it sends commands to its tables, such as seating a player or starting the next level. Players move between tables as others drop out, until one is left. Tables outside a tournament work exactly as they did before.</p>
-      <p>If a player disappears, the engine makes their moves. So a tournament always ends, even if everybody has gone to bed.</p>
+      <p>If a player disappears, the engine makes their moves, so a tournament always ends.</p>
     </div>
   </section>
 
@@ -127,22 +126,22 @@
       <figcaption>One hand, played by test players.</figcaption>
     </figure>
     <div class="words">
-      <h2>For the players it is just a link</h2>
-      <p>Somebody makes a table and sends the link. The others open it and sit down, on a computer or a phone. It is free, with no download and no sign-up. Signing in with Google or Discord is only needed for a few things, such as tournaments.</p>
+      <h2>Playing with a link</h2>
+      <p>Somebody makes a table and sends the link. The others open it and sit down, on a computer or a phone. It is free and needs no account. Signing in with Google or Discord is only needed for a few things, such as tournaments.</p>
       <p>The chips are play money. They cannot be bought, sold or exchanged for anything. The table keeps a ledger of its chips, and the results always add up to zero, in the middle of a hand too.</p>
     </div>
   </section>
 
   <section class="row text to-left">
-    <h2>Running it for real</h2>
+    <h2>Running it</h2>
     <div class="prose">
       <p>Feltro used to run on my own PC. Since 16 December 2026 it runs in Docker on a rented server, behind a Cloudflare tunnel.</p>
       <ul>
-        <li><b>If saving fails, the table stops.</b> It pauses itself, says that nothing is lost up to there, and cannot go on until saving works again.</li>
+        <li><b>If saving fails,</b> the table pauses until saving works again.</li>
         <li><b>Backups run every hour,</b> and one a day is copied off the server.</li>
-        <li><b>Updates get a rehearsal.</b> When one touches saved data, the new code first runs on a copy of the real data.</li>
-        <li><b>Bots went first.</b> Before the move, bots played hundreds of tables at once on the new server, to find out where it gives up.</li>
-        <li><b>Every push runs all the checks again:</b> lint, formatting, types and every test.</li>
+        <li><b>Updates that touch saved data</b> first run on a copy of the real data.</li>
+        <li><b>Before the move,</b> bots played hundreds of tables at once on the new server, to find its limit.</li>
+        <li><b>Every push runs all the checks:</b> lint, formatting, types and every test.</li>
       </ul>
     </div>
   </section>
@@ -150,7 +149,7 @@
     <h2>Three calls I made</h2>
     <div class="prose">
       <p><b>The pause that hides a perfect hand.</b> In one of the games, a player who hits the perfect hand stops automatically. Stopping that fast would tell everyone what they have. So the others only see it one to four seconds later, at random.</p>
-      <p><b>The update I shipped anyway.</b> That random wait had a side effect: the rehearsal showed that the new code could no longer replay the one table that was open. I shipped it and accepted the loss. Since the next version, every hand keeps the rules it was dealt under, so a rule change can't do that again.</p>
+      <p><b>The update I shipped anyway.</b> That random wait had a side effect: the run on a copy of the real data showed that the new code could no longer replay the one table that was open. I shipped it and accepted the loss. Since the next version, every hand keeps the rules it was dealt under, so a rule change can't do that again.</p>
       <p><b>The check that refused my own wolf.</b> The automatic check on profile pictures turned down my wolf logo, because it is bad at judging drawings. I made it less strict, and players can report what it misses.</p>
     </div>
   </section>
@@ -158,9 +157,9 @@
   <section class="row text on-left">
     <h2 id="how-it-was-built">How it was built</h2>
     <div class="prose">
-      <p>Feltro is one person and a handful of Claude Code chats, each with one job. One plans with me, writes the tasks and checks the results. Others build. Others try to break what was built, and report it instead of fixing it.</p>
+      <p>I made Feltro with a handful of Claude Code chats, each with one job. One plans with me, writes the tasks and checks the results. Others build, and others test.</p>
       <p>What Feltro does, how it looks, how the games play and what goes live are my decisions, and nothing is committed without me. This way of working is now a small open source project: <a href="/bisbo-method/">bisbo-method</a>.</p>
-      <p>The code is private, and I can show it on request. The site is not: <a href="https://feltro.club">feltro.club</a>.</p>
+      <p>The code is private, and I can show it on request.</p>
     </div>
   </section>
 

@@ -37,13 +37,13 @@
   <header class="row top on-left">
     <h1 class="long">bisbo-method</h1>
     <ul class="facts"><li>Text files</li><li>2026</li><li>Open source (MIT)</li><li class="nocap"><a class="go" href="https://github.com/Bisbouras/bisbo-method">GitHub</a></li></ul>
-    <div class="lead"><p>A way to build software with several Claude Code chats, one per role, while one person makes the decisions. Getting an AI to write code is the easy part. Knowing when to believe it is the hard part.</p></div>
+    <div class="lead"><p>A way to build software with several Claude Code chats, one per role, while one person makes the decisions.</p></div>
   </header>
 
   <section class="row text to-right">
-    <h2>One chat marks its own homework</h2>
+    <h2>Why several chats</h2>
     <div class="prose">
-      <p>Claude Code is Anthropic's coding agent: it reads your project, edits the files and runs commands. Let one chat do everything and it will plan the work, build it, check it and tell you it went great. So I split the job up.</p>
+      <p>Claude Code is Anthropic's coding agent: it reads your project, edits the files and runs commands. If one chat does everything, it also checks its own work. So I split the job up.</p>
     </div>
   </section>
   <section class="row text on-right">
@@ -52,39 +52,37 @@
       <ol>
         <li><b>I say what I want.</b> The planning chat, called the thinker, asks about everything that is still open.</li>
         <li><b>The thinker writes a brief:</b> the goal, the limits, and a "Done when" list of things somebody can check. <a href="https://github.com/Bisbouras/bisbo-method/blob/main/examples/brief.md">Here is a real one, shortened.</a></li>
-        <li><b>When I say go, a new coder chat builds it.</b> It reports what it saw. "Should pass" means nobody looked.</li>
+        <li><b>When I say go, a new coder chat builds it</b> and reports what it checked.</li>
         <li><b>The thinker checks the work.</b> It runs the checks itself and reads the changes against the brief.</li>
-        <li><b>I get a commit message and a list of files.</b> Then I commit, or I don't.</li>
+        <li><b>I get a commit message and a list of files,</b> and decide whether to commit.</li>
       </ol>
-      <p>Now and then a tester goes looking for bugs. It never fixes them, so it never judges its own work.</p>
+      <p>Now and then a tester chat looks for bugs. It reports them and never fixes them itself.</p>
     </div>
   </section>
   <section class="row text on-right">
-    <h2>Ask for more than you would do yourself</h2>
+    <h2>An example</h2>
     <div class="prose">
-      <p>The thorough version of a job is the one you normally skip. Now it is a few briefs.</p>
-      <p>I wanted to tune the animations in Feltro. On my own I would have played a few hands and changed whatever annoyed me. Instead I asked for every single one on a page: 83 animations and pauses, 140 short clips, and under each one Keep, Faster, Slower, Change or Remove. No player will ever see that page. Making it already turned up three bugs.</p>
+      <p>I wanted to tune the animations in Feltro. On my own I would have played a few hands and changed whatever annoyed me. Instead I asked for every single one on a page: 83 animations and pauses, 140 short clips, and under each one Keep, Faster, Slower, Change or Remove. Making that page also turned up three bugs.</p>
     </div>
   </section>
   <section class="row text to-left">
-    <h2>What stops the chats from doing damage, and what doesn't</h2>
+    <h2>What the chats can't do</h2>
     <div class="prose">
-      <p>A rule in a text file is a request, and requests get forgotten. So the ones that matter most are blocked in Claude Code's settings: committing and pushing, the usual ways to throw away uncommitted work, the GitHub commands that are hardest to take back, and reading common secrets files.</p>
-      <p>That stops accidents. It is not security. The blocks match the text of a command, so a script, or a command put together in an unusual way, can get past them. If you need more, use a sandbox or a separate machine.</p>
-      <p>The rest is still only rules, like "stop what you started". A stuck test run once kept a processor core busy for a day. Then it happened again.</p>
+      <p>Chats sometimes forget a rule in a text file. So the most important ones are blocked in Claude Code's settings: committing and pushing, the usual ways to throw away uncommitted work, the GitHub commands that are hardest to take back, and reading common secrets files.</p>
+      <p>That stops accidents, but it isn't security. The blocks match the text of a command, so a script, or a command put together in an unusual way, can get past them. If you need more, use a sandbox or a separate machine.</p>
     </div>
   </section>
   <section class="row text on-left">
     <h2>Where I use it</h2>
     <div class="prose">
-      <p>It grew out of <a href="/feltro/">Feltro</a>, my poker site. The roles were written down on 18 November 2026, and every version of Feltro came after that. <a href="/desert-moba/">Desert Moba</a>, my arena game, has used it since its first day, 23 December. On both, the chats write the code. The decisions are mine, and so is what gets committed. So are the mistakes. If something I release has a bug or a bad design, that's on me, not on the AI.</p>
-      <p>A few friends have used it for projects of their own too. I have only used it on Windows, in the Claude desktop app. And the method can show that a button works, not that anybody wants the button.</p>
+      <p>It grew out of <a href="/feltro/">Feltro</a>, my poker site. The roles were written down on 18 November 2026, and every version of Feltro came after that. <a href="/desert-moba/">Desert Moba</a>, my arena game, has used it since its first day, 23 December. On both, the chats write the code. The decisions are mine, and so are the mistakes. If something I release has a bug or a bad design, that's on me, not on the AI.</p>
+      <p>A few friends have used it for projects of their own too. I have only used it on Windows, in the Claude desktop app.</p>
     </div>
   </section>
   <section class="row text on-left">
     <h2>Try it</h2>
     <div class="prose">
-      <p>There is no code in it: only text files, and one settings file that does nothing but block things. Read the <a href="https://github.com/Bisbouras/bisbo-method/blob/main/SETUP.md">setup guide</a> first, as you should with any stranger's repo, mine included. Claude follows it, shows you what it wants to add and waits for your yes.</p>
+      <p>It's only text files, and one settings file that blocks commands. Read the <a href="https://github.com/Bisbouras/bisbo-method/blob/main/SETUP.md">setup guide</a> first. Claude follows it, shows you what it wants to add and waits for your yes.</p>
       <p>Some of the ideas were other people's first, and the README says whose. Not made or endorsed by Anthropic.</p>
       <p><a href="https://github.com/Bisbouras/bisbo-method">bisbo-method on GitHub</a></p>
     </div>

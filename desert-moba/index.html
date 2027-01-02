@@ -37,7 +37,7 @@
   <header class="row top on-left">
     <h1>Desert Moba</h1>
     <ul class="facts"><li>Godot, GDScript</li><li>since December 2026</li><li>solo project, work in progress</li><li class="nocap"><a class="go" href="#play">Play the demo</a></li></ul>
-    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It is a work in progress, but a full one against one match already works, against a bot on four levels, and you can try it yourself.</p></div>
+    <div class="lead"><p>A 3D arena game, set in the world of a story I'm writing: a desert of sand, ruins and magicians. It's a work in progress, and some of the assets are still placeholders. A full one against one match already works, against a bot on four levels.</p></div>
   </header>
 
   <figure class="clip flight">
@@ -47,25 +47,26 @@
           <source media="(prefers-reduced-motion: reduce) and (max-width: 62.49875em)" srcset="/desert-moba/flight-phone-still.webp" width="800" height="600">
           <source media="(prefers-reduced-motion: reduce)" srcset="/desert-moba/flight-still.webp" width="1600" height="900">
           <source media="(max-width: 62.49875em)" srcset="/desert-moba/flight-phone-poster.webp" width="800" height="600">
-          <img src="/desert-moba/flight-poster.webp" data-clip-phone="/desert-moba/flight-phone.webm" width="1600" height="900" fetchpriority="high" data-clip="/desert-moba/flight.webm" alt="A calm lane of sand at dusk. The ground cracks, and a violet beast breaks out of the rock and looks into the camera. Then a flying camera over a match: two magicians fight among their minions, then come a tower, an oasis with an old tree, a staircase down into the dark and a red cave where a beast rises out of its quicksand">
+          <img src="/desert-moba/flight-poster.webp" data-clip-phone="/desert-moba/flight-phone.webm" width="1600" height="900" fetchpriority="high" data-clip="/desert-moba/flight.webm" alt="A calm lane of sand at dusk. The ground cracks, and a violet beast breaks out of the rock and looks into the camera. Then a flying camera over a match: two magicians fight among their minions, then come a tower, an oasis with an old tree, a staircase down into the dark and a cave, where a beast rises out of its quicksand and strikes at everything around it">
         </picture>
         <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
         <button type="button" class="sound" hidden>Play with sound</button>
       </div>
     </div>
-    <figcaption class="row caption on-right"><p><b>The real game,</b> filmed by a second camera that flies over it. When you play, the camera looks down from above and follows your hero. Some scenes are set up for the camera, and the health bars and numbers are hidden.</p></figcaption>
+    <figcaption class="row caption on-right"><p>Filmed in the game with a second camera. Some scenes are set up for it, and the health bars and numbers are hidden. When you play, the camera looks down from above and follows your hero.</p></figcaption>
   </figure>
 
   <section class="row text on-right" id="play">
     <h2>Play the demo</h2>
     <div class="prose">
-      <p>Test Demo 0.1.0 is free and runs on Windows. You play a whole match against the bot, or practise on your own first. Online it's only playable with me for now.</p>
-      <p class="get"><a class="go" href="https://github.com/Bisbouras/bisbouras.github.io/releases/latest/download/DesertMoba-windows.zip">Download for Windows</a> <span class="note">zip, 64 bit, about 52 MB</span></p>
+      <p>Test Demo 0.2.3 is free and runs on Windows. You can play a match against the bot, or practise on your own. Online it's only playable with me for now.</p>
+      <p>In Practice you can also try the second hero and Descend Mode, a test of a new kind of match which will most likely become the default. The map with one lane is a test map too, and the final one will be bigger.</p>
+      <p class="get"><a class="go" href="https://github.com/Bisbouras/bisbouras.github.io/releases/latest/download/DesertMoba-windows.zip">Download for Windows</a> <span class="note">zip, 64 bit, about 56 MB</span></p>
       <ul>
-        <li><b>To start it,</b> unzip everything and open DesertMoba.exe. Nothing gets installed.</li>
+        <li><b>To start it,</b> unzip everything and open DesertMoba.exe.</li>
         <li><b>Windows may say "Windows protected your PC",</b> because the game isn't signed yet. Click "More info", then "Run anyway".</li>
-        <li><b>On some Windows 11 PCs it won't start at all.</b> They have Smart App Control on, which blocks unsigned programs like this one.</li>
-        <li><b>It needs a graphics card with Vulkan or DirectX 12.</b> I've only tried this version on my own laptop. If it runs slowly on yours, switch on Low graphics in the settings.</li>
+        <li><b>On Windows 11 PCs with Smart App Control on, it won't start,</b> because that blocks unsigned programs.</li>
+        <li><b>It needs a graphics card with Vulkan or DirectX 12.</b> If it runs slowly, switch on Low graphics in the settings.</li>
       </ul>
     </div>
   </section>
@@ -73,22 +74,21 @@
   <section class="row text on-right">
     <h2>A whole match already works</h2>
     <div class="prose">
-      <p>If you know League of Legends, you know the idea: waves of minions walk down a lane, a tower guards each side, and you win by destroying the other base. A match starts at midday. If nobody has won after ten minutes, you fight on at dusk.</p>
-      <p>I've played League since 2017, mostly as support, and peaked at Diamond 2. Three friends who play it too have tried this game so far, against the bot, and one of them also against me. For one of them it stood still for two seconds in the middle of a fight. So now it draws everything once before the first match.</p>
+      <p>The idea is like League of Legends: waves of minions walk down a lane, a tower guards each side, and you win by destroying the other base. A match starts at midday and turns to dusk after ten minutes.</p>
+      <p>I've played League since 2017, mostly as support, and peaked at Diamond 2. A few friends have tried this game so far. For one of them it froze for two seconds in the middle of a fight, so now it draws everything once before the first match. They also found the footsteps too loud and the laser of the towers too crackly. Both are softer now, and there are five volume sliders instead of one.</p>
     </div>
   </section>
 
   <section class="row beside words-first on-right">
     <div class="words">
       <h2>Throw them into your own wall</h2>
-      <p>Your hero is Wandor, an old magician who fights with wind, stone and sand. He can raise a stone wall, and he can send out a giant ghostly hand that grabs your enemy and throws them towards your cursor. So raise the wall, grab them, and throw them into it. The wall shatters and they are stunned. Or throw them down a stairwell, and they drop into the cave under the lane.</p>
+      <p>Your hero is Wandor, an old magician who fights with wind, stone and sand. He can raise a stone wall, and his ultimate is a giant fist that grabs an enemy and throws them towards your cursor. Throw them into the wall and it shatters and stuns them. You can also throw them down a stairwell, into the cave under the lane.</p>
     </div>
     <figure class="pic clip">
       <div class="screen">
-        <img src="/desert-moba/throw-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/throw.webm" alt="Wandor raises a stone wall behind an enemy magician. A giant hand grows behind Wandor, flies out, grabs the magician and throws him into the wall, which shatters and leaves him stunned">
+        <img src="/desert-moba/throw-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/throw.webm" alt="Wandor raises a stone wall behind an enemy magician. Bands of light wind out of his staff and close to a giant fist. It flies out, grabs the magician and throws him into the wall, which shatters and leaves him stunned">
         <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
       </div>
-      <figcaption>The hand, the throw and the wall.</figcaption>
     </figure>
   </section>
 
@@ -103,10 +103,10 @@
     <section>
       <h2>The ultimate I changed</h2>
       <div class="prose">
-        <p>At first the hand flew off almost at once and went a long way. It felt like it belonged to a hero who fights from far away. Now he charges it for almost a second while it grows behind him, and you can still turn it a little. It's faster, but it doesn't reach as far. It feels more powerful, and the other player gets a chance: they see it coming, and can get away with Sand step, or push themselves aside with a well-timed Wind slash.</p>
+        <p>At first the fist flew off almost at once and went a long way. It felt like it belonged to a hero who fights from far away. Now he charges it for almost a second while it grows out of his staff, and you can still turn it a little. It's faster, but it doesn't reach as far. It feels more powerful, and the other player gets a chance: they see it coming, and can get away with Sand step, or push themselves aside with a well-timed Wind slash.</p>
         <table class="times short">
           <caption>For comparison: his normal attack reaches 175.</caption>
-          <thead><tr><th scope="col">The hand</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+          <thead><tr><th scope="col">The fist</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
           <tbody>
             <tr><th scope="row">Wind-up</th><td>0.25 s</td><td><b>0.8 s</b></td></tr>
             <tr><th scope="row">Reach</th><td>1,000</td><td><b>620</b></td></tr>
@@ -116,6 +116,15 @@
       </div>
     </section>
   </div>
+
+  <section class="row beside upright on-right">
+    <div class="pic"><img src="/desert-moba/yargkula.webp" srcset="/desert-moba/yargkula.webp 622w, /desert-moba/yargkula-2x.webp 1244w" sizes="(max-width: 62.49875em) 17rem, 35vw" width="622" height="778" loading="lazy" alt="Yargkula, a thin figure of pink and yellow goo with two small black eyes. His long arms reach down to the sand, and his feet melt into a puddle"></div>
+    <div class="words">
+      <h2>A second hero is on the way</h2>
+      <p>He's called Yargkula, and he's made of pink and yellow goo. He fights from far away, puts you to sleep and eats your dreams.</p>
+      <p>You can try him in Practice with F10. He isn't finished and still uses placeholder assets.</p>
+    </div>
+  </section>
 
   <div class="row pair clips to-left">
     <figure class="clip">
@@ -136,38 +145,36 @@
 
   <section class="row beside words-first on-left">
     <div class="words">
-      <h2>Something sleeps under the lane</h2>
-      <p>Stairs on both sides of the lane lead down into a cave, where a beast sleeps in quicksand. It wakes when you hurt it, and hits back. Beating it alone costs you about half of your health. But land the last hit and it joins you: it crashes out of the rock into the lane, in your colour, and marches on the enemy tower.</p>
+      <h2>The beast under the lane</h2>
+      <p>Stairs on both sides of the lane lead down into a cave, where a beast sleeps in quicksand. It wakes when you hurt it, and the ground shows each of its attacks before it lands. Whoever lands the last hit gets it on their side: it breaks out into the lane and marches on the enemy tower. Crystals grow out of it before its heavy blow, and the other side can stop the blow by breaking them all in time.</p>
     </div>
     <figure class="pic clip">
       <div class="screen">
-        <img src="/desert-moba/beast-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/beast.webm" alt="In a red cave Wandor strikes the sleeping beast. It rises out of its quicksand, raises an arm and strikes back">
+        <img src="/desert-moba/beast-poster.webp" width="960" height="600" loading="lazy" data-clip="/desert-moba/beast.webm" alt="In a dark cave Wandor strikes the sleeping beast. It rises out of its quicksand and raises an arm. A golden strip on the ground shows where it will strike, and then it strikes back">
         <button type="button" hidden aria-label="Pause the clip"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="stop" d="M12 10h4v16h-4zM20 10h4v16h-4z"/><path class="go-on" d="M13 9l13 9-13 9z"/></svg></button>
       </div>
-      <figcaption>The beast wakes up. Down here it belongs to nobody, so it has colours of its own.</figcaption>
     </figure>
   </section>
 
   <section class="row text on-left">
     <h2>The world behind it</h2>
     <div class="prose">
-      <p>I'm writing a story, and the game is set in its world. This much I can tell:</p>
+      <p>The game is set in the world of a story I'm writing.</p>
       <ul>
         <li>A great city lies broken under the sand. Nobody agrees on how old it is.</li>
         <li>The beast in the quicksand is a dragon-serpent. It has been asleep for a very long time, and it has never stopped growing.</li>
-        <li>Seven more beasts live out there, each in a place of its own. All seven are planned as heroes, and none of them is in the game yet.</li>
+        <li>Seven more beasts live out there, each in a place of its own. All seven are planned as heroes.</li>
       </ul>
-      <p>The rest belongs to the story. In the story you never really get to see the beast. In the game it hits back.</p>
     </div>
   </section>
 
   <div class="scene">
     <div class="in">
-      <img src="/desert-moba/beast-cave.webp" srcset="/desert-moba/beast-cave-900.webp 900w, /desert-moba/beast-cave.webp 1532w, /desert-moba/beast-cave-2x.webp 3064w" sizes="(max-width: 62.49875em) 172vw, 100vw" width="1532" height="846" loading="lazy" alt="The beast risen from its quicksand in the red cave with one arm raised, and Wandor small in front of it">
+      <img src="/desert-moba/beast-cave.webp" srcset="/desert-moba/beast-cave-900.webp 900w, /desert-moba/beast-cave.webp 1532w, /desert-moba/beast-cave-2x.webp 3064w" sizes="(max-width: 62.49875em) 172vw, 100vw" width="1532" height="846" loading="lazy" alt="The beast risen from its quicksand in a dark cave with red gems at its edges, one arm raised, and Wandor small in front of it">
       <!-- the line, drawn in the pixels of the picture: it goes round the beast -->
       <svg viewBox="0 -2 1532 846" aria-hidden="true">
-      <path class="case ph" d="M935 766L1532 766"/><path class="case pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L605 766"/><path class="case pc" d="M935 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="case round" pathLength="1" d="M605 766L605 636Q605 633 602.4 631.5L600.6 630.5Q598 629 597.2 626.1L588.8 594.9Q588 592 585 592.2L578 592.8Q575 593 572.8 595.1L555.2 611.9Q553 614 550.1 613.3L543.9 611.7Q541 611 541.6 608.1L547.4 579.9Q548 577 549.8 574.6L570.2 547.4Q572 545 570.2 542.6L567.8 539.4Q566 537 563.1 536.3L537.9 530.7Q535 530 534.4 527.1L523.6 476.9Q523 474 521.2 471.6L502.8 447.4Q501 445 502.2 442.2L509.8 424.8Q511 422 509.3 419.5L501.7 408.5Q500 406 500.9 403.2L505.1 390.8Q506 388 508.5 386.3L530.5 371.7Q533 370 532.8 367L531.2 336Q531 333 529.3 330.6L527.7 328.4Q526 326 523 325.7L509 324.3Q506 324 503.4 325.5L478.6 339.5Q476 341 473.8 339L469.2 335Q467 333 467.9 330.1L477.1 301.9Q478 299 480.4 297.2L501.6 281.8Q504 280 503.3 277.1L498.7 256.9Q498 254 500.8 252.8L571.2 223.2Q574 222 577 222.2L650 226.8Q653 227 654.7 224.6L661.3 215.4Q663 213 665.8 212.1L672.2 209.9Q675 209 677.6 210.5L720.4 235.5Q723 237 725.7 235.7L754.3 221.3Q757 220 759.6 221.5L793.4 241.5Q796 243 798.8 242L847.2 224Q850 223 852 220.7L866 204.3Q868 202 868 199L868 189Q868 186 866.2 183.6L850.8 163.4Q849 161 846 160.7L803 156.3Q800 156 800 153L800 147Q800 144 802 141.7L816 125.3Q818 123 820.9 122.2L837.1 117.8Q840 117 842.9 117.8L870.1 125.2Q873 126 875.7 124.8L888.3 119.2Q891 118 893.4 119.8L913.6 135.2Q916 137 918.9 136.1L932.1 131.9Q935 131 938 131.4L952 133.6Q955 134 956.7 136.4L963.3 145.6Q965 148 964.9 151L964.1 173Q964 176 961 176.1L946 176.9Q943 177 941 179.2L936 184.8Q934 187 932.7 189.7L927.3 200.3Q926 203 925.7 206L921.3 252Q921 255 919.3 257.5L913.7 265.5Q912 268 914.3 269.9L954.7 303.1Q957 305 958.6 307.5L971.4 327.5Q973 330 975.1 332.1L1019.9 375.9Q1022 378 1021.4 380.9L1015.6 410.1Q1015 413 1015.7 415.9L1025.3 459.1Q1026 462 1023.7 463.9L997.3 485.1Q995 487 997.4 488.8L1026.6 511.2Q1029 513 1029.8 515.9L1037.2 542.1Q1038 545 1035.1 544.1L1007.9 535.9Q1005 535 1003.3 537.4L1001.7 539.6Q1000 542 1000.4 545L1003.6 569Q1004 572 1001.9 574.1L998.1 577.9Q996 580 993.9 577.9L974.1 558.1Q972 556 969 555.8L959 555.2Q956 555 954.6 557.7L936.4 592.3Q935 595 935 598L935 766"/>
-      <path class="gold ph" d="M935 766L1532 766"/><path class="gold pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L605 766"/><path class="gold pc" d="M935 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="gold round" pathLength="1" d="M605 766L605 636Q605 633 602.4 631.5L600.6 630.5Q598 629 597.2 626.1L588.8 594.9Q588 592 585 592.2L578 592.8Q575 593 572.8 595.1L555.2 611.9Q553 614 550.1 613.3L543.9 611.7Q541 611 541.6 608.1L547.4 579.9Q548 577 549.8 574.6L570.2 547.4Q572 545 570.2 542.6L567.8 539.4Q566 537 563.1 536.3L537.9 530.7Q535 530 534.4 527.1L523.6 476.9Q523 474 521.2 471.6L502.8 447.4Q501 445 502.2 442.2L509.8 424.8Q511 422 509.3 419.5L501.7 408.5Q500 406 500.9 403.2L505.1 390.8Q506 388 508.5 386.3L530.5 371.7Q533 370 532.8 367L531.2 336Q531 333 529.3 330.6L527.7 328.4Q526 326 523 325.7L509 324.3Q506 324 503.4 325.5L478.6 339.5Q476 341 473.8 339L469.2 335Q467 333 467.9 330.1L477.1 301.9Q478 299 480.4 297.2L501.6 281.8Q504 280 503.3 277.1L498.7 256.9Q498 254 500.8 252.8L571.2 223.2Q574 222 577 222.2L650 226.8Q653 227 654.7 224.6L661.3 215.4Q663 213 665.8 212.1L672.2 209.9Q675 209 677.6 210.5L720.4 235.5Q723 237 725.7 235.7L754.3 221.3Q757 220 759.6 221.5L793.4 241.5Q796 243 798.8 242L847.2 224Q850 223 852 220.7L866 204.3Q868 202 868 199L868 189Q868 186 866.2 183.6L850.8 163.4Q849 161 846 160.7L803 156.3Q800 156 800 153L800 147Q800 144 802 141.7L816 125.3Q818 123 820.9 122.2L837.1 117.8Q840 117 842.9 117.8L870.1 125.2Q873 126 875.7 124.8L888.3 119.2Q891 118 893.4 119.8L913.6 135.2Q916 137 918.9 136.1L932.1 131.9Q935 131 938 131.4L952 133.6Q955 134 956.7 136.4L963.3 145.6Q965 148 964.9 151L964.1 173Q964 176 961 176.1L946 176.9Q943 177 941 179.2L936 184.8Q934 187 932.7 189.7L927.3 200.3Q926 203 925.7 206L921.3 252Q921 255 919.3 257.5L913.7 265.5Q912 268 914.3 269.9L954.7 303.1Q957 305 958.6 307.5L971.4 327.5Q973 330 975.1 332.1L1019.9 375.9Q1022 378 1021.4 380.9L1015.6 410.1Q1015 413 1015.7 415.9L1025.3 459.1Q1026 462 1023.7 463.9L997.3 485.1Q995 487 997.4 488.8L1026.6 511.2Q1029 513 1029.8 515.9L1037.2 542.1Q1038 545 1035.1 544.1L1007.9 535.9Q1005 535 1003.3 537.4L1001.7 539.6Q1000 542 1000.4 545L1003.6 569Q1004 572 1001.9 574.1L998.1 577.9Q996 580 993.9 577.9L974.1 558.1Q972 556 969 555.8L959 555.2Q956 555 954.6 557.7L936.4 592.3Q935 595 935 598L935 766"/>
+      <path class="case ph" d="M953 766L1532 766"/><path class="case pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L745 766"/><path class="case pc" d="M953 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="case round" pathLength="1" d="M745 766L745 680Q745 677 742 677L736 677Q733 677 731.3 674.5L713.7 649.5Q712 647 710 649.2L682 680.8Q680 683 677.4 681.5L675.6 680.5Q673 679 672.8 676L671.2 653Q671 650 671.8 647.1L679.2 618.9Q680 616 678.6 613.3L670.4 597.7Q669 595 666.1 594.4L630.9 587.6Q628 587 626.5 584.4L612.5 560.6Q611 558 608 558.5L601 559.5Q598 560 595.8 562L582.2 574Q580 576 577.1 575.2L571.9 573.8Q569 573 569.4 570L572.6 547Q573 544 574.5 541.4L584.5 524.6Q586 522 583.8 519.9L555.2 493.1Q553 491 553.3 488L563.7 399Q564 396 561.1 395.1L521.9 382.9Q519 382 519.8 379.1L532.2 335.9Q533 333 535 330.8L539 326.2Q541 324 543.9 323.1L616.1 299.9Q619 299 620.7 296.6L622.3 294.4Q624 292 622.5 289.4L616.5 279.6Q615 277 616.2 274.3L618.8 268.7Q620 266 623 265.7L663 261.3Q666 261 667.6 258.5L677.4 243.5Q679 241 681.9 241.7L700.1 246.3Q703 247 705.7 245.7L715.3 241.3Q718 240 720.7 241.3L733.3 247.7Q736 249 738.8 248L750.2 244Q753 243 754.5 240.4L771.5 211.6Q773 209 775.3 207L816.7 171Q819 169 820.2 166.2L825.8 152.8Q827 150 829.8 149L883.2 129Q886 128 889 127.9L918 127.1Q921 127 923.4 128.8L941.6 142.2Q944 144 944 147L944 153Q944 156 941.1 156.8L897.9 168.2Q895 169 893 171.2L872 194.8Q870 197 868.7 199.7L855.3 227.3Q854 230 856.1 232.1L859.9 235.9Q862 238 865 238.5L908 245.5Q911 246 912.8 248.4L929.2 269.6Q931 272 933.4 273.8L957.6 291.2Q960 293 959.6 296L956.4 320Q956 323 958.9 323.6L985.1 329.4Q988 330 989.2 332.8L1005.8 371.2Q1007 374 1006.7 377L1006.3 382Q1006 385 1003.6 386.7L994.4 393.3Q992 395 992.7 397.9L996.3 412.1Q997 415 994.3 416.3L991.7 417.7Q989 419 986.3 417.8L973.7 412.2Q971 411 970.3 413.9L964.7 436.1Q964 439 961 439.3L956 439.7Q953 440 953 443L953 766"/>
+      <path class="gold ph" d="M953 766L1532 766"/><path class="gold pc" d="M38.3 -2L38.3 751Q38.3 766 53.3 766L745 766"/><path class="gold pc" d="M953 766L1478.7 766Q1493.7 766 1493.7 781L1493.7 844"/><path class="gold round" pathLength="1" d="M745 766L745 680Q745 677 742 677L736 677Q733 677 731.3 674.5L713.7 649.5Q712 647 710 649.2L682 680.8Q680 683 677.4 681.5L675.6 680.5Q673 679 672.8 676L671.2 653Q671 650 671.8 647.1L679.2 618.9Q680 616 678.6 613.3L670.4 597.7Q669 595 666.1 594.4L630.9 587.6Q628 587 626.5 584.4L612.5 560.6Q611 558 608 558.5L601 559.5Q598 560 595.8 562L582.2 574Q580 576 577.1 575.2L571.9 573.8Q569 573 569.4 570L572.6 547Q573 544 574.5 541.4L584.5 524.6Q586 522 583.8 519.9L555.2 493.1Q553 491 553.3 488L563.7 399Q564 396 561.1 395.1L521.9 382.9Q519 382 519.8 379.1L532.2 335.9Q533 333 535 330.8L539 326.2Q541 324 543.9 323.1L616.1 299.9Q619 299 620.7 296.6L622.3 294.4Q624 292 622.5 289.4L616.5 279.6Q615 277 616.2 274.3L618.8 268.7Q620 266 623 265.7L663 261.3Q666 261 667.6 258.5L677.4 243.5Q679 241 681.9 241.7L700.1 246.3Q703 247 705.7 245.7L715.3 241.3Q718 240 720.7 241.3L733.3 247.7Q736 249 738.8 248L750.2 244Q753 243 754.5 240.4L771.5 211.6Q773 209 775.3 207L816.7 171Q819 169 820.2 166.2L825.8 152.8Q827 150 829.8 149L883.2 129Q886 128 889 127.9L918 127.1Q921 127 923.4 128.8L941.6 142.2Q944 144 944 147L944 153Q944 156 941.1 156.8L897.9 168.2Q895 169 893 171.2L872 194.8Q870 197 868.7 199.7L855.3 227.3Q854 230 856.1 232.1L859.9 235.9Q862 238 865 238.5L908 245.5Q911 246 912.8 248.4L929.2 269.6Q931 272 933.4 273.8L957.6 291.2Q960 293 959.6 296L956.4 320Q956 323 958.9 323.6L985.1 329.4Q988 330 989.2 332.8L1005.8 371.2Q1007 374 1006.7 377L1006.3 382Q1006 385 1003.6 386.7L994.4 393.3Q992 395 992.7 397.9L996.3 412.1Q997 415 994.3 416.3L991.7 417.7Q989 419 986.3 417.8L973.7 412.2Q971 411 970.3 413.9L964.7 436.1Q964 439 961 439.3L956 439.7Q953 440 953 443L953 766"/>
       </svg>
     </div>
   </div>
@@ -176,31 +183,30 @@
     <div class="pic"><img src="/desert-moba/wandor.webp" srcset="/desert-moba/wandor.webp 622w, /desert-moba/wandor-2x.webp 1244w" sizes="(max-width: 62.49875em) 17rem, 35vw" width="622" height="997" loading="lazy" alt="Wandor, an old magician with a long white beard, in yellow and white, holding a staff with a glowing stone"></div>
     <div class="words">
       <h2>What is missing</h2>
-      <p>It is one hero, one map and two players so far, and there is no music.</p>
+      <p>There is only one finished hero, and no music. Up to three players fit on each side, but I haven't played a real three against three yet.</p>
       <h2>The rules run without graphics</h2>
       <p>A match moves in 30 fixed steps a second, and all chance comes from a seed. The same seed and the same orders give exactly the same match.</p>
-      <p>So the bots can play each other with nobody watching. On 24 December 2026 they got through 300 matches, about 111 hours of play.</p>
-      <p>It also shows when a change breaks something. When the abilities were rebuilt, 191 recorded matches were played again with the new code, and every step of every match came out the same.</p>
+      <p>So the bots can play each other without graphics. On 24 December 2026 they played 300 matches, about 111 hours of play. When the abilities were rebuilt, 191 recorded matches were played again with the new code, and every step came out the same.</p>
     </div>
   </div>
 
   <div class="row pair to-left">
     <section>
       <h2>A hero is a data file</h2>
-      <div class="prose"><p>What a hero can do stands in one file, put together from blocks: a push, a stun, a wall, a throw. The next hero made of these blocks needs no new rules code, only his looks and a bot that can play him. That is the plan, at least. So far there is only Wandor.</p></div>
+      <div class="prose"><p>What a hero can do is in one data file, put together from blocks: a push, a stun, a wall, a throw. The plan was that a new hero needs no new rules code. Yargkula still needed four new blocks and rules for falling asleep, which later heroes can use too. The attacks of the beast run on the same system.</p></div>
     </section>
     <section>
       <h2>The bot sees only what you would see</h2>
       <div class="prose">
-        <p>The bot is given only what a player in its place could see. It needs 0.2 to 0.6 seconds to react to you, and it sends the same orders as you do. The rules refuse illegal ones from anybody.</p>
-        <p>Online, the host's PC runs the match and sends the other player only what their side can see. An invisible enemy is not just left out of the picture: the other PC is not told where he is.</p>
+        <p>The bot is given only what a player in its place could see. It needs 0.2 to 0.6 seconds to react to you, and it sends the same orders as you do.</p>
+        <p>Online, one player hosts a room for up to eight people: two teams of up to three, and the others watch. The host's PC runs the match and sends everybody only what their side can see, so the other PCs don't know where an invisible enemy is.</p>
       </div>
     </section>
   </div>
 
   <section class="row text on-left">
     <h2>Who does what</h2>
-    <div class="prose"><p>The world is mine, and so are the decisions about how the game plays and looks. I also do the commits. Claude Code chats build it: one plans with me and checks the others, who write the code, the tests and the scripts that make the models. How that works: <a href="/bisbo-method/">bisbo-method</a>.</p></div>
+    <div class="prose"><p>The world is mine, and so are the decisions about how the game plays and looks. Claude Code chats build it: one plans with me and checks the others, who write the code, the tests and the scripts that make the models. How that works: <a href="/bisbo-method/">bisbo-method</a>.</p></div>
   </section>
 
   <nav aria-label="Projects">

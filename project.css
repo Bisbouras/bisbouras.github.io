@@ -223,7 +223,7 @@ code { font-family: ui-monospace, Consolas, Menlo, monospace; /* not B612 Mono: 
   .scene .pc { display: none; }
   .scene .ph { display: inline; }
   .scene::before { content: ""; position: absolute; z-index: 1; left: calc(var(--rail) - var(--w) / 2); top: 0; bottom: 0; width: var(--w); background: var(--gold); box-shadow: 0 0 0 2.5px var(--sheet); }
-  .scene::after { content: ""; position: absolute; z-index: 1; left: var(--rail); width: calc(33.9% - var(--rail)); top: calc(90.8% - var(--w) / 2); height: var(--w); background: var(--gold); }
+  .scene::after { content: ""; position: absolute; z-index: 1; left: var(--rail); width: calc(49.64% - var(--rail)); top: calc(90.8% - var(--w) / 2); height: var(--w); background: var(--gold); }
   /* the table of measurements: the scene on a line of its own, its three numbers under it */
   .times:not(.short) thead tr, .times:not(.short) tbody tr { display: grid; grid-template-columns: 1.1fr .8fr 1.1fr; }
   .times:not(.short) th, .times:not(.short) td { padding: .1rem 0 .6rem; }
